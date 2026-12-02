@@ -30,9 +30,12 @@
             <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <CalendarDaysIcon class="size-5 shrink-0 self-center text-ink-muted" aria-hidden="true" />
               <span class="sr-only">Data:</span>
-              <span class="font-pixel text-xl font-bold leading-tight text-ink tabular-nums sm:text-2xl">
+              <time
+                :datetime="page.startDate ?? undefined"
+                class="font-pixel text-xl font-bold leading-tight text-ink tabular-nums sm:text-2xl"
+              >
                 {{ dateLabel }}
-              </span>
+              </time>
               <span v-if="relativeLabel" class="font-body text-sm font-semibold text-ink-muted">
                 {{ relativeLabel }}
               </span>

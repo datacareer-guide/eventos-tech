@@ -34,11 +34,16 @@
       </h3>
 
       <div class="flex flex-col gap-1">
-        <p class="font-pixel text-xl font-bold leading-tight text-ink tabular-nums sm:text-2xl">
+        <time
+          :datetime="startDate"
+          class="flex items-center gap-1.5 font-pixel text-base font-bold leading-tight text-ink tabular-nums sm:text-lg"
+        >
+          <CalendarDaysIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
           {{ dateLabel }}
-        </p>
-        <p class="font-body text-sm text-ink">
-          {{ placeLabel }}
+        </time>
+        <p class="flex items-start gap-1.5 font-body text-sm text-ink">
+          <MapPinIcon class="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          <span>{{ placeLabel }}</span>
         </p>
       </div>
 
@@ -73,7 +78,7 @@
  * card shows plus one extra. Both cards lead with the date, then the city and
  * state, so a reader scanning a column compares the same two facts every time.
  */
-import { ArrowRightIcon } from '@heroicons/vue/16/solid'
+import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/vue/16/solid'
 import type { EventFormat, TechEvent } from '~/types/event'
 import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
 import {
@@ -107,6 +112,8 @@ const showImage = computed(() => Boolean(imageSrc.value) && !imageFailed.value)
 const dateLabel = computed(() =>
   formatDateRange(props.event.startDate, props.event.endDate, props.event.timezone ?? undefined),
 )
+
+const startDate = computed(() => props.event.startDate ?? undefined)
 
 /** A text card fills its space with the event's own prose. The opening
  * paragraph repeats the name, date and city the card already shows, and the

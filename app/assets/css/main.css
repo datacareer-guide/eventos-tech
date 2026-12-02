@@ -9,12 +9,12 @@
 
 /* ---------------------------------------------------------------------------
    Fonts
-   PixelOperator is self-hosted from public/ (see DESIGN.md §1). Both weights
-   are real faces — never synthetic bold.
+   PixelOperator is self-hosted from public/ as woff2 (see DESIGN.md §1). Both
+   weights are real faces, never synthetic bold. 17 KB TTF becomes 4.5 KB woff2.
 --------------------------------------------------------------------------- */
 @font-face {
   font-family: "PixelOperator";
-  src: url("/PixelOperator.ttf") format("truetype");
+  src: url("/PixelOperator.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: "PixelOperator";
-  src: url("/PixelOperator-Bold.ttf") format("truetype");
+  src: url("/PixelOperator-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -96,9 +96,10 @@
   /* Pixel face: monospaced fallbacks keep the measure stable if the TTF is
      still loading. Only ever used at >= 16px (see .font-pixel). */
   --font-pixel: "PixelOperator", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  /* Humanist sans is the default text face: body copy, CFP details, forms and
-     metadata below 16px (DESIGN.md §1). */
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Body copy, CFP details, forms and metadata below 16px are monospaced
+     (DESIGN.md §1). JetBrains Mono is self-hosted by @nuxt/fonts as woff2; the
+     system stack behind it keeps the measure identical before it loads. */
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --font-body: var(--font-sans);
 
   --spacing: 4px;
@@ -123,6 +124,7 @@
      large enough for the face, so no call site needs to remember it. */
   :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--font-pixel);
+    text-wrap: balance;
   }
 
   time,
