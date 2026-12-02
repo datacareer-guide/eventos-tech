@@ -24,6 +24,7 @@ import {
   jsonBlocks,
   localDay,
   MONTHS,
+  hostOf,
   namesMatch,
   textOf,
   type ExtractHint,
@@ -294,6 +295,108 @@ interface HostSource {
  * guess that silently rewrites a date. The step-5 Portuguese rule still reads an
  * explicit `… de setembro de 2027` if the site ever publishes one.
  */
+/**
+ * TDC's index page carries the editions as a JavaScript array, each with a name
+ * and a day-and-month like "28 e 29/set". The year is not in the entry: it is
+ * the year of the page (`/tdc/2027/`), which is the edition year the page is
+ * about, so it is taken from the URL and not from a title.
+ */
+function thedevconf(html: string, hint: ExtractHint): PageFacts | null {
+  const path = hint.url ?? ''
+  const year = /\/tdc\/(\d{4})\//.exec(path)?.[1]
+  if (!year) return null
+
+  const index = html.indexOf('EDICOES')
+  if (index < 0) return null
+  const open = html.indexOf('[', index)
+  if (open < 0) return null
+
+  const array = sliceBalanced(html, open, '[', ']')
+  if (!array) return null
+
+  const editions = parseLooseArray(array)
+  for (const edition of editions) {
+    const name = typeof edition.nome === 'string' ? edition.nome : ''
+    if (!name || !hint.name || !namesMatch(hint.name, name)) continue
+
+    const span = dayMonthSpan(typeof edition.data === 'string' ? edition.data : '')
+    if (!span) continue
+    const month = String(span.month).padStart(2, '0')
+    return {
+      startDate: `${year}-${month}-${String(span.from).padStart(2, '0')}`,
+      endDate: span.to ? `${year}-${month}-${String(span.to).padStart(2, '0')}` : null,
+      city: typeof edition.local === 'string' ? edition.local.split(',')[0] ?? null : null,
+      name,
+      source: `host:${hostOf(path)}`,
+    }
+  }
+
+  return null
+}
+
+/** `[`...`]` from `open`, respecting nesting and quotes. */
+function sliceBalanced(html: string, open: number, start: string, end: string): string | null {
+  let depth = 0
+  let quote: string | null = null
+  for (let index = open; index < html.length; index += 1) {
+    const char = html[index]
+    if (quote) {
+      if (char === quote && html[index - 1] !== '\\') quote = null
+      continue
+    }
+    if (char === '"' || char === "'" || char === '`') {
+      quote = char
+      continue
+    }
+    if (char === start) depth += 1
+    else if (char === end) {
+      depth -= 1
+      if (depth === 0) return html.slice(open, index + 1)
+    }
+  }
+  return null
+}
+
+/**
+ * The array is a JavaScript object literal: bare keys, `//` comments, trailing
+ * commas. Quoting the keys is enough to read it as JSON, and keeps this a
+ * parser instead of an `eval` of somebody else's page.
+ */
+function parseLooseArray(array: string): Record<string, unknown>[] {
+  const withoutComments = array
+    .split('\n')
+    .map(line => line.replace(/^\s*\/\/.*$/, '').replace(/^(\s+)([A-Za-z_$][\w$]*)\s*:/, '$1"$2":'))
+    .join('\n')
+    .replace(/,\s*([\]}])/g, '$1')
+
+  try {
+    const parsed: unknown = JSON.parse(withoutComments)
+    return Array.isArray(parsed) ? (parsed as Record<string, unknown>[]) : []
+  }
+  catch {
+    return []
+  }
+}
+
+/** "3 a 5/ago", "28 e 29/set", "8 e 9/abr", "A Definir". */
+export function dayMonthSpan(value: string): { from: number, to: number | null, month: number } | null {
+  const text = value.toLowerCase()
+  const match = /(\d{1,2})\s*(?:a|e|-|ate)\s*(\d{1,2})\s*\/\s*([a-z]{3,})/.exec(text)
+  const single = /(^|\s)(\d{1,2})\s*\/\s*([a-z]{3,})/.exec(text)
+
+  const digits = match ?? single
+  if (!digits) return null
+
+  const monthName = (match ? match[3] : single?.[3]) ?? ''
+  const month = MONTHS.findIndex(month => monthName.startsWith(month.slice(0, 3)))
+  if (month < 0) return null
+
+  if (match) {
+    return { from: Number(match[1]), to: Number(match[2]), month: month + 1 }
+  }
+  return { from: Number(single?.[2]), to: null, month: month + 1 }
+}
+
 export const HOST_EXTRACTORS: Record<string, HostSource> = {
   'devopsdays.org': {
     publishes: 'microformats2 h-event times, or an English `Dates` row',
@@ -304,7 +407,8 @@ export const HOST_EXTRACTORS: Record<string, HostSource> = {
     extract: trends,
   },
   'thedevconf.com': {
-    publishes: 'no date for future editions; edition pages date without a year',
+    publishes: 'the EDICOES array on /tdc/<year>/, dated day-and-month, year from the page path',
+    extract: thedevconf,
   },
 }
 

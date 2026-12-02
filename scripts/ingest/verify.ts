@@ -64,56 +64,66 @@ export interface VerificationResult {
  * divergence, so the page is asked for the year the record already carries, and
  * a page that has no date in that year yields nothing rather than a guess.
  */
+/**
+ * Portuguese dates on a page, preferring the edition the record claims.
+ *
+ * An organiser page often carries several editions at once: GTER's site lists
+ * "15 e 16 de dezembro de 2025" under Edições anteriores next to the 2026
+ * meeting. Taking the first match read the past edition and reported a false
+ * divergence.
+ *
+ * A page that states only the day and the month ("9 e 10 de Dezembro") is not
+ * used: the year would come from the record, not from the page, and the page may
+ * be describing another edition. Those records stay tbd with the host named.
+ */
 export function parsePortugueseDates(
   html: string,
   options: { expectedYear?: string | null } = {},
 ): { start: string | null, end: string | null } {
   const text = deaccent(textOf(html).toLowerCase())
-  const candidates: { start: string, end: string | null, year: string }[] = []
+  const strong: { start: string, end: string | null, year: string }[] = []
+  const expectedYear = options.expectedYear ?? null
+
+  const monthIndex = (month: string | undefined) => MONTHS.indexOf(month ?? '')
+  const iso = (year: string, month: number, day: string) =>
+    `${year}-${String(month + 1).padStart(2, '0')}-${day.padStart(2, '0')}`
 
   for (const match of text.matchAll(/(\d{1,2})\s*(?:a|e|-|ate)\s*(\d{1,2})\s*de\s*([a-z]+)\s*de\s*(\d{4})/g)) {
     const [, from, to, month, year] = match
-    const index = MONTHS.indexOf(month ?? '')
+    const index = monthIndex(month)
     if (index < 0) continue
-    const mm = String(index + 1).padStart(2, '0')
-    candidates.push({
-      start: `${year}-${mm}-${String(from).padStart(2, '0')}`,
-      end: `${year}-${mm}-${String(to).padStart(2, '0')}`,
-      year: String(year),
-    })
+    strong.push({ start: iso(String(year), index, String(from)), end: iso(String(year), index, String(to)), year: String(year) })
   }
 
   for (const match of text.matchAll(/(\d{1,2})\s*de\s*([a-z]+)\s*de\s*(\d{4})/g)) {
     const [, day, month, year] = match
-    const index = MONTHS.indexOf(month ?? '')
+    const index = monthIndex(month)
     if (index < 0) continue
-    const iso = `${year}-${String(index + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-    if (candidates.some(candidate => candidate.start === iso || candidate.end === iso)) continue
-    candidates.push({ start: iso, end: null, year: String(year) })
+    const date = iso(String(year), index, String(day))
+    if (strong.some(candidate => candidate.start === date || candidate.end === date)) continue
+    strong.push({ start: date, end: null, year: String(year) })
   }
 
   for (const match of text.matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)) {
     const [, day, month, year] = match
-    const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-    if (candidates.some(candidate => candidate.start === iso || candidate.end === iso)) continue
-    candidates.push({ start: iso, end: null, year: String(year) })
+    const date = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    if (strong.some(candidate => candidate.start === date || candidate.end === date)) continue
+    strong.push({ start: date, end: null, year: String(year) })
   }
 
-  if (candidates.length === 0) return { start: null, end: null }
-
-  const expectedYear = options.expectedYear ?? null
-  const sameYear = expectedYear ? candidates.filter(candidate => candidate.year === expectedYear) : candidates
-
-  // The page names another edition and not this one: say nothing.
+  const sameYear = expectedYear ? strong.filter(candidate => candidate.year === expectedYear) : strong
   if (expectedYear && sameYear.length === 0) return { start: null, end: null }
 
-  const explicitRange = sameYear.find(candidate => candidate.end)
+  const pool = sameYear
+  if (pool.length === 0) return { start: null, end: null }
+
+  const explicitRange = pool.find(candidate => candidate.end)
   if (explicitRange) return { start: explicitRange.start, end: explicitRange.end }
 
   // A page carries deadlines as well as the meeting: "17/10/2026" for the prize
   // and "07 e 08 de dezembro de 2026" for the event. The event is the cluster of
   // adjacent days, not the earliest date on the page.
-  const days = [...new Set(sameYear.map(candidate => candidate.start))].sort()
+  const days = [...new Set(pool.map(candidate => candidate.start))].sort()
   if (days.length === 1) return { start: days[0] ?? null, end: null }
 
   const clusters: string[][] = []

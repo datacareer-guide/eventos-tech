@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://307c.tmp.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/307-temporary-security-conference-2026
 tickets: null

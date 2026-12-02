@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://gdg.community.dev/events/details/google-gdg-recife-presents-devfest-recife-2026/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/devfest-recife-2026
 tickets: null

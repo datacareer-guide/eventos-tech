@@ -487,3 +487,57 @@ describe('parsePortugueseDates: several editions on one page', () => {
     })
   })
 })
+
+describe('parsePortugueseDates: a page that states no year', () => {
+  it('refuses to borrow the year from the record', () => {
+    // tdcxpoa.com.br says "9 e 10 de Dezembro" and never states the year; the
+    // page may be describing another edition, so the record stays tbd.
+    const html = '<p>O TDCX Porto Alegre acontece nos dias 9 e 10 de Dezembro.</p>'
+    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({ start: null, end: null })
+  })
+
+  it('still refuses when the page names another year', () => {
+    const html = '<p>Edição de 2025: 9 e 10 de dezembro de 2025</p>'
+    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({ start: null, end: null })
+  })
+})
+
+describe('parsePortugueseDates: several editions on one page', () => {
+  it('reads the meeting in the expected year, not the past edition listed above it', () => {
+    // The GTER 55 page lists 41ª and 55ª meetings in 2026 and, under Edições
+    // anteriores, the 2025 one. Taking the first match reported 2025-12-15 and
+    // called a correct record a divergence.
+    const html = `<p>41ª reunião, a ser realizada no dia 07 de dezembro de 2026, em São Paulo</p>
+      <p>55ª reunião, a ser realizada no dia 08 de dezembro de 2026, em São Paulo</p>
+      <p>Edições anteriores: GTER 54ª Reunião - 15 e 16 de dezembro de 2025</p>`
+
+    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({
+      start: '2026-12-07',
+      end: '2026-12-08',
+    })
+  })
+
+  it('ignores a deadline when the page also names the meeting days', () => {
+    const html = `<p>O prazo limite para envio de indicações é 17/10/2026.</p>
+      <p>41ª reunião no dia 07 de dezembro de 2026</p>
+      <p>55ª reunião no dia 08 de dezembro de 2026</p>`
+
+    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({
+      start: '2026-12-07',
+      end: '2026-12-08',
+    })
+  })
+
+  it('says nothing when the page only lists another year', () => {
+    const html = '<p>Edições anteriores: 15 e 16 de dezembro de 2025</p>'
+    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({ start: null, end: null })
+  })
+
+  it('keeps the plain single-date page working', () => {
+    expect(parsePortugueseDates('<p>O evento acontece em 12 de dezembro de 2026.</p>')).toEqual({
+      start: '2026-12-12',
+      end: null,
+    })
+  })
+})
+

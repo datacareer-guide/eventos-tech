@@ -23,6 +23,8 @@ links:
     url: "https://tdcxpoa.com.br/"
   - title: "Ingressos"
     url: "https://www.sympla.com.br/evento/tdc-experience-porto-alegre-2026/3531744"
+  - title: "Datas e locais 2026"
+    url: "https://thedevconf.com/tdc/2026/datas-e-locais"
 tickets:
   url: https://www.sympla.com.br/evento/tdc-experience-porto-alegre-2026/3531744
   available: true
