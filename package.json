@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^26.6.11",
     "better-sqlite3": "^13.2.0",
     "eslint": "^9.39.0",
     "typescript": "^5.8.0",
