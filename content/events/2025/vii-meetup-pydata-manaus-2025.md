@@ -19,7 +19,8 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - data
+  - python
 image: null
 sources:
   - provider: agenda-tech-brasil

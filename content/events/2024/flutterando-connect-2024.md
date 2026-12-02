@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - mobile
 image: null
 sources:
   - provider: agenda-tech-brasil

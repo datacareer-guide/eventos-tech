@@ -21,7 +21,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - devops
 image: null
 sources:
   - provider: agenda-tech-brasil

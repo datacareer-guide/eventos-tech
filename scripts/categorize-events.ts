@@ -1,16 +1,29 @@
 /**
- * `jiti scripts/categorize-events.ts [--write] [--all]`
+ * `jiti scripts/categorize-events.ts [--write] [--guessed] [--all]`
  *
- * 648 of 899 events carry `community` alone, because the aggregators they came
+ * 518 of 899 events carry `community` alone, because the aggregators they came
  * from publish no taxonomy: `resolveCategories` falls back to `community` when
  * the provider wrote nothing down. This pass reads what the event itself says
  * and proposes the classification the aggregator never gave.
  *
- * Evidence is the event name first, the body second. The body is scrubbed of the
- * sentences `renderBody` generated before inference (see `stripScaffold`): they
- * restate frontmatter, and a provider named "devopsdays.org" would turn every
- * one of its events into DevOps without the event saying a word about
- * operations.
+ * Evidence, strongest first:
+ *
+ * 1. The event name. Brand words (`DevOpsDays`, `BSides`, `FrontIn`, `PGConf`)
+ *    name the topic outright, and the table is written for them.
+ * 2. `tags[]` in the frontmatter, when a provider declared them. Nothing in the
+ *    corpus carries tags today, and the strict schema has no such field, so this
+ *    path only ever fires for a hand-written file — which rule 3 then refuses
+ *    rather than rewriting it without its tags. It is kept because a declared tag
+ *    is evidence no inference should ignore.
+ * 3. The body, scrubbed of the sentences `renderBody` generated (see
+ *    `stripScaffold`): they restate frontmatter, and a provider named
+ *    "devopsdays.org" would turn every one of its events into DevOps without the
+ *    event saying a word about operations.
+ * 4. The host of the event's own link (`devopsdays.org`, `flisol.info`,
+ *    `bsides*`): the organiser's brand, not the event's text, so it counts as a
+ *    real but weak signal.
+ * 5. The path of a link (`meetup.com/grupy-sp/...`, `meetup.com/soujava/...`): the
+ *    user group's slug. Same weight as the host.
  *
  * The rules that keep this safe:
  *
@@ -21,14 +34,19 @@
  * 3. The file is rewritten through `renderEventFile` (canonical frontmatter
  *    order), and the write is refused unless re-parsing gives back the same body
  *    bytes and loses no frontmatter field.
- * 4. Inference that rests on one generic word, or on the body alone, is reported
- *    as guesswork instead of being presented as a classification.
+ * 4. Inference that rests on one generic word, or that comes from anything but
+ *    the name or a declared tag, is reported as guesswork instead of being
+ *    presented as a classification — and `--write` leaves it alone unless
+ *    `--guessed` asks for it out loud.
+ * 5. City and venue never classify: "Café Quântico" is a name with no topic in it,
+ *    and a quirky venue says nothing about the agenda.
  *
  * The keyword table mirrors `CATEGORY_KEYWORDS` in `scripts/ingest/normalize.ts`
  * and widens it with the provider vocabularies seen in the corpus (PHP, Go,
- * HashiCorp, Postgres, roadsec). It lives here, not there, because the ingest
- * table answers a different question — "what does this candidate declare?" —
- * and carries no confidence, which is the point of this pass.
+ * HashiCorp, Postgres, roadsec, and the event brands below). It lives here, not
+ * there, because the ingest table answers a different question — "what does this
+ * candidate declare?" — and carries no confidence, which is the point of this
+ * pass.
  */
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -40,13 +58,17 @@ import { eventFrontmatterStrictSchema } from '../shared/event-schema'
 import { CANONICAL_CATEGORIES, getCategoryLabel, type CanonicalCategory } from '../shared/taxonomy'
 import { parseMarkdownFrontmatter } from './events-validate'
 import { EVENTS_DIR, renderEventFile, TEMPLATE_FILE } from './ingest/normalize'
+import { hostOf } from './link-hosts'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SHOW_LIMIT = 80
+/** The guessed proposals printed at the end, weakest first: what a reader must check by hand. */
+const GUESS_LIMIT = 20
 const FALLBACK: CanonicalCategory = 'community'
 
 type Strength = 'strong' | 'weak'
-type Where = 'name' | 'body'
+/** Where the evidence was read. Only `name` and `tags` count as declared. */
+type Where = 'name' | 'tags' | 'body' | 'host' | 'path'
 
 interface CategoryRule {
   category: CanonicalCategory
@@ -62,6 +84,7 @@ const RULES: readonly CategoryRule[] = [
     category: 'ai',
     strong: [
       'inteligencia artificial',
+      'artificial intelligence',
       'machine learning',
       'deep learning',
       'ia generativa',
@@ -74,6 +97,8 @@ const RULES: readonly CategoryRule[] = [
       'openai',
       'copilot',
       'agentes de ia',
+      // "AGI" is a word, not a substring: "Agile" and "agility" never match it.
+      'agi',
     ],
     weak: ['ia', 'ai', 'ml'],
   },
@@ -101,6 +126,12 @@ const RULES: readonly CategoryRule[] = [
       'databricks',
       'elasticsearch',
       'etl',
+      // Postgres community brands and conference names that spell the topic into the name.
+      'pgconf',
+      'pgday',
+      'pydata',
+      'sqltuesday',
+      'mongodb',
     ],
     weak: ['data'],
   },
@@ -126,6 +157,7 @@ const RULES: readonly CategoryRule[] = [
       'google cloud',
       'gcp',
       'serverless',
+      'serverlessdays',
       'sem servidor',
       'lambda',
     ],
@@ -153,12 +185,32 @@ const RULES: readonly CategoryRule[] = [
       'hashicorp',
       'hashitalks',
       'hashi talks',
+      // Event brands whose whole name is the topic: DevOpsDays is the one case in
+      // this corpus where a single word classifies 29 events.
+      'devopsdays',
+      'observabilitycon',
+      'platformcon',
+      // A monitoring tool's own user conference is about the tool's domain.
+      'zabbix',
     ],
     weak: ['infraestrutura', 'infra', 'plataforma'],
   },
   {
     category: 'python',
-    strong: ['python', 'pyhon', 'django', 'flask', 'fastapi', 'pyladies', 'pandas', 'jupyter', 'pytest'],
+    strong: [
+      'python',
+      'pyhon',
+      'django',
+      'flask',
+      'fastapi',
+      'pyladies',
+      'pandas',
+      'jupyter',
+      'pytest',
+      'pydata',
+      'pycaxias',
+      'pythonrio',
+    ],
     weak: ['py'],
   },
   {
@@ -175,10 +227,18 @@ const RULES: readonly CategoryRule[] = [
       'spring',
       'golang',
       'elixir',
+      'elixirdays',
       'erlang',
       'clojure',
       'dotnet',
       '.net',
+      // User-group brands: SouJava, GopherCon, PHPeste and PHPSP name the language
+      // in the name, they just glue the words together past a boundary.
+      'soujava',
+      'gophercon',
+      'phpeste',
+      'phpsp',
+      'rubyconf',
     ],
     weak: ['api', 'apis'],
   },
@@ -196,12 +256,23 @@ const RULES: readonly CategoryRule[] = [
       'svelte',
       'tailwind',
       'html',
+      'frontin',
     ],
     weak: [],
   },
   {
     category: 'mobile',
-    strong: ['mobile', 'android', 'ios', 'flutter', 'react native', 'swift', 'kotlin'],
+    strong: [
+      'mobile',
+      'android',
+      'ios',
+      'flutter',
+      'flutterando',
+      'cocoaheads',
+      'react native',
+      'swift',
+      'kotlin',
+    ],
     // "aplicativos" and "apps" describe every event that ships a screen, and none in particular.
     weak: [],
   },
@@ -225,6 +296,20 @@ const RULES: readonly CategoryRule[] = [
       'red team',
       'blue team',
       'lgpd',
+      // Conference brands. Each is the security community's own name for the
+      // event, so none of them is a generic technical word landing by accident.
+      'bsides',
+      'h2hc',
+      'secops',
+      'mind the sec',
+      'nullbyte',
+      'cajusec',
+      'fortalsec',
+      'dunasec',
+      'xibesec',
+      'bxsec',
+      'cybersecfest',
+      'engenharia reversa',
     ],
     weak: ['hacking', 'hacker'],
   },
@@ -239,6 +324,7 @@ const RULES: readonly CategoryRule[] = [
       'product design',
       'experiencia do usuario',
       'pesquisa com usuarios',
+      'uxconf',
     ],
     // Bare "design" is not evidence: "Integrated Circuits and Systems Design" is hardware.
     weak: ['ui'],
@@ -247,6 +333,8 @@ const RULES: readonly CategoryRule[] = [
     category: 'architecture',
     strong: [
       'arquitetura',
+      // Portuguese plural: the boundary rule would otherwise refuse "arquiteturas".
+      'arquiteturas',
       'architecture',
       'microsservicos',
       'microservices',
@@ -258,7 +346,17 @@ const RULES: readonly CategoryRule[] = [
   },
   {
     category: 'open-source',
-    strong: ['open source', 'opensource', 'oss', 'floss', 'hacktoberfest'],
+    strong: [
+      'open source',
+      'opensource',
+      'oss',
+      'floss',
+      'hacktoberfest',
+      // Software-livre festivals: FLISoL, MiniDebConf, CONFLOSS.
+      'flisol',
+      'debconf',
+      'confloss',
+    ],
     weak: [],
   },
   {
@@ -273,6 +371,9 @@ const RULES: readonly CategoryRule[] = [
       'next.js',
       'webdev',
       'web dev',
+      'jsconf',
+      'jssp',
+      'paraibajs',
     ],
     weak: ['web', 'js', 'full stack', 'fullstack', 'full cycle'],
   },
@@ -285,6 +386,58 @@ const RULES: readonly CategoryRule[] = [
 const VETOES: readonly { keyword: string, phrases: readonly string[] }[] = [
   { keyword: 'data', phrases: ['data structure', 'data structures'] },
   { keyword: 'hacking', phrases: ['growth hacking'] },
+]
+
+interface HostRule {
+  /** Hostname suffix, or a fragment when `mode` is `contains`. */
+  match: string
+  mode: 'suffix' | 'contains'
+  category: CanonicalCategory
+}
+
+/**
+ * The organiser's own domain. Weak by nature — a host says who runs the event,
+ * not what the talks are about — so every match here is reported as guesswork.
+ * Only a host whose *identity* is the topic is listed: `devopsdays.org` is a
+ * DevOps event by definition, `gdg.community.dev` is not a category at all.
+ */
+const HOST_RULES: readonly HostRule[] = [
+  { match: 'devopsdays.org', mode: 'suffix', category: 'devops' },
+  { match: 'pgconf.com.br', mode: 'suffix', category: 'data' },
+  { match: 'pgdayblumenau.com.br', mode: 'suffix', category: 'data' },
+  { match: 'phppiaui.com.br', mode: 'suffix', category: 'backend' },
+  { match: 'phpeste.org', mode: 'suffix', category: 'backend' },
+  { match: 'rubyconf.com.br', mode: 'suffix', category: 'backend' },
+  { match: 'gopherconlatam.org', mode: 'suffix', category: 'backend' },
+  { match: 'jsconf.com.br', mode: 'suffix', category: 'web' },
+  { match: 'uxconf.com.br', mode: 'suffix', category: 'ux' },
+  { match: 'flisol.info', mode: 'suffix', category: 'open-source' },
+  { match: 'bsides', mode: 'contains', category: 'security' },
+  { match: 'h2hc.com.br', mode: 'suffix', category: 'security' },
+  { match: 'secopssummit.com.br', mode: 'suffix', category: 'security' },
+]
+
+interface PathRule {
+  /** Slug fragment: a meetup group or a listing path segment. */
+  segment: string
+  category: CanonicalCategory
+}
+
+/**
+ * The user group's slug in a link path (`meetup.com/grupy-sp/events/...`). Same
+ * weight as a host, for the same reason: it identifies the community.
+ */
+const PATH_RULES: readonly PathRule[] = [
+  { segment: 'grupy', category: 'python' },
+  { segment: 'pydata', category: 'data' },
+  { segment: 'soujava', category: 'backend' },
+  { segment: 'php-sp', category: 'backend' },
+  { segment: 'javascript-sp', category: 'web' },
+  { segment: 'aws-user-group', category: 'cloud-native' },
+  { segment: 'azureacademy', category: 'cloud-native' },
+  { segment: 'cocoaheads', category: 'mobile' },
+  // R Ladies: the R language community, data science by another name.
+  { segment: 'rladies', category: 'data' },
 ]
 
 /** Lowercase, accent-free, so one keyword spelling matches "Segurança" and "seguranca". */
@@ -312,7 +465,7 @@ function containsKeyword(haystack: string, keyword: string): boolean {
 
 export interface CategoryMatch {
   category: CanonicalCategory
-  /** The word that carried the evidence, as written in the table. */
+  /** The word that carried the evidence, as written in the table, or the slug matched. */
   keyword: string
   strength: Strength
   where: Where
@@ -322,8 +475,18 @@ export interface Inference {
   /** Proposed categories in canonical order. Empty when the text says nothing. */
   categories: CanonicalCategory[]
   matches: CategoryMatch[]
-  /** One generic word, or a body that carries the only signal: not a classification. */
+  /** Nothing the event declared carries the category: not a classification. */
   guessed: boolean
+}
+
+/** What a file offers besides its name and prose. Absent pieces are simply absent. */
+export interface EventEvidence {
+  /** `tags[]` of the frontmatter, when the provider declared them. */
+  tags?: readonly string[]
+  /** `links[].url`: the event's own pages, where host and slug carry the brand. */
+  links?: readonly string[]
+  /** `sources[].url`: listing pages, which sometimes carry the group in the path. */
+  sources?: readonly string[]
 }
 
 /**
@@ -360,22 +523,78 @@ function matchCategories(text: string, where: Where): CategoryMatch[] {
   return found
 }
 
-/** What the event says about itself: name first, body second, `community` never inferred. */
-export function inferEventCategories(name: string, body: string): Inference {
-  const fromName = matchCategories(name, 'name')
-  const named = new Set(fromName.map(match => match.category))
-  // A body keyword repeating a category the name already carried adds no signal.
-  const fromBody = matchCategories(stripScaffold(body), 'body').filter(
-    match => !named.has(match.category),
-  )
+function matchHosts(urls: readonly string[]): CategoryMatch[] {
+  const found: CategoryMatch[] = []
+  for (const url of urls) {
+    const host = hostOf(url)
+    if (!host) continue
+    for (const rule of HOST_RULES) {
+      const hit = rule.mode === 'suffix'
+        ? host === rule.match || host.endsWith(`.${rule.match}`)
+        : host.includes(rule.match)
+      if (!hit) continue
+      if (found.some(match => match.category === rule.category)) continue
+      found.push({ category: rule.category, keyword: rule.match, strength: 'weak', where: 'host' })
+    }
+  }
+  return found
+}
 
-  const matches = [...fromName, ...fromBody]
+function matchPaths(urls: readonly string[]): CategoryMatch[] {
+  const found: CategoryMatch[] = []
+  for (const url of urls) {
+    let path: string
+    try {
+      path = new URL(url).pathname.toLowerCase()
+    }
+    catch {
+      continue
+    }
+    for (const rule of PATH_RULES) {
+      if (!path.includes(rule.segment)) continue
+      if (found.some(match => match.category === rule.category)) continue
+      found.push({ category: rule.category, keyword: rule.segment, strength: 'weak', where: 'path' })
+    }
+  }
+  return found
+}
+
+/**
+ * What the event says about itself, in order of authority: name, declared tags,
+ * body, then the organiser's host and the user group's slug. A source that only
+ * repeats a category an earlier one already carried adds no signal.
+ */
+export function inferEventCategories(
+  name: string,
+  body: string,
+  evidence: EventEvidence = {},
+): Inference {
+  const fromName = matchCategories(name, 'name')
+  const seen = new Set(fromName.map(match => match.category))
+  const collect = (matches: CategoryMatch[]): CategoryMatch[] =>
+    matches.filter((match) => {
+      if (seen.has(match.category)) return false
+      seen.add(match.category)
+      return true
+    })
+
+  const fromTags = collect(matchCategories((evidence.tags ?? []).join(' '), 'tags'))
+  // A body keyword repeating a category the name already carried adds no signal.
+  const fromBody = collect(matchCategories(stripScaffold(body), 'body'))
+  const linkUrls = [...(evidence.links ?? []), ...(evidence.sources ?? [])]
+  const fromHost = collect(matchHosts(linkUrls))
+  const fromPath = collect(matchPaths(linkUrls))
+
+  const matches = [...fromName, ...fromTags, ...fromBody, ...fromHost, ...fromPath]
   const categories = CANONICAL_CATEGORIES.filter(category =>
     matches.some(match => match.category === category),
   )
 
+  // Declared evidence — the name, or a tag the provider wrote — is a
+  // classification. Anything else, or a lone generic word, is a proposal.
+  const declared = fromName.length > 0 || fromTags.length > 0
   const singleGenericWord = matches.length === 1 && matches[0]?.strength === 'weak'
-  const guessed = matches.length > 0 && (fromName.length === 0 || singleGenericWord)
+  const guessed = matches.length > 0 && (!declared || singleGenericWord)
 
   return { categories, matches, guessed }
 }
@@ -431,8 +650,24 @@ export interface CategorizePlan {
   changed: CategorizeChange[]
   kept: { file: string, name: string }[]
   rejected: RejectedEvent[]
-  /** Changes whose decision came from the body, not the name. */
-  bodyEvidence: number
+  /** Changed events per evidence source that decided them: name, tags, body, host, path. */
+  byEvidence: Record<Where, number>
+}
+
+function strings(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : []
+}
+
+/** `tags[]` when a provider declared them, all of which is absent from today's corpus. */
+function frontmatterTags(data: Record<string, unknown>): string[] {
+  return strings(data.tags)
+}
+
+function linkUrls(data: Record<string, unknown>, key: 'links' | 'sources'): string[] {
+  const entries = Array.isArray(data[key]) ? data[key] : []
+  return entries
+    .map(entry => (entry && typeof entry === 'object' ? (entry as { url?: unknown }).url : undefined))
+    .filter((url): url is string => typeof url === 'string')
 }
 
 function schemaMessage(error: { issues: { path: (string | number)[], message: string }[] }): string {
@@ -453,7 +688,7 @@ export function planCategorization(root: string): CategorizePlan {
     changed: [],
     kept: [],
     rejected: [],
-    bodyEvidence: 0,
+    byEvidence: { name: 0, tags: 0, body: 0, host: 0, path: 0 },
   }
 
   let absoluteFiles: string[]
@@ -496,14 +731,19 @@ export function planCategorization(root: string): CategorizePlan {
     if (current.length !== 1 || current[0] !== FALLBACK) continue
     plan.candidates += 1
 
-    const inference = inferEventCategories(name, body)
-    if (inference.matches.some(match => match.where === 'body')) plan.bodyEvidence += 1
+    const inference = inferEventCategories(name, body, {
+      tags: frontmatterTags(data),
+      links: linkUrls(data, 'links'),
+      sources: linkUrls(data, 'sources'),
+    })
 
     const to = reclassify(current, inference)
     if (to.length === 1 && to[0] === FALLBACK) {
       plan.kept.push({ file, name })
       continue
     }
+    const decisive = inference.matches[0]?.where
+    if (decisive !== undefined) plan.byEvidence[decisive] += 1
 
     const validated = eventFrontmatterStrictSchema.safeParse({ ...data, categories: to })
     if (!validated.success) {
@@ -539,14 +779,24 @@ export function planCategorization(root: string): CategorizePlan {
   return plan
 }
 
+export interface WriteOptions {
+  /**
+   * Also write the proposals that rest on a weak or indirect signal. Off by
+   * default: a host or a group slug is a real hint, not a classification, and the
+   * run that writes must be the run that was reviewed.
+   */
+  includeGuessed?: boolean
+}
+
 export interface WriteResult {
   written: string[]
 }
 
 /** Applies the plan's bytes. Nothing is computed here, so a reviewed plan writes what it printed. */
-export function applyCategorization(plan: CategorizePlan): WriteResult {
+export function applyCategorization(plan: CategorizePlan, options: WriteOptions = {}): WriteResult {
   const written: string[] = []
   for (const change of plan.changed) {
+    if (change.inference.guessed && !options.includeGuessed) continue
     writeFileSync(change.absolutePath, change.markdown, 'utf8')
     written.push(change.file)
   }
@@ -558,26 +808,59 @@ export interface FormatOptions {
   all?: boolean
 }
 
+const WHERE_LABEL: Record<Where, string> = {
+  name: 'nome',
+  tags: 'tags',
+  body: 'corpo',
+  host: 'host',
+  path: 'caminho',
+}
+
 function describeEvidence(matches: CategoryMatch[]): string {
-  const nameMatches = matches.filter(match => match.where === 'name')
-  const shown = (nameMatches.length > 0 ? nameMatches : matches).slice(0, 3)
+  const declared = matches.filter(match => match.where === 'name' || match.where === 'tags')
+  const picked = declared.length > 0 ? declared : matches
+  // PyData matches two rules (data and python) on the same word: say it once.
+  const seen = new Set<string>()
+  const shown = picked.filter((match) => {
+    const key = `${match.where}:${match.keyword}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  })
   return shown
-    .map(match => `${match.where === 'name' ? 'nome' : 'corpo'}: "${match.keyword}"`)
+    .slice(0, 3)
+    .map(match => `${WHERE_LABEL[match.where]}: "${match.keyword}"`)
     .join(', ')
+}
+
+/** A guessed proposal ordered by how little it rests on: indirect before generic words. */
+function weakness(change: CategorizeChange): number {
+  const first = change.inference.matches[0]
+  if (first === undefined) return 9
+  if (first.where === 'host' || first.where === 'path') return 0
+  if (first.where === 'body') return 1
+  return 2
 }
 
 /** The dry-run report. A string so the test suite can assert on it without a subprocess. */
 export function formatPlan(plan: CategorizePlan, options: FormatOptions = {}): string {
   const lines: string[] = []
-  const guessed = plan.changed.filter(change => change.inference.guessed)
+  const guessed = plan.changed
+    .filter(change => change.inference.guessed)
+    .sort((a, b) => weakness(a) - weakness(b))
+  const confident = plan.changed.length - guessed.length
   const limit = options.all ? plan.changed.length : SHOW_LIMIT
 
   lines.push(`eventos: ${plan.files}`)
   lines.push(`só com 'community': ${plan.candidates}`)
-  lines.push(`reclassificar: ${plan.changed.length}`)
+  lines.push(`reclassificar: ${plan.changed.length} (${confident} pela evidência do nome ou de tags)`)
   lines.push(`mantidas em 'community': ${plan.kept.length}`)
   lines.push(`confiança baixa: ${guessed.length}`)
-  lines.push(`decisão vinda do corpo: ${plan.bodyEvidence}`)
+  lines.push(
+    'evidência que decidiu: '
+    + `nome ${plan.byEvidence.name}, tags ${plan.byEvidence.tags}, corpo ${plan.byEvidence.body}, `
+    + `host ${plan.byEvidence.host}, caminho ${plan.byEvidence.path}`,
+  )
   if (plan.rejected.length > 0) lines.push(`recusados: ${plan.rejected.length}`)
 
   const counts = new Map<CanonicalCategory, number>()
@@ -606,10 +889,13 @@ export function formatPlan(plan: CategorizePlan, options: FormatOptions = {}): s
   }
 
   if (guessed.length > 0) {
-    lines.push('', '-- confiança baixa: uma palavra genérica, ou o corpo sem o nome')
-    for (const change of guessed) {
+    const shown = guessed.slice(0, GUESS_LIMIT)
+    const note = guessed.length > shown.length ? ` de ${guessed.length}; --all mostra todos` : ''
+    lines.push('', `-- confiança baixa: host, caminho, corpo ou uma palavra genérica (${shown.length}${note})`)
+    for (const change of shown) {
       lines.push(`   ${change.file} | ${change.name} -> ${change.to.join(', ')} [${describeEvidence(change.inference.matches)}]`)
     }
+    lines.push('   --write grava só as propostas de nome/tags; --write --guessed inclui estas')
   }
 
   if (plan.rejected.length > 0) {
@@ -622,6 +908,7 @@ export function formatPlan(plan: CategorizePlan, options: FormatOptions = {}): s
 
 function main(): void {
   const write = process.argv.includes('--write')
+  const guessed = process.argv.includes('--guessed')
   const all = process.argv.includes('--all')
   const plan = planCategorization(ROOT)
 
@@ -632,8 +919,10 @@ function main(): void {
     return
   }
 
-  const { written } = applyCategorization(plan)
+  const { written } = applyCategorization(plan, { includeGuessed: guessed })
+  const left = plan.changed.length - written.length
   console.log(`\nescrito: ${written.length} evento(s)`)
+  if (left > 0) console.log(`deixados como estão (confiança baixa): ${left}`)
 }
 
 const entry = process.argv[1]

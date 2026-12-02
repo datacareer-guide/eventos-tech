@@ -41,9 +41,14 @@ function eventSource(options: {
   categories: string[]
   prose?: string
   provider?: string
+  venue?: string
+  city?: string
+  link?: string
+  tags?: string[]
 }): string {
   const categories = options.categories.map(category => `  - ${category}`).join('\n')
   const prose = options.prose ?? `Texto escrito pela curadoria a partir de ${options.provider ?? 'agenda-tech-brasil'}, conferido em 2 de dezembro de 2026.`
+  const tags = options.tags ? `tags:\n${options.tags.map(tag => `  - ${tag}`).join('\n')}\n` : ''
 
   return `---
 name: ${options.name}
@@ -54,21 +59,21 @@ endDate: null
 timezone: America/Sao_Paulo
 allDay: true
 format: in-person
-city: Florianópolis
+city: ${options.city ?? 'Florianópolis'}
 state: SC
 country: BR
-venue: null
+venue: ${options.venue ?? 'null'}
 isFree: true
 price: null
 links:
   - title: Página do evento
-    url: https://example.com/${options.slug}
+    url: ${options.link ?? `https://example.com/${options.slug}`}
 tickets: null
 c4p: null
 categories:
 ${categories}
 image: null
-sources:
+${tags}sources:
   - provider: ${options.provider ?? 'agenda-tech-brasil'}
     url: https://example.com/db.json
     fetchedAt: "2026-12-02T06:00:00.000Z"
@@ -141,6 +146,85 @@ describe('inferência', () => {
     const body =
       'Encontro Mensal acontece em data ainda não anunciada. O formato é online.\n'
     expect(inferEventCategories('Encontro Mensal', body).categories).toEqual([])
+  })
+})
+
+describe('sinais além do nome', () => {
+  it('trata tags declaradas como classificação, não como palpite', () => {
+    const inference = inferEventCategories('Encontro Mensal', '', { tags: ['Kubernetes', 'Containers'] })
+    expect(inference.categories).toEqual(['cloud-native'])
+    expect(inference.guessed).toBe(false)
+    expect(inference.matches[0]).toMatchObject({ where: 'tags', keyword: 'kubernetes' })
+  })
+
+  it('lê o host do link oficial como evidência fraca', () => {
+    const inference = inferEventCategories('Encontro Anual 2025', '', {
+      links: ['https://devopsdays.org/events/2025-floripa'],
+    })
+    expect(inference.categories).toEqual(['devops'])
+    expect(inference.guessed).toBe(true)
+    expect(inference.matches[0]).toMatchObject({ where: 'host', keyword: 'devopsdays.org' })
+  })
+
+  it('não força categoria a partir de um host que não é uma categoria', () => {
+    // GDG is a community, not a track: the host must stay silent.
+    expect(inferEventCategories('DevFest Cerrado 2024', '', { links: ['https://gdg.community.dev/events/x'] }).categories).toEqual([])
+    expect(inferEventCategories('Encontro Anual', '', { links: ['https://thedevconf.com/x'] }).categories).toEqual([])
+  })
+
+  it('lê o slug do grupo de usuário no caminho do link', () => {
+    const inference = inferEventCategories('Dojo de Código', '', {
+      links: ['https://www.meetup.com/grupy-sp/events/304714676/'],
+    })
+    expect(inference.categories).toEqual(['python'])
+    expect(inference.guessed).toBe(true)
+    expect(inference.matches[0]).toMatchObject({ where: 'path', keyword: 'grupy' })
+  })
+
+  it('deixa a fonte agregadora em silêncio: o JSON de origem não tem trilha', () => {
+    const inference = inferEventCategories('Encontro Anual', '', {
+      sources: ['https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json'],
+    })
+    expect(inference.categories).toEqual([])
+  })
+})
+
+describe('vocabulário de marca', () => {
+  it('classifica pelo nome o que a tabela antiga recusava por limite de palavra', () => {
+    expect(inferEventCategories('DevOpsDays Aracaju 2024', '').categories).toEqual(['devops'])
+    expect(inferEventCategories('BSides Brasília 2025', '').categories).toEqual(['security'])
+    expect(inferEventCategories('PHPeste 2024', '').categories).toEqual(['backend'])
+    expect(inferEventCategories('PGConf Brasil 2025', '').categories).toEqual(['data'])
+    expect(inferEventCategories('FrontIn Sampa + Code In The Dark', '').categories).toEqual(['frontend'])
+    expect(inferEventCategories('Meetup arquiteturas escaláveis', '').categories).toEqual(['architecture'])
+  })
+
+  it('mantém em community o que não carrega trilha, mesmo com marca forte no nome', () => {
+    // "Café Quântico" is a quirky name: quantum computing is not a canonical track.
+    expect(inferEventCategories('Café Quântico: Introdução às Tecnologias Quânticas', '').categories).toEqual([])
+    expect(inferEventCategories('TDC Summit São Paulo (2026)', '').categories).toEqual([])
+    expect(inferEventCategories('Campus Party Brasil 2022', '').categories).toEqual([])
+    expect(inferEventCategories('Agile Trends Nordeste (2026)', '').categories).toEqual([])
+    // "Growth hacking" is marketing, and the veto table still cancels it.
+    expect(inferEventCategories('Growth Hacking e Destaque para a sua Startup', '').categories).toEqual([])
+  })
+})
+
+describe('cidade e local nunca classificam', () => {
+  it('ignora um local que parece uma palavra-chave', () => {
+    const root = tempRoot()
+    const source = eventSource({
+      name: 'Café Quântico',
+      slug: 'cafe-quantico',
+      categories: ['community'],
+      venue: 'Instituto Python',
+      city: 'Dados Gerais',
+    })
+    writeEvent(root, 'cafe-quantico.md', source)
+
+    const plan = planCategorization(root)
+    expect(plan.changed).toEqual([])
+    expect(plan.kept.map(event => event.name)).toEqual(['Café Quântico'])
   })
 })
 
@@ -242,5 +326,44 @@ describe('plano e escrita', () => {
     const result = applyCategorization(planCategorization(root))
     expect(result.written).toEqual([`${EVENTS_DIR}/2026/python-floripa.md`])
     expect(readFileSync(join(root, EVENTS_DIR, '2026', 'campus-party.md'), 'utf8')).toBe(kept)
+  })
+
+  it('não grava a proposta de baixa confiança sem --guessed', () => {
+    const root = tempRoot()
+    const source = eventSource({
+      name: 'Encontro Anual 2026',
+      slug: 'encontro-anual',
+      categories: ['community'],
+      link: 'https://devopsdays.org/events/2026-floripa',
+    })
+    const path = writeEvent(root, 'encontro-anual.md', source)
+
+    const plan = planCategorization(root)
+    expect(plan.changed).toHaveLength(1)
+    expect(plan.changed[0]?.inference.guessed).toBe(true)
+    expect(plan.changed[0]?.to).toEqual(['devops'])
+
+    expect(applyCategorization(plan).written).toEqual([])
+    expect(readFileSync(path, 'utf8')).toBe(source)
+
+    expect(applyCategorization(plan, { includeGuessed: true }).written).toHaveLength(1)
+    expect(parseMarkdownFrontmatter(readFileSync(path, 'utf8'))?.data.categories).toEqual(['devops'])
+  })
+
+  it('recusa reescrever um arquivo com tags, em vez de perder o campo', () => {
+    const root = tempRoot()
+    const source = eventSource({
+      name: 'Encontro Mensal',
+      slug: 'encontro-mensal',
+      categories: ['community'],
+      tags: ['Kubernetes'],
+    })
+    writeEvent(root, 'encontro-mensal.md', source)
+
+    const plan = planCategorization(root)
+    // The tag classifies, but `renderEventFile` has no `tags` field: refusing is
+    // the only option that neither drops the tag nor skips the schema.
+    expect(plan.changed).toEqual([])
+    expect(plan.rejected.map(event => event.reason)).toEqual(['perderia campo(s): tags'])
   })
 })
