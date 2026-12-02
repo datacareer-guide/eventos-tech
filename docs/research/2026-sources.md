@@ -2,20 +2,17 @@
 
 Gathered on 2026-12-02 by the research sub-agent. Method: read `shared/event-schema.ts`
 and `docs/CURATION.md`, cloned the GitHub repo into `/tmp/agenda-tech-brasil` (full
-history in `/tmp/atb-full`), fetched `www.divulga.dev` with `curl`. Nothing was written
-to the repo except this file.
+history in `/tmp/atb-full`), fetched `www.divulga.dev` with `curl`. No other repo change.
 
 Facts below are quoted from the sources as found. No candidate was re-verified against
 the organiser's own page, so step 2 of `CURATION.md` ("Verify every field against the
 organiser's page") is still owed before any of these becomes an event file. Dates are
-date-only `YYYY-MM-DD` because neither source publishes a start time; with no local
-time there is no offset to write, and `allDay: true` / `timezone: America/Sao_Paulo`
-apply. Venue and image are called out per section instead of as columns because they
-are uniform or absent.
+date-only `YYYY-MM-DD` because neither source publishes a start time; with no local time
+there is no offset to write, and `allDay: true` / `timezone: America/Sao_Paulo` apply.
+Venue and image are called out per section because they are uniform or absent.
 
-Rights rule for both sources: consume **facts plus links** (name, date, city/UF,
-format, official URL). Never paste the source's own prose into a `content/events/`
-body — `CURATION.md` requires a written body in pt-BR.
+Rights rule for both: consume **facts plus links**. Never paste the source's prose into
+a `content/events/` body — `CURATION.md` requires a body written in pt-BR.
 
 ---
 
@@ -33,8 +30,8 @@ the project as a provider in `sources[]`.
 - GitHub API on 2026-12-02: 5904 stars, 1822 commits, `archived: false`,
   `open_issues: 27`, `pushed_at: 2026-11-27`.
 - `main` head is `86a7496` "Arquivar: 2026 (#1624)", 2026-10-26. Commits per month in
-  2026: 02→95, 05→20, 09→20, 10→13. Branches `feature/add-event-issue-1638..1642`
-  were pushed 2026-11-27, so submissions keep arriving faster than they merge.
+  2026: 02→95, 05→20, 09→20, 10→13. Branches `feature/add-event-issue-1638..1642` were
+  pushed 2026-11-27, so submissions arrive faster than they merge.
 - No 2027 event anywhere in the database; `Select Experience` and `Latinoware 2026`
   sit in `tba[]` with no date. It records what was submitted, it is not a forward calendar.
 
@@ -48,7 +45,7 @@ the project as a provider in `sources[]`.
 | `src/add_event.py`, `remove_event.py`, `archive.py`, `validate_database.py` | mutation and validation tooling, driven by `.github/ISSUE_TEMPLATE/` forms |
 
 Volume: **884 events** (`2022: 63, 2023: 64, 2024: 319, 2025: 349, 2026: 89`) plus 2 in
-`tba`. 2026 format split: `presencial` 68, `híbrido` 13, `online` 8.
+`tba`. 2026 split: `presencial` 68, `híbrido` 13, `online` 8.
 
 ### Fields, and the mapping to our schema
 
@@ -114,7 +111,7 @@ Status `as of 2026-12-02`: `past` = last day already gone, `open` = still ahead,
 | Latinoware 2026 | unknown | unknown | Foz do Iguaçu | PR | in-person | https://latinoware.org/ | `tba[1]` | tbd |
 
 Pointers are relative to `eventos[2026]` at commit `86a7496`. Only one 2026 candidate is
-still upcoming; the rest are backfill and "next edition" leads, not upcoming-list material.
+still upcoming; the rest are backfill and next-edition leads, not upcoming-list material.
 
 ---
 
@@ -167,11 +164,10 @@ and the Next.js flight chunks carry no event objects (`"id"`, `"slug"`, `"cidade
 4. **`Grátis` and `Perto` one-tap switches in the filter bar** — the two filters people actually use, promoted out of the advanced panel.
 5. **Relative state on the detail page** — `Em 3 dias` / `Já aconteceu` beside the weekday and full date tells a reader whether acting is still possible.
 
-Also seen, cheap to copy: tech-tag chips with a `+N` overflow badge, a "Outros eventos de
-<categoria>" strip reusing the row component on the detail page, and a search placeholder
-that names the facets ("Buscar por evento, tema, tecnologia ou cidade…"). Images: **none**
-— the home page and the event page contain zero `<img>` elements and no `og:image`, so
-image URLs are unknown for every sample below.
+Also seen: tech-tag chips with a `+N` overflow badge, an "Outros eventos de <categoria>"
+strip reusing the row component on the detail page, and a search placeholder naming the
+facets. Images: **none** — the home and event pages contain zero `<img>` elements and no
+`og:image`, so image URLs are unknown for every sample below.
 
 ### Sample events from this site (5 rows)
 
@@ -185,8 +181,8 @@ image URLs are unknown for every sample below.
 
 A sixth, TDCX Porto Alegre (2026-12-09 → 2026-12-10, Porto Alegre/RS, hybrid), publishes
 no official link, so its `links[0]` would be unknown and `sources[].url` its divulga.dev
-page only. Venue is not a field there either: their prose mentions "Auditório da UCSAL,
-em Pituaçu" and "UNINASSAU Graças", a lead for a human to confirm, not a value to lift.
+page only. Venue is not a field either: their prose mentions "Auditório da UCSAL, em
+Pituaçu" and "UNINASSAU Graças", a lead for a human to confirm, not a value to lift.
 
 ---
 
@@ -197,7 +193,7 @@ em Pituaçu" and "UNINASSAU Graças", a lead for a human to confirm, not a value
   Its value is breadth of community editions plus cheap backfill.
 - Source 2 has no consumable feed at all, but its SSR HTML dates 2026 ranges better than
   source 1 and carries the free/format/tech-tag facts the other lacks. An adapter here
-  would parse `a.evento-row` and `/eventos/<slug>` pages, capped and attributed;
-  `CURATION.md` still prefers an organiser page over it.
+  would parse `a.evento-row` and `/eventos/<slug>`, capped and attributed; `CURATION.md`
+  still prefers an organiser page over it.
 - Neither source has 2027 data or venues, so 2027 editions and every venue field remain
   hand-curation work.
