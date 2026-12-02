@@ -11,7 +11,10 @@
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
     "test": "vitest run",
-    "validate:events": "jiti scripts/events-validate.ts"
+    "validate:events": "jiti scripts/events-validate.ts",
+    "prebuild": "jiti scripts/build-meta.ts",
+    "pregenerate": "jiti scripts/build-meta.ts",
+    "meta": "jiti scripts/build-meta.ts"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",

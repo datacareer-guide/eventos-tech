@@ -222,6 +222,30 @@
                 {{ submitterLabel }}
               </dd>
             </div>
+            <div v-if="recordDates" class="flex flex-col gap-0.5">
+              <dt class="font-body text-sm text-ink-muted">
+                No site desde
+              </dt>
+              <dd class="font-body text-base text-ink tabular-nums">
+                {{ recordDates.addedAt ? formatLongDate(recordDates.addedAt) : 'data desconhecida' }}
+              </dd>
+            </div>
+            <div v-if="recordDates?.updatedAt" class="flex flex-col gap-0.5">
+              <dt class="font-body text-sm text-ink-muted">
+                Última alteração
+              </dt>
+              <dd class="font-body text-base text-ink tabular-nums">
+                {{ formatLongDate(recordDates.updatedAt) }}
+              </dd>
+            </div>
+            <div v-if="page.verifiedAt" class="flex flex-col gap-0.5">
+              <dt class="font-body text-sm text-ink-muted">
+                Dados conferidos em
+              </dt>
+              <dd class="font-body text-base text-ink tabular-nums">
+                {{ formatLongDate(page.verifiedAt) }}
+              </dd>
+            </div>
           </dl>
         </section>
 
@@ -384,6 +408,15 @@ const categoryLabels = computed(() =>
     .filter((slug): slug is NonNullable<typeof slug> => Boolean(slug))
     .map(slug => getCategoryLabel(slug)),
 )
+
+const recordDates = computed(() => useSiteMeta().eventDates(page.value?.path ?? null))
+
+/** `2026-12-02` -> `2 de dezembro de 2026`, without inventing a timezone. */
+function formatLongDate(value: string): string {
+  const parsed = new Date(`${value}T12:00:00`)
+  if (Number.isNaN(parsed.getTime())) return value
+  return parsed.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+}
 
 const submitterLabel = computed(() => {
   const submitter = page.value?.submitter
