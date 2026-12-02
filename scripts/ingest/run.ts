@@ -12,19 +12,27 @@ import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { agendatechAdapter } from './adapters/agendatech'
 import { cncfAdapter } from './adapters/cncf'
 import { devopsdaysAdapter } from './adapters/devopsdays'
+import { divulgaAdapter } from './adapters/divulga'
 import { lumaAdapter } from './adapters/luma'
+import { meetupAdapter } from './adapters/meetup'
 import { sessionizeAdapter } from './adapters/sessionize'
+import { symplaAdapter } from './adapters/sympla'
 import { planIngest, writePlannedEvents } from './normalize'
 import { verifyCandidate } from './verify'
 import type { AdapterWarning, CandidateEvent, SourceAdapter } from './types'
 
 export const ADAPTERS: readonly SourceAdapter[] = [
   devopsdaysAdapter as SourceAdapter,
-  cncfAdapter as SourceAdapter,
   lumaAdapter as SourceAdapter,
+  cncfAdapter as SourceAdapter,
   sessionizeAdapter as SourceAdapter,
+  agendatechAdapter as SourceAdapter,
+  symplaAdapter as SourceAdapter,
+  divulgaAdapter as SourceAdapter,
+  meetupAdapter as SourceAdapter,
 ]
 
 export interface SourceReport {
