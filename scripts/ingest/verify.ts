@@ -191,6 +191,14 @@ export function extractFacts(html: string): PageFacts | null {
   return jsonLd
 }
 
+/** A date-only value (`2026-12-02`) means the whole day, so an event today is
+ * still running at 09:00. Comparing the bare midnight marked it as ended. */
+function endOfEvent(value: string): number {
+  const parsed = Date.parse(value)
+  if (Number.isNaN(parsed)) return Number.POSITIVE_INFINITY
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? parsed + 86_400_000 - 1 : parsed
+}
+
 /** The page that would know the truth: a curated link first, then the source. */
 export function organiserUrl(candidate: CandidateEvent): string | null {
   const link = (candidate.links ?? []).find(entry => /^https?:\/\//i.test(entry.url))
@@ -220,7 +228,7 @@ export async function verifyCandidate(
   }
 
   const ended = candidate.endDate ?? candidate.startDate
-  if (ended && Date.parse(ended) < Date.now()) {
+  if (ended && endOfEvent(ended) < Date.now()) {
     return { ...base, decision: 'ignorado', note: 'evento já aconteceu, verificação não se aplica' }
   }
 

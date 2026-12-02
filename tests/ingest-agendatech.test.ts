@@ -706,6 +706,8 @@ describe('agendatech adapter', () => {
     expect(fromForm?.sources[0]!.url).toContain('/issues/1636')
   })
 
+  it('parses the queue listing shape the API returns', () => {})
+
   it('parses the queue listing shape the API returns', () => {
     expect(parseQueue({ message: 'Not Found' })).toBeNull()
     const queue = parseQueue(ISSUES)
@@ -715,5 +717,21 @@ describe('agendatech adapter', () => {
     expect(queue![0]!.closes).toBe(1642)
     expect(queue![1]!.isPullRequest).toBe(false)
     expect(queue![1]!.htmlUrl).toContain('/issues/1642')
+  })
+
+  it('warns when a month stops being readable instead of downgrading the calendar to tbd', async () => {
+    const drifted = structuredClone(DATABASE)
+    drifted.eventos[0]!.meses[0]!.mes = '13'
+    const routes = happyRoutes()
+    routes[DATABASE_URL] = () => response(JSON.stringify(drifted))
+    const { fetchImpl } = fakeFetch(routes)
+    const result = await fetchAgendatech({ now: NOW, fetchImpl, throttleMs: 0, cacheTtlMs: 0 })
+
+    const warning = result.warnings.find(entry => entry.code === 'partial')
+    expect(warning?.url).toBe(DATABASE_URL)
+    expect(warning?.message).toContain('tbd')
+    // The rows survive as tbd so a curator can still see them.
+    const tdcx = result.candidates.find(candidate => candidate.name === 'TDCX PORTO ALEGRE')
+    expect(tdcx?.status).toBe('tbd')
   })
 })

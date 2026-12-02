@@ -108,8 +108,8 @@ host-level stop on 403/429. A parse that yields zero rows from a non-empty page 
   word-bounded tech signal, with 1 duplicate against the corpus. Verification confirmed
   each one through the event page JSON-LD. Price stays empty by design.
 - **DevOpsDays**: exists, now fills `image` from `masthead_background` or `event_logo`.
-- **CNCF**: still calls `/api/`, which robots disallows. Needs the sitemap + JSON-LD path.
-- **Sympla, divulga, Meetup groups, agenda-tech queue**: not written yet.
+- **CNCF**: rewritten to the sitemap + JSON-LD path, two-second spacing for the `Crawl-delay`. No `/api/` call remains.
+- **Sympla, divulga, Meetup groups, agenda-tech queue**: written and registered. Sympla confirmed 14 of 14 candidates against the event pages and 12 were imported; divulga found 4 new events; Meetup walks the one group linked from content; agenda-tech backfills the archive and reads the open PR diffs for the 2027 radar.
 - **Past events skip verification.** A 2025 edition needs no live confirmation; the
   verifier returns `ignorado` and the archive keeps the provider's dates.
 

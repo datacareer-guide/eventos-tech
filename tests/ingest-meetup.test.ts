@@ -338,7 +338,7 @@ describe('fetchMeetup', () => {
       return response('not found', 404)
     }) as unknown as typeof fetch
 
-    const result = await fetchMeetup({ now: NOW, fetchImpl, throttleMs: 0, cacheTtlMs: 0 })
+    const result = await fetchMeetup({ now: NOW, fetchImpl, throttleMs: 0, cacheTtlMs: 0, groups: [GROUP] })
 
     expect(result.source).toBe('meetup')
     expect(result.fetchedAt).toBe(FETCHED_AT)
@@ -355,7 +355,7 @@ describe('fetchMeetup', () => {
     const fetchImpl = meetupFetch({
       [FEED_URL]: response('<html><title>Just a moment...</title></html>'),
     })
-    const result = await fetchMeetup({ now: NOW, fetchImpl, throttleMs: 0, cacheTtlMs: 0 })
+    const result = await fetchMeetup({ now: NOW, fetchImpl, throttleMs: 0, cacheTtlMs: 0, groups: [GROUP] })
     expect(result.candidates).toHaveLength(0)
     expect(result.warnings.some(warning => warning.code === 'shape-changed')).toBe(true)
     expect(result.warnings.some(warning => warning.code === 'zero-results')).toBe(true)
@@ -392,6 +392,7 @@ describe('fetchMeetup', () => {
       fetchImpl: meetupFetch({ [FEED_URL]: response('nope', 403) }),
       throttleMs: 0,
       cacheTtlMs: 0,
+      groups: [GROUP],
     })
     expect(result.candidates).toHaveLength(0)
     expect(result.warnings.every(warning => warning.code === 'blocked' || warning.code === 'zero-results')).toBe(true)

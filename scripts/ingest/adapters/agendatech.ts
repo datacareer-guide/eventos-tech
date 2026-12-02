@@ -356,6 +356,16 @@ function rowsFrom(raw: unknown, context: RowContext): AgendaParse[] {
 }
 
 /**
+ * Rows that state a day but lost their year/month. A silently re-spelled `mes`
+ * would otherwise turn a whole calendar into `tbd` without a report line.
+ */
+function undatedWithDays(parsed: AgendaParse[]): number {
+  return parsed.filter(
+    entry => entry.kind === 'record' && entry.record.days.length > 0 && entry.record.startDate === null,
+  ).length
+}
+
+/**
  * `{ eventos: [{ ano, meses: [{ mes, eventos: [row] }] }], tba: [row] }` -> records.
  * `null` means the tree itself is gone, which is a `shape-changed` warning; an
  * empty tree is a legitimate `zero-results`.
@@ -821,6 +831,14 @@ export async function fetchAgendatech(options: AdapterOptions = {}): Promise<Ada
       }
 
       notes.push(`fila: PR #${item.number} trouxe ${parsed.length} evento(s)`)
+      const orphaned = undatedWithDays(parsed)
+      if (orphaned > 0) {
+        warnings.push({
+          code: 'partial',
+          url: diffUrl,
+          message: `${orphaned} evento(s) do diff trazem dia mas não ano/mês; entraram como tbd`,
+        })
+      }
       keep(parsed, diffUrl)
       if (item.closes !== null) consumed.add(item.closes)
     }
@@ -868,6 +886,14 @@ export async function fetchAgendatech(options: AdapterOptions = {}): Promise<Ada
       }
       else {
         notes.push(`backfill: ${parsed.length} linha(s) em ${DATABASE_PATH} (${BRANCH})`)
+        const orphaned = undatedWithDays(parsed)
+        if (orphaned > 0) {
+          warnings.push({
+            code: 'partial',
+            url: DATABASE_URL,
+            message: `${orphaned} linha(s) trazem dia mas o mês/ano não foi reconhecido; entraram como tbd`,
+          })
+        }
         backfill = parsed
       }
     }

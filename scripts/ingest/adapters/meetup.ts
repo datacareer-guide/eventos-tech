@@ -711,7 +711,13 @@ function isHostRefusal(status: number): boolean {
  * refuses becomes a warning; a feed that answers with something that is not a
  * calendar becomes `shape-changed`, never an empty week.
  */
-export async function fetchMeetup(options: AdapterOptions = {}): Promise<AdapterResult> {
+/** `groups` lets a test pin the walk; the run itself always widens the list
+ * with whatever the content files already link. */
+export interface MeetupOptions extends AdapterOptions {
+  groups?: string[]
+}
+
+export async function fetchMeetup(options: MeetupOptions = {}): Promise<AdapterResult> {
   const now = clock(options)
   const nowIso = stamp(now)
   const client = http(options)
@@ -725,8 +731,8 @@ export async function fetchMeetup(options: AdapterOptions = {}): Promise<Adapter
   let requests = 0
   let stopped = false
 
-  const fromContent = discoverGroupsFromContent(contentEventsDir())
-  const groups = [...new Set([...fromContent, ...MEETUP_GROUPS])].sort()
+  const fromContent = options.groups ? [] : discoverGroupsFromContent(contentEventsDir())
+  const groups = [...new Set([...(options.groups ?? []), ...fromContent, ...MEETUP_GROUPS])].sort()
   if (fromContent.length > 0) {
     notes.push(`content/events: ${fromContent.length} grupo(s) vindos do próprio conteúdo`)
   }
