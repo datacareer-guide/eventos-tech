@@ -28,6 +28,7 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
+
 Python Sul 2025 - Porto Alegre acontece em 21 a 23 de novembro de 2025, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Python.

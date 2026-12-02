@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página do evento
     url: https://www.meetup.com/microsoft-reactor-sao-paulo/events/307942759
+  - title: Página do evento
+    url: https://developer.microsoft.com/en-us/reactor/events/25949/
 tickets: null
 c4p: null
 categories:
@@ -27,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Pyladies e Grupy-SP no Microsoft Reactor acontece em 6 de junho de 2025, em São Paulo, SP. O formato é presencial.
 

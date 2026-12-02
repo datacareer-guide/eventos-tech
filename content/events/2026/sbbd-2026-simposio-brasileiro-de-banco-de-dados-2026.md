@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/sbbd-2026-simposio-brasileiro-de-banco-de-dados
+  - title: Página do evento
+    url: https://sbbd.org.br/2026/
 tickets: null
 c4p: null
 categories:
@@ -27,8 +29,12 @@ sources:
   - provider: divulga.dev
     url: https://www.divulga.dev/?quando=passados
     fetchedAt: "2026-12-02T06:00:32.324Z"
+  - provider: agenda-tech-brasil
+    url: https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json
+    fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 SBBD 2026 — Simpósio Brasileiro de Banco de Dados acontece em 8 a 11 de setembro de 2026, em São Carlos, SP. O formato é presencial.
 

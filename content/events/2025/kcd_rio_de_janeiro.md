@@ -1,35 +1,31 @@
 ---
 name: KCD Rio de Janeiro 2025
+slug: kcd-rio-de-janeiro-2025-cloud-2025
+status: confirmed
 startDate: "2025-03-22T09:00:00-03:00"
 endDate: "2025-03-22T18:00:00-03:00"
+timezone: America/Sao_Paulo
+allDay: true
 format: in-person
-status: confirmed
 city: Rio de Janeiro
 state: RJ
+country: BR
 venue: null
 isFree: false
 price: null
-categories:
-  - cloud-native
-  - devops
-image:
-  src: "https://res.cloudinary.com/startup-grind/image/fetch/c_scale,w_2560/c_crop,h_650,w_2560,y_0.0_mul_h_sub_0.0_mul_650/c_crop,h_650,w_2560/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/https://res.cloudinary.com/startup-grind/image/upload/c_fill%2Cdpr_2.0%2Cf_auto%2Cg_center%2Cq_auto:good/v1/gcs/platform-data-cncf/chapter_banners/kcd-rj-linkedin-using-krol_XyNMnGt.png"
-  alt: "Banner do KCD Rio de Janeiro 2025"
 links:
-  - title: "LinkedIn"
-    url: "https://www.linkedin.com/company/kcdrio/"
-    icon: "GlobeAltIcon"
-  - title: "Instagram"
-    url: "https://www.instagram.com/kcdrio/"
-    icon: "ChatBubbleLeftIcon"
-  - title: "CNCF Community"
-    url: "https://community.cncf.io/kcd-brasil/"
-    icon: "CodeBracketIcon"
+  - title: LinkedIn
+    url: https://www.linkedin.com/company/kcdrio/
+    icon: GlobeAltIcon
+  - title: Instagram
+    url: https://www.instagram.com/kcdrio/
+    icon: ChatBubbleLeftIcon
+  - title: CNCF Community
+    url: https://community.cncf.io/kcd-brasil/
+    icon: CodeBracketIcon
 tickets:
   url: https://community.cncf.io/kcd-brasil/
   available: false
-submitter:
-  github: 1cadumagalhaes
 c4p:
   url: https://sessionize.com/kcd-rj-brasil-2025
   description: |
@@ -59,7 +55,19 @@ c4p:
     - "Sessão aberta: Pensou em algo não abordado anteriormente? Então essa é a sua track!"
   startDate: "2024-12-12T18:00:00-03:00"
   endDate: "2025-01-26T23:59:00-03:00"
+categories:
+  - cloud-native
+  - devops
+image:
+  src: https://res.cloudinary.com/startup-grind/image/fetch/c_scale,w_2560/c_crop,h_650,w_2560,y_0.0_mul_h_sub_0.0_mul_650/c_crop,h_650,w_2560/c_fill,dpr_2.0,f_auto,g_center,q_auto:good/https://res.cloudinary.com/startup-grind/image/upload/c_fill%2Cdpr_2.0%2Cf_auto%2Cg_center%2Cq_auto:good/v1/gcs/platform-data-cncf/chapter_banners/kcd-rj-linkedin-using-krol_XyNMnGt.png
+  alt: Banner do KCD Rio de Janeiro 2025
+sources:
+  - provider: agenda-tech-brasil
+    url: https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json
+    fetchedAt: "2026-12-02T06:00:32.324Z"
+verifiedAt: "2026-12-02"
 ---
+
 
 ## Informações sobre o evento ⚠️
 

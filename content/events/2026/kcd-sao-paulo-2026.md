@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/kcd-sao-paulo-2026
+  - title: Página do evento
+    url: https://community2.cncf.io/events/details/cncf-kcd-brasil-presents-kcd-sao-paulo-2026/
 tickets: null
 c4p: null
 categories:
@@ -26,8 +28,12 @@ sources:
   - provider: divulga.dev
     url: https://www.divulga.dev/?quando=passados
     fetchedAt: "2026-12-02T06:00:32.324Z"
+  - provider: agenda-tech-brasil
+    url: https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json
+    fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 KCD São Paulo 2026 acontece em 26 de setembro de 2026, em São Paulo, SP. O formato é presencial.
 
