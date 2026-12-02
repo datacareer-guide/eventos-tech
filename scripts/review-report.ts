@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { isEventUrl } from './duplicate-signals'
 import { parseMarkdownFrontmatter, validateEventFiles } from './events-validate'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -28,6 +29,7 @@ interface Row {
   categories: string[]
   verifiedAt: string | null
   sourceCount: number
+  links: string[]
 }
 
 function load(): Row[] {
@@ -46,6 +48,9 @@ function load(): Row[] {
         categories: Array.isArray(data.categories) ? (data.categories as string[]) : [],
         verifiedAt: typeof data.verifiedAt === 'string' ? data.verifiedAt : null,
         sourceCount: Array.isArray(data.sources) ? (data.sources as unknown[]).length : 0,
+        links: Array.isArray(data.links)
+          ? (data.links as { url?: string }[]).map(link => link.url ?? '').filter(isEventUrl)
+          : [],
       })
     }
   }
@@ -122,6 +127,33 @@ if (report.warnings.length > 0) {
 if (dateless.length > 0) {
   lines.push('## Sem data (ficam em `/anunciados`)', '')
   for (const row of dateless) lines.push(`- ${row.name} — ${row.path}`)
+  lines.push('')
+}
+
+/**
+ * One page claimed by more than one event: either the page is the organiser's
+ * home (several editions) or the record carries the wrong link. Both need a
+ * human, so they are listed with the facts side by side.
+ */
+const byUrl = new Map<string, Row[]>()
+for (const row of rows) {
+  for (const url of row.links) {
+    byUrl.set(url, [...(byUrl.get(url) ?? []), row])
+  }
+}
+const sharedUrls = [...byUrl.entries()]
+  .filter(([, list]) => new Set(list.map(row => row.name)).size > 1)
+  .sort((a, b) => b[1].length - a[1].length)
+
+if (sharedUrls.length > 0) {
+  lines.push('## Mesma página, nomes diferentes', '')
+  lines.push('Cada linha é uma URL usada por mais de um evento. Ou é a home do organizador, e as edições são distintas, ou o registro está com o link errado.', '')
+  for (const [url, list] of sharedUrls) {
+    lines.push(`- ${url}`)
+    for (const row of list.slice(0, 4)) {
+      lines.push(`  - ${row.name} (${row.startDate ?? 'sem data'}, ${row.city ?? 'sem cidade'})`)
+    }
+  }
   lines.push('')
 }
 
