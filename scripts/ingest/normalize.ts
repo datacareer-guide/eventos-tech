@@ -254,7 +254,7 @@ export function buildFrontmatterInput(
         }
       : null,
     categories,
-    image: null,
+    image: candidate.image ?? null,
     sources: candidate.sources,
     verifiedAt: context.verifiedAt,
   }
@@ -448,6 +448,8 @@ export interface IngestPlan {
 export interface PlanContext {
   root: string
   now?: Date
+  /** Backfill: keep events that already ended instead of reporting them as past. */
+  includePast?: boolean
 }
 
 function startOfUtcDay(date: Date): number {
@@ -501,7 +503,7 @@ export function planIngest(candidates: CandidateEvent[], context: PlanContext): 
   const liveRecords: EventRecord[] = [...corpus.records]
 
   for (const candidate of candidates) {
-    if (hasFinished(candidate, now)) {
+    if (hasFinished(candidate, now) && !context.includePast) {
       plan.past.push({ candidate, reason: 'o evento já terminou' })
       continue
     }

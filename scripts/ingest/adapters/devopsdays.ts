@@ -15,7 +15,16 @@
 
 import { parse as parseYaml } from 'yaml'
 
-import { type CandidateEvent, type AdapterOptions, type AdapterResult, type FilteredRecord, clock, http, stamp } from '../types'
+import {
+  type AdapterOptions,
+  type AdapterResult,
+  type CandidateEvent,
+  type CandidateImage,
+  type FilteredRecord,
+  clock,
+  http,
+  stamp,
+} from '../types'
 
 const ORG = 'devopsdays'
 const REPO = 'devopsdays-web'
@@ -198,6 +207,34 @@ export function parseDevopsdaysEvent(
   const tickets = registrationUrl ? { url: registrationUrl } : null
 
   const description = typeof data.description === 'string' ? data.description : ''
+  const image = pickEventImage(data, pageYear, citySlug)
+
+/**
+ * The edition's own artwork, from the two asset fields main.yml publishes.
+ *
+ * `masthead_background` is a wide photo of the city and survives far more often
+ * than `event_logo`: 9 of 13 logo paths answer 404 in the Brazilian set. The URL
+ * is stored as published, the card falls back to its text variant when the file
+ * moves, and `credit` keeps the welcome page so a curator can re-derive it.
+ */
+function pickEventImage(
+  data: Record<string, unknown>,
+  year: number,
+  citySlug: string,
+): CandidateImage | null {
+  const base = `https://www.devopsdays.org/events/${year}-${citySlug}/`
+  for (const key of ['masthead_background', 'event_logo']) {
+    const value = data[key]
+    if (typeof value !== 'string' || !value.trim()) continue
+    const file = value.trim().replace(/^\/+/, '')
+    return {
+      src: `${base}${file}`,
+      alt: `Imagem do DevOpsDays ${citySlug} ${year}`,
+      credit: `${base}welcome/`,
+    }
+  }
+  return null
+}
 
   const candidate: CandidateEvent = {
     externalId: `${pageYear}-${citySlug}`,
@@ -216,6 +253,7 @@ export function parseDevopsdaysEvent(
     signals: [description],
     c4p,
     tickets,
+    image,
     links: [
       {
         title: 'Website',

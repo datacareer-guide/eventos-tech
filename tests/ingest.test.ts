@@ -46,7 +46,7 @@ import {
   writePlannedEvents,
 } from '../scripts/ingest/normalize'
 import { formatReport, parseArgs, runIngest, zeroResultWarnings } from '../scripts/ingest/run'
-import { http, type CandidateEvent } from '../scripts/ingest/types'
+import { http, resetHttpState, USER_AGENT, type CandidateEvent } from '../scripts/ingest/types'
 
 const NOW = new Date('2026-12-02T12:00:00.000Z')
 const FETCHED_AT = '2026-12-02T12:00:00.000Z'
@@ -310,23 +310,137 @@ describe('ingestion I/O', () => {
     expect(readFileSync(path, 'utf8')).toBe('curator edit')
   })
 
-  it('passes a bounded abort signal to every adapter request', async () => {
+  it('passes a bounded abort signal and identifies the project', async () => {
+    resetHttpState()
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('ok'))
     const deadline = vi.spyOn(AbortSignal, 'timeout')
     try {
-      await http({ fetchImpl })('https://example.com', { headers: { accept: 'text/plain' } })
-      expect(deadline).toHaveBeenCalledWith(15_000)
-      expect(fetchImpl).toHaveBeenCalledWith('https://example.com', {
+      await http({ fetchImpl, throttleMs: 0, cacheTtlMs: 0 })('https://example.com', {
         headers: { accept: 'text/plain' },
-        signal: expect.any(AbortSignal),
       })
+      expect(deadline).toHaveBeenCalledWith(15_000)
+      expect(fetchImpl).toHaveBeenCalledTimes(1)
+
+      const [, init] = fetchImpl.mock.calls[0]!
+      const headers = init?.headers as Headers
+      expect(headers.get('accept')).toBe('text/plain')
+      expect(headers.get('user-agent')).toBe(USER_AGENT)
+      expect(init?.signal).toBeInstanceOf(AbortSignal)
     } finally {
       deadline.mockRestore()
     }
   })
+
+  it('reuses a cached GET and never caches a POST', async () => {
+    resetHttpState()
+    const fetchImpl = vi.fn<typeof fetch>()
+      .mockImplementation(async () => new Response('payload', { headers: { 'content-type': 'text/plain' } }))
+    const client = http({ fetchImpl, throttleMs: 0, cacheTtlMs: 60_000 })
+
+    const first = await client('https://example.com/data')
+    const second = await client('https://example.com/data')
+    expect(await second.text()).toBe('payload')
+    expect(second.headers.get('content-type')).toBe('text/plain')
+    expect(first.status).toBe(200)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+
+    await client('https://example.com/data', { method: 'POST' })
+    expect(fetchImpl).toHaveBeenCalledTimes(2)
+  })
+
+  it('spaces requests to the same host', async () => {
+    resetHttpState()
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('ok'))
+    const client = http({ fetchImpl, throttleMs: 60, cacheTtlMs: 0 })
+
+    const started = Date.now()
+    await client('https://one.example.com/a')
+    await client('https://one.example.com/b')
+    expect(Date.now() - started).toBeGreaterThanOrEqual(50)
+
+    const otherHost = Date.now()
+    await client('https://two.example.com/a')
+    expect(Date.now() - otherHost).toBeLessThan(40)
+  })
+
+  it('carries the candidate image into the frontmatter', () => {
+    const root = fixtureRoot()
+    const plan = planIngest(
+      [candidate({
+        image: {
+          src: 'https://example.test/logo.webp',
+          alt: 'Logo do DevOpsDays Recife 2026',
+          credit: 'https://example.test/recife',
+        },
+      })],
+      { root, now: NOW },
+    )
+    expect(plan.planned[0]!.frontmatter.image).toEqual({
+      src: 'https://example.test/logo.webp',
+      alt: 'Logo do DevOpsDays Recife 2026',
+      credit: 'https://example.test/recife',
+    })
+  })
+
+  it('writes an ended event only when the backfill flag is on', () => {
+    const root = fixtureRoot()
+    const past = candidate({
+      name: 'TDC Florianópolis 2025',
+      startDate: '2025-06-11T09:00:00-03:00',
+      endDate: '2025-06-13T19:00:00-03:00',
+      city: 'Florianópolis',
+      state: 'SC',
+    })
+
+    const withoutFlag = planIngest([past], { root, now: NOW })
+    expect(withoutFlag.planned).toHaveLength(0)
+    expect(withoutFlag.past).toHaveLength(1)
+
+    const withFlag = planIngest([past], { root, now: NOW, includePast: true })
+    expect(withFlag.planned).toHaveLength(1)
+    expect(withFlag.planned[0]!.path).toContain('2025/')
+    expect(withFlag.past).toHaveLength(0)
+  })
 })
 
 describe('devopsdays adapter', () => {
+  it('takes the edition artwork from the masthead, then the logo', () => {
+    const withMasthead = RECIFE_YAML.replace(
+      'name: "2026-recife"',
+      'name: "2026-recife"\nmasthead_background: "background.jpg"\nevent_logo: "logo.png"',
+    )
+    const result = parseDevopsdaysEvent(withMasthead, {
+      citySlug: 'recife',
+      fetchedAt: FETCHED_AT,
+      nowYear: 2026,
+    })
+    expect(result.kind).toBe('candidate')
+    if (result.kind !== 'candidate') return
+    expect(result.candidate.image).toEqual({
+      src: 'https://www.devopsdays.org/events/2026-recife/background.jpg',
+      alt: 'Imagem do DevOpsDays recife 2026',
+      credit: 'https://www.devopsdays.org/events/2026-recife/welcome/',
+    })
+
+    const logoOnly = RECIFE_YAML
+      .replace('name: "2026-recife"', 'name: "2026-recife"\nevent_logo: "logo.png"')
+    const second = parseDevopsdaysEvent(logoOnly, {
+      citySlug: 'recife',
+      fetchedAt: FETCHED_AT,
+      nowYear: 2026,
+    })
+    if (second.kind !== 'candidate') throw new Error('expected a candidate')
+    expect(second.candidate.image?.src).toBe('https://www.devopsdays.org/events/2026-recife/logo.png')
+
+    const without = parseDevopsdaysEvent(RECIFE_YAML, {
+      citySlug: 'recife',
+      fetchedAt: FETCHED_AT,
+      nowYear: 2026,
+    })
+    if (without.kind !== 'candidate') throw new Error('expected a candidate')
+    expect(without.candidate.image).toBeNull()
+  })
+
   it('maps a main.yml into a validated candidate', () => {
     const result = parseDevopsdaysEvent(RECIFE_YAML, {
       citySlug: 'recife',
@@ -407,7 +521,7 @@ describe('devopsdays adapter', () => {
       return response('not found', 404)
     }) as unknown as typeof fetch
 
-    const result = await fetchDevopsdays({ now: NOW, fetchImpl })
+    const result = await fetchDevopsdays({ now: NOW, fetchImpl, throttleMs: 0 })
     expect(result.source).toBe('devopsdays')
     expect(result.candidates).toHaveLength(1)
     expect(result.candidates[0]!.name).toBe('DevOpsDays Recife 2026')
@@ -418,7 +532,7 @@ describe('devopsdays adapter', () => {
 
   it('warns loudly when the listing is blocked', async () => {
     const fetchImpl = (async () => response('rate limited', 403)) as unknown as typeof fetch
-    const result = await fetchDevopsdays({ now: NOW, fetchImpl })
+    const result = await fetchDevopsdays({ now: NOW, fetchImpl, throttleMs: 0 })
     expect(result.candidates).toHaveLength(0)
     expect(result.warnings.some(warning => warning.code === 'blocked')).toBe(true)
     expect(result.warnings.some(warning => warning.code === 'zero-results')).toBe(true)
@@ -577,7 +691,7 @@ describe('luma adapter', () => {
 
   it('reports a page without a readable payload instead of an empty city', async () => {
     const fetchImpl = (async () => response('<html>nothing</html>')) as unknown as typeof fetch
-    const result = await fetchLuma({ now: NOW, fetchImpl })
+    const result = await fetchLuma({ now: NOW, fetchImpl, throttleMs: 0 })
     expect(result.candidates).toHaveLength(0)
     expect(result.warnings.filter(warning => warning.code === 'zero-results')).toHaveLength(
       // one per page, plus the summary warning
@@ -688,14 +802,15 @@ describe('run report', () => {
   })
 
   it('parses the CLI flags and rejects contradictory ones', () => {
-    expect(parseArgs([])).toEqual({ dryRun: true, help: false })
-    expect(parseArgs(['--write'])).toEqual({ dryRun: false, help: false })
+    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, help: false })
+    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, help: false })
     expect(parseArgs(['--source', 'luma', '--dry-run'])).toEqual({
       dryRun: true,
+      includePast: false,
       help: false,
       sources: ['luma'],
     })
-    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, help: false })
+    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, help: false })
     expect(parseArgs(['--dry-run', '--write'])).toEqual({
       error: '--dry-run and --write are mutually exclusive',
     })

@@ -61,6 +61,8 @@ export interface RunOptions {
   root: string
   now?: Date
   dryRun?: boolean
+  /** Backfill: write events that already ended instead of dropping them. */
+  includePast?: boolean
   /** Adapter names to run; omitted means every adapter. */
   sources?: string[]
 }
@@ -108,7 +110,7 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
     })
   }
 
-  const plan = planIngest(allCandidates, { root: options.root, now })
+  const plan = planIngest(allCandidates, { root: options.root, now, includePast: options.includePast })
 
   const report: RunReport = {
     root: options.root,
@@ -210,6 +212,7 @@ export function formatReport(report: RunReport): string[] {
 const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
 
   --source <name|all>  adapter to run (${ADAPTERS.map(adapter => adapter.name).join(', ')}); default all
+  --include-past       also write events that already ended (backfill)
   --dry-run            plan only, write nothing (default)
   --write              create the planned files under content/events/<year>/
   --help               this text
@@ -217,12 +220,13 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
 
 interface CliArgs {
   dryRun: boolean
+  includePast: boolean
   sources?: string[]
   help: boolean
 }
 
 export function parseArgs(argv: string[]): CliArgs | { error: string } {
-  const args: CliArgs = { dryRun: true, help: false }
+  const args: CliArgs = { dryRun: true, includePast: false, help: false }
   let explicitMode = false
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -241,6 +245,10 @@ export function parseArgs(argv: string[]): CliArgs | { error: string } {
       if (explicitMode) return { error: '--dry-run and --write are mutually exclusive' }
       explicitMode = true
       args.dryRun = false
+      continue
+    }
+    if (arg === '--include-past') {
+      args.includePast = true
       continue
     }
     if (arg === '--source') {
@@ -281,7 +289,12 @@ async function main(): Promise<number> {
 
   let report: RunReport
   try {
-    report = await runIngest({ root, dryRun: parsed.dryRun, sources: parsed.sources })
+    report = await runIngest({
+      root,
+      dryRun: parsed.dryRun,
+      includePast: parsed.includePast,
+      sources: parsed.sources,
+    })
   } catch (error) {
     console.error(`ingest: ${error instanceof Error ? error.message : String(error)}`)
     return 1
