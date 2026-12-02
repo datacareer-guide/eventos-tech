@@ -1,0 +1,201 @@
+name: Apply event submission
+
+# The form behind the site's "Submeter" button (`new_event.yml`) opens an issue
+# labeled `event`, and nothing read it: an event existed only when a human wrote
+# `content/events/<year>/<slug>.md` by hand. This job closes that gap — the
+# submission becomes a validated file and a pull request a curator merges
+# (ADR 003: the merge is the curation decision). Sibling of
+# `apply-issue-edit.yml`, and it uses the same security model, in full:
+#
+# - The trigger is `issues`, never `pull_request_target`. Nothing checks out or
+#   runs code proposed by the issue; the checkout is `main`, the trusted branch,
+#   so an issue author cannot execute a script of their own in this job.
+# - The issue body and title are untrusted input. They reach the script only
+#   through `env:` — never inside a `run:` block as `${{ }}`, which is how
+#   Actions script injection happens.
+# - Anyone can open an issue, so the job refuses to act unless GitHub reports
+#   `write` (or stronger) permission for the author. That check is read-only,
+#   runs first, and is the only gate: a stranger gets a comment, no branch, no
+#   PR, and nothing is installed for them.
+# - The token is scoped per job (`contents`, `issues`, `pull-requests`) and
+#   never leaves the runner; no other secret is used.
+# - The payload is bounded by `scripts/apply-issue-new-event.ts`: canonical
+#   categories only, ISO dates with an offset, a required source URL, a strict
+#   schema, and no overwrite of an existing event. A payload the schema rejects
+#   produces a comment with the problems and no pull request.
+# - The PR is never auto-merged, and the content gate (`validate:events`) runs
+#   before it is opened.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apply-new-event-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: Validate the submission and open a pull request
+    if: |
+      contains(github.event.issue.labels.*.name, 'event') &&
+      github.repository == 'datacareer-guide/eventos-tech'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      WORK: ${{ runner.temp }}
+    steps:
+      # Read-only, and deliberately first: no checkout, no install, nothing
+      # write-capable happens before the author is known to be a collaborator
+      # with write access.
+      - name: Check the issue author has write access
+        id: permission
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          permission=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${AUTHOR}/permission" --jq '.permission' 2>/dev/null || echo none)
+          case "$permission" in
+            admin|maintain|write) allowed=true ;;
+            *) allowed=false ;;
+          esac
+          echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
+          echo "Autor ${AUTHOR}: permissão '${permission}' (allowed=${allowed})"
+
+      - name: Comment and stop when the author cannot write
+        if: steps.permission.outputs.allowed != 'true'
+        run: |
+          cat > "$WORK/denied.md" <<'EOF'
+          Obrigado pela submissão. Este fluxo só aplica envios feitos por quem tem permissão de
+          escrita no repositório, então nenhum pull request foi aberto.
+
+          A issue fica aberta para a curadoria avaliar o evento manualmente.
+          EOF
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$WORK/denied.md"
+          echo "::notice::Issue #${ISSUE_NUMBER} não aplicada: o autor não tem permissão de escrita."
+
+      - name: Checkout main
+        if: steps.permission.outputs.allowed == 'true'
+        uses: actions/checkout@v4
+        with:
+          # The trusted branch, never the issue's content.
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        if: steps.permission.outputs.allowed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.permission.outputs.allowed == 'true'
+        run: npm ci
+
+      # Issue text crosses the shell boundary only as env data, then is written
+      # by a static Node snippet to a file. The parser receives that file, never
+      # a shell-interpolated issue body.
+      - name: Validate the submission
+        id: apply
+        if: steps.permission.outputs.allowed == 'true'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          node -e 'require("node:fs").writeFileSync(process.argv[1], process.env.ISSUE_BODY ?? "", "utf8")' "$WORK/issue-body.md"
+          set +e
+          npx --no-install jiti scripts/apply-issue-new-event.ts \
+            --body-file "$WORK/issue-body.md" \
+            --pr-body "$WORK/pr-body.md" \
+            --comment "$WORK/comment.md" \
+            --result "$WORK/result.json" \
+            --issue-number "$ISSUE_NUMBER"
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          cat "$WORK/result.json" || true
+          if [ "$status" -eq 0 ]; then
+            node -e 'const fs=require("node:fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));for(const k of ["slug","file"]){process.stdout.write(k+"="+r[k]+"\n")}' "$WORK/result.json" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+
+      - name: Comment the submission errors on the issue
+        if: steps.apply.outputs.status != '' && steps.apply.outputs.status != '0'
+        run: |
+          if [ -s "$WORK/comment.md" ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$WORK/comment.md"
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "A submissão não pôde ser validada. Log: ${RUN_URL}"
+          fi
+          echo "::error::Submissão recusada; veja o comentário na issue #${ISSUE_NUMBER}."
+          exit 1
+
+      - name: Validate events
+        id: validate
+        if: steps.apply.outputs.status == '0'
+        run: |
+          set +e
+          npm run validate:events > "$WORK/validate.log" 2>&1
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          tail -n 40 "$WORK/validate.log"
+          exit 0
+
+      - name: Comment the validation failure on the issue
+        if: steps.validate.outputs.status != '' && steps.validate.outputs.status != '0'
+        env:
+          FILE: ${{ steps.apply.outputs.file }}
+        run: |
+          {
+            echo 'O arquivo gerado deixou `npm run validate:events` em falha, então nenhum pull request foi aberto.'
+            echo
+            echo "Arquivo: \`${FILE}\`"
+            echo
+            echo '```'
+            tail -n 40 "$WORK/validate.log"
+            echo '```'
+          } > "$WORK/validate-comment.md"
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$WORK/validate-comment.md"
+          echo "::error::validate:events falhou; veja o comentário na issue #${ISSUE_NUMBER}."
+          exit 1
+
+      - name: Commit the new event on a branch
+        id: push
+        if: steps.validate.outputs.status == '0'
+        env:
+          SLUG: ${{ steps.apply.outputs.slug }}
+          FILE: ${{ steps.apply.outputs.file }}
+        run: |
+          branch="event/${SLUG}-${ISSUE_NUMBER}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          # One file, the one the script validated: no other path can be staged.
+          git add -- "$FILE"
+          git commit -m "content: add ${SLUG} (#${ISSUE_NUMBER})"
+          git push --set-upstream origin "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request quoting the issue
+        if: steps.push.outputs.branch != ''
+        env:
+          BRANCH: ${{ steps.push.outputs.branch }}
+          SLUG: ${{ steps.apply.outputs.slug }}
+        run: |
+          url=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "content: adiciona ${SLUG}" \
+            --body-file "$WORK/pr-body.md")
+          echo "Pull request: ${url}" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::PR aberto: ${url}"

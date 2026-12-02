@@ -30,6 +30,8 @@ export interface CandidateTickets {
   startDate?: string | null
   endDate?: string | null
   available?: boolean
+  /** Only a source that publishes discounts has these; absent stays absent. */
+  couponCodes?: string[]
   price?: CandidatePrice | null
 }
 
@@ -38,6 +40,8 @@ export interface CandidateC4p {
   startDate?: string | null
   endDate?: string | null
   description?: string
+  requirements?: string[]
+  suggestions?: string[]
 }
 
 export interface CandidateLink {
