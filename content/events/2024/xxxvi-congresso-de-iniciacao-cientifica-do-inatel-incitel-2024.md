@@ -15,7 +15,7 @@ isFree: false
 price: null
 links:
   - title: Página do evento
-    url: https://sbsc.sbc.org.br/2024/
+    url: https://www.inatel.br/incitel
 tickets: null
 c4p: null
 categories:

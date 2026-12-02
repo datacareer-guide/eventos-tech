@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { isEventUrl } from './duplicate-signals'
+import { isEventUrl, tokens } from './duplicate-signals'
 import { isAggregatorUrl, isSocialUrl } from './standardize-events'
 import { parseMarkdownFrontmatter, validateEventFiles } from './events-validate'
 
@@ -147,10 +147,26 @@ for (const row of rows) {
   }
 }
 
+/** Do the names on this page share any distinctive word? */
+function namesShareWord(list: Row[]): boolean {
+  for (let i = 0; i < list.length; i += 1) {
+    for (let j = i + 1; j < list.length; j += 1) {
+      const right = new Set(tokens(list[j]!.name))
+      if (tokens(list[i]!.name).some(token => right.has(token))) return true
+    }
+  }
+  return false
+}
+
+/**
+ * A shared page is only wrong when the names have nothing in common. Editions in
+ * different cities and years legitimately share the organiser's home, so the
+ * link is reported only when one record points at somebody else's event.
+ */
 const wrongLinks = [...byUrl.entries()].filter(([, list]) => {
   const cities = new Set(list.map(row => (row.city ?? '').toLowerCase()))
   const days = new Set(list.map(row => row.startDate?.slice(0, 10) ?? ''))
-  return cities.size > 1 && days.size > 1
+  return cities.size > 1 && days.size > 1 && !namesShareWord(list)
 })
 
 const socialOnly = rows.filter((row) => {

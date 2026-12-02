@@ -15,7 +15,7 @@ isFree: false
 price: null
 links:
   - title: Página do evento
-    url: https://sbmf24.ifes.edu.br/
+    url: https://thedevconf.com/tdc/2024/index.html
 tickets: null
 c4p: null
 categories:
