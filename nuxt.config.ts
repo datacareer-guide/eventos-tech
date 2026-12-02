@@ -1,5 +1,11 @@
 import tailwindcss from '@tailwindcss/vite'
 
+const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+
+/** Routes whose pages ship in Phase 4. Listing them here keeps `crawlLinks`
+ * from failing the static build on a link that already exists in the markup. */
+const PHASE_4_PATHS = ['/submeter', '/calendar.ics', '/rss.xml']
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -23,6 +29,20 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'pt-BR',
       },
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+      ],
+      meta: [
+        { property: 'og:site_name', content: 'Eventos Tech' },
+        { property: 'og:image', content: `${SITE_URL}/img/og-default.png` },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:locale', content: 'pt_BR' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: `${SITE_URL}/img/og-default.png` },
+        { name: 'theme-color', content: '#0369A1' },
+      ],
     },
   },
   nitro: {
@@ -40,6 +60,11 @@ export default defineNuxtConfig({
     prerender: {
       crawlLinks: true,
       failOnError: true,
+      // Fixed entry points: the year hubs always exist, even with zero events.
+      routes: ['/', '/sobre', '/events/2025', '/events/2026', '/sitemap.xml'],
+      // Linked from the chrome and from the empty states, but created in Phase 4.
+      // `ignore` keeps `failOnError` from turning those crawl hits into build errors.
+      ignore: PHASE_4_PATHS,
     },
   },
   compatibilityDate: '2026-01-01',

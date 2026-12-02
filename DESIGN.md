@@ -24,7 +24,7 @@ Durable visual contract for eventos-tech. Amend here before deviating; implement
 | `--ink` | `#111827` | `#F9FAFB` | primary text |
 | `--ink-muted` | `#4B5563` | `#9CA3AF` | secondary text |
 | `--border` | `#E5E7EB` | `#374151` | hairlines and card edges |
-| `--border-strong` | `#CBD5E1` | `#4B5563` | boundaries that must survive AA non-text |
+| `--border-strong` | `#64748B` | `#6B7280` | boundaries that must survive the 3:1 non-text minimum (4.76:1 on white, 3.76:1 on `#111827`) |
 | status info / success / warning / error | as existing pairs | as existing pairs | always paired with an icon + label |
 
 Contrast: ≥ 4.5:1 for body text, ≥ 3:1 for large text and UI boundaries, measured against the surface actually behind the element.

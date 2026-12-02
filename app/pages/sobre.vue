@@ -1,19 +1,25 @@
 <template>
-  <NuxtLayout>
-    <div v-if="page">
-      <div class="py-8 bg-background-light dark:bg-background-dark">
-        <div class="prose prose-lg dark:prose-invert max-w-none">
-          <ContentRenderer :value="page" />
-        </div>
-      </div>
+  <div class="flex flex-col gap-6">
+    <header class="flex max-w-prose flex-col gap-2">
+      <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
+        Sobre o Eventos Tech
+      </h1>
+      <p class="font-body text-base text-ink-muted">
+        Uma agenda colaborativa de eventos de tecnologia no Brasil, curada pela
+        comunidade e versionada em pull request.
+      </p>
+    </header>
+
+    <div v-if="page" class="prose max-w-prose">
+      <ContentRenderer :value="page" />
     </div>
-  </NuxtLayout>
+  </div>
 </template>
 
 <script setup lang="ts">
-definePageMeta({
-  layout: 'default',
-})
+const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const DESCRIPTION
+  = 'Como funciona o Eventos Tech: curadoria da comunidade, verificação de datas e ingressos, e como enviar ou atualizar um evento por formulário ou pull request.'
 
 const { data: page } = await useAsyncData('page:sobre', () =>
   queryCollection('pages').path('/sobre').first(),
@@ -22,7 +28,25 @@ const { data: page } = await useAsyncData('page:sobre', () =>
 if (!page.value) {
   throw createError({
     statusCode: 404,
-    message: 'Page not found',
+    message: 'Página não encontrada.',
   })
 }
+
+useSeoMeta({
+  title: 'Sobre o Eventos Tech',
+  description: DESCRIPTION,
+  ogType: 'website',
+  ogSiteName: 'Eventos Tech',
+  ogTitle: 'Sobre o Eventos Tech',
+  ogDescription: DESCRIPTION,
+  ogUrl: `${SITE_URL}/sobre`,
+  ogImage: `${SITE_URL}/img/og-default.png`,
+  ogImageAlt: 'Eventos Tech — agenda de eventos de tecnologia no Brasil',
+  ogLocale: 'pt_BR',
+  twitterCard: 'summary_large_image',
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: `${SITE_URL}/sobre` }],
+})
 </script>
