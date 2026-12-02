@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página do evento
     url: http://developer.microsoft.com/pt-br/reactor/events/25931/
+  - title: Página do evento
+    url: https://www.meetup.com/microsoft-reactor-sao-paulo/events/307865224
 tickets: null
 c4p: null
 categories:
@@ -27,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Boas práticas para dominar o GitHub Copilot Chat acontece em 24 de junho de 2025. O formato é online.
 

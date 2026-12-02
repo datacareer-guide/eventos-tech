@@ -15,6 +15,7 @@
 import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
+import { eventLinks, looksLikeSameEdition, sharedEventLink } from './duplicate-signals'
 import { parseMarkdownFrontmatter } from './events-validate'
 import { renderEventFile } from './ingest/normalize'
 import type { EventFrontmatter } from '../shared/event-schema'
@@ -22,76 +23,6 @@ import type { EventFrontmatter } from '../shared/event-schema'
 const ROOT = resolve(import.meta.dirname ?? '.', '..')
 const EVENTS_DIR = join(ROOT, 'content', 'events')
 const WRITE = process.argv.includes('--write')
-
-const STOPWORDS = new Set([
-  'a', 'o', 'as', 'os', 'de', 'da', 'do', 'das', 'dos', 'e', 'em', 'no', 'na', 'para',
-  'com', 'por', 'the', 'of', 'and', 'tech', 'tecnologia', 'technology', 'evento', 'event',
-  'conferencia', 'conference', 'meetup', 'encontro', 'semana', 'week', 'festival', 'summit',
-  'edicao', 'edition', 'brasil', 'brazil', 'brasileiro', 'brasileira', ' internacional',
-  'international', 'online', 'presencial', 'sp', 'rj', 'mg', 'pr', 'sc', 'rs', 'ba', 'pe',
-  'ce', 'df', 'go', 'es', 'pa', 'am', 'pb', 'rn', 'al', 'se', 'pi', 'ma', 'to', 'ac', 'ap',
-  'ro', 'rr', 'ms', 'mt', '2022', '2023', '2024', '2025', '2026', '2027', '2028',
-  'day', 'days', 'dia', 'dias', 'night', 'noite', 'talk', 'talks', 'palestra', 'palestras',
-])
-
-/**
- * The pairing already guarantees the same city, so a shared place name says
- * nothing about the name. Without this, every pair in São Paulo on the same day
- * looks 60% identical.
- */
-const PLACES = new Set([
-  'sao', 'paulo', 'rio', 'janeiro', 'belo', 'horizonte', 'porto', 'alegre', 'curitiba',
-  'florianopolis', 'floripa', 'vitoria', 'salvador', 'recife', 'fortaleza', 'brasilia',
-  'goiania', 'manaus', 'belem', 'natal', 'maceio', 'joao', 'pessoa', 'aracaju', 'palmas',
-  'cuiaba', 'campo', 'grande', 'londrina', 'maringa', 'santos', 'campinas', 'sorocaba',
-  'ribeirao', 'preto', 'joinville', 'blumenau', 'caxias', 'sul', 'niteroi', 'guarulhos',
-])
-
-function deaccent(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
-}
-
-function tokens(name: string): string[] {
-  return deaccent(name)
-    .replace(/[^a-z0-9]+/g, ' ')
-    .split(' ')
-    .filter(token => token.length >= 2 && !STOPWORDS.has(token) && !PLACES.has(token))
-}
-
-function acronym(name: string): string {
-  return tokens(name).map(token => token[0]).join('')
-}
-
-/**
- * Same edition under two names. Three signals, in this order:
- *
- * - one name's acronym appears as a word in the other ("SBBD" against
- *   "41º Simpósio Brasileiro de Banco de Dados");
- * - the distinctive words overlap by at least 60% of the shorter name;
- * - and never when both names carry different numbers, which keeps
- *   "FIAP Meetup 147" away from "FIAP Meetup 148".
- */
-export function sameEdition(a: string, b: string): boolean {
-  const left = tokens(a)
-  const right = tokens(b)
-  if (left.length === 0 || right.length === 0) return false
-
-  const numbers = (list: string[]) => new Set(list.filter(token => /^\d+$/.test(token)))
-  const numbersLeft = numbers(left)
-  const numbersRight = numbers(right)
-  if (numbersLeft.size > 0 && numbersRight.size > 0) {
-    const shared = [...numbersLeft].some(value => numbersRight.has(value))
-    if (!shared) return false
-  }
-
-  const shortA = acronym(a)
-  const shortB = acronym(b)
-  if (shortA.length >= 3 && left.includes(shortB)) return true
-  if (shortB.length >= 3 && right.includes(shortA)) return true
-
-  const shared = left.filter(token => right.includes(token)).length
-  return shared / Math.min(left.length, right.length) >= 0.6
-}
 
 interface Record_ {
   file: string
@@ -180,34 +111,87 @@ function merge(keeper: Record_, donated: Record_): Record<string, unknown> {
 }
 
 const records = listFiles().map(load)
-const groups = new Map<string, Record_[]>()
 
-for (const record of records) {
-  const start = typeof record.data.startDate === 'string' ? record.data.startDate.slice(0, 10) : null
-  const city = typeof record.data.city === 'string' ? deaccent(record.data.city).trim() : ''
-  if (!start || !city) continue
-  const key = `${start}|${city}`
-  groups.set(key, [...(groups.get(key) ?? []), record])
+/** Candidate pairs: same day and city, or the same event page. */
+const candidatePairs: [Record_, Record_][] = []
+const seenPairs = new Set<string>()
+
+function addPair(a: Record_, b: Record_): void {
+  const key = [a.file, b.file].sort().join('\u0000')
+  if (seenPairs.has(key)) return
+  seenPairs.add(key)
+  candidatePairs.push([a, b])
 }
 
-const merged: { keeper: Record_, donated: Record_ }[] = []
-const removed = new Set<string>()
-
-for (const group of groups.values()) {
-  if (group.length < 2) continue
-  const ordered = [...group].sort((a, b) => richness(b) - richness(a) || a.file.localeCompare(b.file))
-  const keeper = ordered[0]!
-  for (const candidate of ordered.slice(1)) {
-    if (!sameEdition(String(keeper.data.name), String(candidate.data.name))) continue
-    if (removed.has(keeper.file)) continue
-    merged.push({ keeper, donated: candidate })
-    removed.add(candidate.file)
-    keeper.data = merge(keeper, candidate)
+const byDayAndCity = new Map<string, Record_[]>()
+for (const record of records) {
+  const start = typeof record.data.startDate === 'string' ? record.data.startDate.slice(0, 10) : null
+  // City is empty for online editions; the day still pairs them, and the name
+  // signal is what decides, so an online meetup never merges by day alone.
+  const city = typeof record.data.city === 'string' ? String(record.data.city).toLowerCase().trim() : ''
+  if (!start) continue
+  const key = `${start}|${city}`
+  byDayAndCity.set(key, [...(byDayAndCity.get(key) ?? []), record])
+}
+for (const group of byDayAndCity.values()) {
+  for (let i = 0; i < group.length; i += 1) {
+    for (let j = i + 1; j < group.length; j += 1) addPair(group[i]!, group[j]!)
   }
 }
 
-for (const { keeper, donated } of merged) {
-  console.log(`${keeper.file.replace(`${ROOT}/`, '')}  <-  ${donated.file.replace(`${ROOT}/`, '')}`)
+/**
+ * Same page, same year, and only when that page belongs to exactly two records.
+ * An organiser index (`thedevconf.com/tdc/2026`, an Instagram profile) is shared
+ * by every edition they run, so a page used by three or more records is a
+ * listing and says nothing about identity.
+ */
+const urlUse = new Map<string, number>()
+for (const record of records) {
+  for (const url of eventLinks(record.data as never)) {
+    urlUse.set(url, (urlUse.get(url) ?? 0) + 1)
+  }
+}
+
+for (let i = 0; i < records.length; i += 1) {
+  for (let j = i + 1; j < records.length; j += 1) {
+    const a = records[i]!
+    const b = records[j]!
+    const shared = sharedEventLink(a.data as never, b.data as never)
+    if (!shared) continue
+    if ((urlUse.get(shared) ?? 0) !== 2) continue
+    const yearA = a.data.dirYear ?? (typeof a.data.startDate === 'string' ? a.data.startDate.slice(0, 4) : null)
+    const yearB = b.data.dirYear ?? (typeof b.data.startDate === 'string' ? b.data.startDate.slice(0, 4) : null)
+    if (yearA !== yearB) continue
+    // Two cities running the same programme are two editions, not a duplicate.
+    const cityA = typeof a.data.city === 'string' ? a.data.city.toLowerCase().trim() : ''
+    const cityB = typeof b.data.city === 'string' ? b.data.city.toLowerCase().trim() : ''
+    if (cityA && cityB && cityA !== cityB) continue
+    addPair(a, b)
+  }
+}
+
+const merged: { keeper: Record_, donated: Record_, reason: string }[] = []
+const removed = new Set<string>()
+
+for (const [a, b] of candidatePairs) {
+  const reason = looksLikeSameEdition(
+    { name: String(a.data.name ?? ''), links: a.data.links as { url?: string }[] | undefined },
+    { name: String(b.data.name ?? ''), links: b.data.links as { url?: string }[] | undefined },
+  )
+  if (!reason) continue
+
+  const ordered = [a, b].sort((x, y) => richness(y) - richness(x) || x.file.localeCompare(y.file))
+  const keeper = ordered[0]!
+  const donated = ordered[1]!
+  if (removed.has(donated.file)) continue
+
+  merged.push({ keeper, donated, reason })
+  removed.add(donated.file)
+  keeper.data = merge(keeper, donated)
+}
+
+for (const { keeper, donated, reason } of merged) {
+  console.log(`${keeper.file.replace(`${ROOT}/`, '')}  <-  ${donated.file.replace(`${ROOT}/`, '')}   [${reason}]`)
 }
 
 console.log(`\n${merged.length} par(es) para mesclar, ${removed.size} arquivo(s) a remover`)

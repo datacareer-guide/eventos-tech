@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/select-experience-2026-codecon
+  - title: Página do evento
+    url: https://codecon.dev/select
 tickets: null
 c4p: null
 categories:
@@ -26,8 +28,12 @@ sources:
   - provider: divulga.dev
     url: https://www.divulga.dev/?quando=passados
     fetchedAt: "2026-12-02T06:00:32.324Z"
+  - provider: agenda-tech-brasil
+    url: https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json
+    fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Select Experience 2026 (Codecon) acontece em 14 de novembro de 2026, em São Paulo, SP. O formato é presencial.
 

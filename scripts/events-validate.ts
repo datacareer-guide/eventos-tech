@@ -18,6 +18,7 @@ import { parse as parseYaml } from 'yaml'
 
 import { eventFrontmatterStrictSchema } from '../shared/event-schema'
 import { CANONICAL_CATEGORIES, normalizeCategory } from '../shared/taxonomy'
+import { looksLikeSameEdition } from './duplicate-signals'
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EVENTS_DIR = 'content/events'
@@ -270,7 +271,7 @@ function categoryDiagnostics(
 }
 
 export function validateEventFiles(options: ValidateOptions = {}): ValidateReport {
-  const sameDayAndCity = new Map<string, string>()
+  const sameDayAndCity = new Map<string, { file: string, name: string, links?: { url?: string }[] }>()
   const root = resolve(options.root ?? REPO_ROOT)
   const eventsRoot = join(root, EVENTS_DIR)
   const report: ValidateReport = {
@@ -362,21 +363,31 @@ export function validateEventFiles(options: ValidateOptions = {}): ValidateRepor
       }
     }
 
-    // The same edition can be listed twice under different names ("TDCX Porto
-    // Alegre" against "TDC Experience Porto Alegre 2026"), which the slug and
-    // title checks cannot see. Same day and city is worth a look, not a block.
+    // Same day and city is not evidence on its own: two different meetups can
+    // share an evening. The warning fires only when the names or the event page
+    // already suggest the same edition, so the list stays actionable.
     const key = `${startDate ?? ''}|${normalizeLocation(typeof data.city === 'string' ? data.city : null)}`
     if (startDate) {
       const previous = sameDayAndCity.get(key)
       if (previous) {
-        report.warnings.push({
-          file,
-          field: 'startDate',
-          message: `same day and city as ${previous}; possible duplicate under another name`,
-        })
+        const signal = looksLikeSameEdition(
+          { name: typeof data.name === 'string' ? data.name : '', links: data.links as { url?: string }[] | undefined },
+          previous,
+        )
+        if (signal) {
+          report.warnings.push({
+            file,
+            field: 'startDate',
+            message: `possible duplicate of ${previous.file}: ${signal}`,
+          })
+        }
       }
       else {
-        sameDayAndCity.set(key, file)
+        sameDayAndCity.set(key, {
+          file,
+          name: typeof data.name === 'string' ? data.name : '',
+          links: data.links as { url?: string }[] | undefined,
+        })
       }
     }
 

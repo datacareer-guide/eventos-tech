@@ -28,6 +28,7 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
+
 Bits&Bytes Unicarioca - Estrutura de Controle - Tipos de Dados - Operadores - Técnicas de Programação acontece em 4 a 18 de maio de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

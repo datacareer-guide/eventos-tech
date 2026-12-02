@@ -15,7 +15,8 @@
     "prebuild": "jiti scripts/build-meta.ts",
     "pregenerate": "jiti scripts/build-meta.ts",
     "meta": "jiti scripts/build-meta.ts",
-    "verify:content": "jiti scripts/verify-content.ts"
+    "verify:content": "jiti scripts/verify-content.ts",
+    "review": "jiti scripts/review-report.ts"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
