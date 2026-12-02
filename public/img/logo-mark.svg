@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges" role="img" aria-label="Eventos Tech">
+  <style>
+    .brand-frame { fill: #111827; }
+    .brand-spark { fill: #0369a1; }
+    @media (prefers-color-scheme: dark) {
+      .brand-frame { fill: #f9fafb; }
+      .brand-spark { fill: #38bdf8; }
+    }
+  </style>
+  <g class="brand-frame">
+    <rect x="4" y="0" width="2" height="4" />
+    <rect x="10" y="0" width="2" height="4" />
+    <rect x="2" y="2" width="12" height="2" />
+    <rect x="2" y="4" width="2" height="8" />
+    <rect x="12" y="4" width="2" height="8" />
+    <rect x="4" y="12" width="8" height="2" />
+  </g>
+  <g class="brand-spark">
+    <rect x="7" y="5" width="2" height="2" />
+    <rect x="5" y="7" width="2" height="2" />
+    <rect x="7" y="7" width="2" height="2" />
+    <rect x="9" y="7" width="2" height="2" />
+    <rect x="7" y="9" width="2" height="2" />
+  </g>
+</svg>

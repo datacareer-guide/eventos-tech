@@ -1,12 +1,10 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-background-light dark:bg-background-dark">
+  <div class="flex min-h-screen flex-col bg-surface text-ink">
+    <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
     <AppHeader />
-    <main class="container mx-auto px-4 flex-grow pt-16">
+    <main id="main-content" class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-6 sm:px-6 sm:py-8">
       <slot />
     </main>
     <AppFooter />
   </div>
 </template>
-
-<script setup lang="ts">
-</script>

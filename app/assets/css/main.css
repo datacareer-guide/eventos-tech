@@ -155,9 +155,13 @@
   --color-primary-800: var(--primary-800);
   --color-primary-900: var(--primary-900);
 
+  /* Pixel face: monospaced fallbacks keep the measure stable if the TTF is
+     still loading. Only ever used at >= 16px (see .font-pixel). */
   --font-pixel: "PixelOperator", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --font-sans: var(--font-pixel);
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Humanist sans is the default text face: body copy, CFP details, forms and
+     metadata below 16px (DESIGN.md §1). */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-sans);
 
   --spacing: 4px;
 }
@@ -174,6 +178,13 @@
   body {
     background-color: var(--surface);
     color: var(--ink);
+    font-family: var(--font-sans);
+  }
+
+  /* Headings are the pixel identity (DESIGN.md §1). They are always rendered
+     large enough for the face, so no call site needs to remember it. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-pixel);
   }
 
   time,
@@ -185,6 +196,56 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
+
+  /* Motion is opt-out: named transitions everywhere, keyframes never required. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities that are not worth a Tailwind variant.
+--------------------------------------------------------------------------- */
+
+/* Pixel type: native scale, no synthetic bold, never below 16px.
+   Lives in the components layer so an explicit `text-*` utility still wins;
+   the max() is the floor for call sites that forget a size. */
+@layer components {
+  .font-pixel {
+    font-family: var(--font-pixel);
+    font-size: max(1em, 16px);
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    font-variant-ligatures: none;
+  }
+}
+
+/* Skip link: out of the flow until it takes focus (DESIGN.md §3 shells). */
+.skip-link {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  transform: translateY(-200%);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--ink);
+  padding: 8px 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 150ms ease-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* ---------------------------------------------------------------------------

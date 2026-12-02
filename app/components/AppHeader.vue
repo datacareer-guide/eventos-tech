@@ -1,53 +1,124 @@
 <template>
-  <header class="bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark">
-    <nav class="container mx-auto px-4 py-4">
-      <div class="flex justify-between items-center">
-        <NuxtLink to="/" class="text-4xl font-bold text-text-primary-light dark:text-text-primary-dark">
-          Eventos Tech
+  <header class="border-b border-border bg-surface" @keydown.esc="closeMenu">
+    <div class="mx-auto flex w-full max-w-[1120px] items-center gap-2 px-4 py-2 sm:px-6">
+      <NuxtLink
+        to="/"
+        class="flex min-h-11 items-center gap-2 rounded-sm text-ink transition-colors duration-150 hover:text-accent"
+      >
+        <BrandMark :size="24" />
+        <span class="font-pixel text-xl font-bold leading-none">Eventos Tech</span>
+      </NuxtLink>
+
+      <nav aria-label="Navegação principal" class="ml-auto hidden items-center md:flex">
+        <NuxtLink
+          v-for="item in navItems"
+          :key="item.to"
+          :to="item.to"
+          class="inline-flex min-h-11 items-center rounded-sm px-3 font-pixel text-base text-ink-muted transition-colors duration-150 hover:text-accent"
+          :class="isCurrent(item) ? 'text-accent' : undefined"
+          :aria-current="isCurrent(item) ? 'page' : undefined"
+        >
+          {{ item.label }}
         </NuxtLink>
-        <button @click="toggleMenu" class="md:hidden text-text-primary-light dark:text-text-primary-dark">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </nav>
+
+      <div class="ml-auto flex items-center gap-1 md:ml-2 md:gap-2">
+        <ColorModeSwitch />
+        <button
+          type="button"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-strong text-ink transition-colors duration-150 hover:text-accent md:hidden"
+          :aria-expanded="isMenuOpen"
+          aria-controls="mobile-nav"
+          :aria-label="isMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'"
+          @click="toggleMenu"
+        >
+          <svg
+            v-if="isMenuOpen"
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="square"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M5 5 15 15M15 5 5 15" />
+          </svg>
+          <svg
+            v-else
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <rect x="3" y="5" width="14" height="2" />
+            <rect x="3" y="9" width="14" height="2" />
+            <rect x="3" y="13" width="14" height="2" />
           </svg>
         </button>
-        <div class="hidden md:flex md:items-center gap-6">
-          <NuxtLink 
-            v-for="item in menuItems" 
-            :key="item.to" 
-            :to="item.to"
-            class="text-xl text-text-secondary-light dark:text-text-secondary-dark hover:text-primary-600 dark:hover:text-primary-400"
-          >
-            {{ item.text }}
-          </NuxtLink>
-          <ColorModeSwitch />
-        </div>
       </div>
-      <div v-if="isMenuOpen" class="flex flex-col md:hidden mt-4 gap-4">
-        <NuxtLink 
-          v-for="item in menuItems" 
-          :key="item.to" 
-          :to="item.to"
-          class="text-xl text-text-secondary-light dark:text-text-secondary-dark hover:text-primary-600 dark:hover:text-primary-400"
-        >
-          {{ item.text }}
-        </NuxtLink>
-        <ColorModeSwitch />
-      </div>
-    </nav>
+    </div>
+
+    <div v-show="isMenuOpen" id="mobile-nav" class="border-t border-border md:hidden">
+      <nav aria-label="Navegação principal" class="mx-auto w-full max-w-[1120px] px-4 py-2 sm:px-6">
+        <ul class="flex flex-col">
+          <li v-for="item in navItems" :key="item.to">
+            <NuxtLink
+              :to="item.to"
+              class="flex min-h-11 items-center rounded-sm px-2 font-pixel text-base text-ink-muted transition-colors duration-150 hover:text-accent"
+              :class="isCurrent(item) ? 'text-accent' : undefined"
+              :aria-current="isCurrent(item) ? 'page' : undefined"
+            >
+              {{ item.label }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+    </div>
   </header>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
+interface NavItem {
+  label: string
+  to: string
+  exact: boolean
+}
 
-const menuItems = [
-  { text: 'Eventos', to: '/' },
-  { text: 'Submeter evento', to: 'https://github.com/datacareer-guide/eventos-tech/issues/new' },
-  { text: 'Sobre', to: '/sobre' }
+const navItems: NavItem[] = [
+  { label: 'Eventos', to: '/', exact: true },
+  { label: '2026', to: '/events/2026', exact: false },
+  { label: '2025', to: '/events/2025', exact: false },
+  { label: 'Submeter', to: '/submeter', exact: false },
+  { label: 'Sobre', to: '/sobre', exact: false },
 ]
 
-const isMenuOpen = ref(false);
-const toggleMenu = () => {
-  isMenuOpen.value = !isMenuOpen.value;
+const route = useRoute()
+const isMenuOpen = ref(false)
+
+function normalizePath(path: string): string {
+  return path.replace(/\/+$/, '') || '/'
 }
+
+function isCurrent(item: NavItem): boolean {
+  const path = normalizePath(route.path)
+  const target = normalizePath(item.to)
+
+  return item.exact ? path === target : path === target || path.startsWith(`${target}/`)
+}
+
+function toggleMenu(): void {
+  isMenuOpen.value = !isMenuOpen.value
+}
+
+function closeMenu(): void {
+  isMenuOpen.value = false
+}
+
+watch(() => route.fullPath, closeMenu)
 </script>

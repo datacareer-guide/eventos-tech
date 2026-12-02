@@ -1,19 +1,54 @@
 <template>
-  <footer class="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark">
-    <div class="container mx-auto px-4 py-8">
-      <div class="flex flex-col md:flex-row justify-between items-center">
-        <p class="text-text-secondary-light dark:text-text-secondary-dark">© 2025 Eventos Tech. Feito por <a href="https://github.com/1cadumagalhaes">@1cadumagalhaes</a>.</p>
-        <div class="flex gap-4 mt-4 md:mt-0">
-          <a href="https://github.com/datacareer-guide/eventos-tech" 
-             class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary-600 dark:hover:text-primary-400">
-            GitHub
-          </a>
-          <a href="/sobre" 
-             class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary-600 dark:hover:text-primary-400">
-            Sobre
-          </a>
-        </div>
-      </div>
+  <footer class="border-t border-border bg-surface">
+    <div
+      class="mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6"
+    >
+      <p class="text-sm text-ink-muted">© 2026 Eventos Tech</p>
+
+      <nav aria-label="Links do rodapé">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <li>
+            <a
+              href="https://github.com/datacareer-guide/eventos-tech"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              GitHub
+            </a>
+          </li>
+          <li>
+            <NuxtLink
+              to="/sobre"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              Sobre
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              to="/submeter"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              Submeter evento
+            </NuxtLink>
+          </li>
+          <li>
+            <a
+              href="/calendar.ics"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              Baixar calendário
+            </a>
+          </li>
+          <li>
+            <a
+              href="/rss.xml"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              RSS
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </template>
