@@ -75,6 +75,8 @@ export interface RunOptions {
   includePast?: boolean
   /** Adapter names to run; omitted means every adapter. */
   sources?: string[]
+  /** Upper bound on candidates per adapter, for a backfill run. */
+  limit?: number
   /** Open the organiser page before writing. Off by default so library callers
    * and tests stay offline; the CLI turns it on unless `--skip-verify`. */
   verify?: boolean
@@ -104,7 +106,7 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
   const allCandidates: CandidateEvent[] = []
 
   for (const adapter of selected) {
-    const result = await adapter.fetch({ now })
+    const result = await adapter.fetch({ now, limit: options.limit, includePast: options.includePast })
     for (const candidate of result.candidates) {
       owner.set(candidate, adapter.name)
       allCandidates.push(candidate)
@@ -140,8 +142,9 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
       if (result.decision === 'descartado') continue
 
       if (result.decision === 'ignorado') {
-        // A past event keeps whatever status its provider gave: it is history,
-        // not a prediction, and the archive does not need a live check.
+        // A past event needs no live check, but it does need the right label: a
+        // 2022 edition marked "announced" reads as a promise nobody kept.
+        if (candidate.startDate) candidate.status = 'confirmed'
         kept.push(candidate)
         continue
       }
@@ -271,6 +274,7 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
   --source <name|all>  adapter to run (${ADAPTERS.map(adapter => adapter.name).join(', ')}); default all
   --include-past       also write events that already ended (backfill)
   --skip-verify        write provider facts without opening the organiser page
+  --limit <n>          cap candidates per adapter (default: the adapter's own cap)
   --dry-run            plan only, write nothing (default)
   --write              create the planned files under content/events/<year>/
   --help               this text
@@ -280,6 +284,7 @@ interface CliArgs {
   dryRun: boolean
   includePast: boolean
   skipVerify: boolean
+  limit?: number
   sources?: string[]
   help: boolean
 }
@@ -312,6 +317,14 @@ export function parseArgs(argv: string[]): CliArgs | { error: string } {
     }
     if (arg === '--skip-verify') {
       args.skipVerify = true
+      continue
+    }
+    if (arg === '--limit') {
+      const value = argv[index + 1]
+      const parsed = Number(value)
+      if (!value || !Number.isInteger(parsed) || parsed <= 0) return { error: '--limit needs a positive integer' }
+      index += 1
+      args.limit = parsed
       continue
     }
     if (arg === '--source') {
@@ -357,6 +370,7 @@ async function main(): Promise<number> {
       dryRun: parsed.dryRun,
       includePast: parsed.includePast,
       verify: !parsed.skipVerify,
+      limit: parsed.limit,
       sources: parsed.sources,
     })
   } catch (error) {

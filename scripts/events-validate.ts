@@ -186,6 +186,52 @@ export function findDuplicateEvents(events: EventRecord[]): DuplicatePair[] {
   return duplicates
 }
 
+/**
+ * Does `candidate` duplicate anything already in `corpus`?
+ *
+ * `findDuplicateEvents` compares the whole list pairwise, which is right for the
+ * validator (n is the corpus) and wrong for the ingest planner, which calls it
+ * once per candidate: 950 candidates against a 950-row corpus is ~430M title
+ * comparisons and a run that never ends. This walks the corpus once per
+ * candidate instead.
+ */
+export function findDuplicateOf(candidate: EventRecord, corpus: EventRecord[]): DuplicatePair | null {
+  const candidateTitle = normalizeEventTitle(candidate.name)
+  const candidateCity = normalizeLocation(candidate.city)
+  const candidateYear = candidate.dirYear ?? isoYear(candidate.startDate)
+  const candidateStart = startTime(candidate.startDate)
+
+  for (const other of corpus) {
+    // A record can legitimately match itself: re-planning the same event means
+    // the file already exists, and that is the idempotency case, not a bug.
+    if (other.slug === candidate.slug) {
+      return {
+        kind: 'slug',
+        files: [other.file, candidate.file],
+        reason: `both claim the slug "${candidate.slug}"`,
+      }
+    }
+
+    if (!candidateTitle || candidateTitle !== normalizeEventTitle(other.name)) continue
+    if (candidateCity !== normalizeLocation(other.city)) continue
+
+    const otherYear = other.dirYear ?? isoYear(other.startDate)
+    if (candidateYear !== null && otherYear !== null && candidateYear !== otherYear) continue
+
+    const otherStart = startTime(other.startDate)
+    if (candidateStart === null || otherStart === null) continue
+    if (Math.abs(candidateStart - otherStart) / 86_400_000 > DUPLICATE_WINDOW_DAYS) continue
+
+    return {
+      kind: 'fuzzy',
+      files: [other.file, candidate.file],
+      reason: `same name and city, startDate within ${DUPLICATE_WINDOW_DAYS} days`,
+    }
+  }
+
+  return null
+}
+
 function listMarkdownFiles(dir: string): string[] {
   const found: string[] = []
   for (const entry of readdirSync(dir, { withFileTypes: true })) {

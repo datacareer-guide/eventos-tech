@@ -25,7 +25,7 @@ import {
 } from '../../shared/event-schema'
 import { type CanonicalCategory, getCategoryLabel, normalizeCategory } from '../../shared/taxonomy'
 import {
-  findDuplicateEvents,
+  findDuplicateOf,
   parseMarkdownFrontmatter,
   type EventRecord,
 } from '../events-validate'
@@ -469,13 +469,10 @@ export function hasFinished(candidate: CandidateEvent, now: Date): boolean {
 }
 
 function duplicateReason(record: EventRecord, corpus: EventRecord[]): string | null {
-  const pairs = findDuplicateEvents([...corpus, record])
-  for (const pair of pairs) {
-    if (!pair.files.includes(record.file)) continue
-    const other = pair.files.find(file => file !== record.file) ?? pair.files[0]
-    return `${pair.kind}: ${pair.reason} (${other})`
-  }
-  return null
+  const pair = findDuplicateOf(record, corpus)
+  if (!pair) return null
+  const other = pair.files.find(file => file !== record.file) ?? pair.files[0]
+  return `${pair.kind}: ${pair.reason} (${other})`
 }
 
 /**

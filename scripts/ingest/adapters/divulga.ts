@@ -379,6 +379,11 @@ export async function fetchDivulga(options: AdapterOptions = {}): Promise<Adapte
   const nowIso = stamp(now)
   const fetchImpl = http(options)
   const limit = options.limit ?? MAX_CANDIDATES
+  // A backfill run also reads the archive listing; a normal run does not pay
+  // for the extra request. Both pages share the same row markup.
+  const listingUrls = options.includePast
+    ? [{ url: LISTING_URL, label: 'próximos' }, { url: `${ORIGIN}/?quando=passados`, label: 'passados' }]
+    : [{ url: LISTING_URL, label: 'próximos' }]
 
   const warnings: AdapterResult['warnings'] = []
   const notes: string[] = []
@@ -386,93 +391,101 @@ export async function fetchDivulga(options: AdapterOptions = {}): Promise<Adapte
   const filtered: FilteredRecord[] = []
   let requests = 0
 
-  requests += 1
-  let response: Response
-  try {
-    response = await fetchImpl(LISTING_URL, { headers: { accept: 'text/html' } })
-  }
-  catch (error) {
-    warnings.push({
-      code: 'blocked',
-      url: LISTING_URL,
-      message: `falha de rede: ${error instanceof Error ? error.message : String(error)}`,
-    })
-    return { source: 'divulga', fetchedAt: nowIso, candidates, filtered, warnings, requests, notes }
-  }
+  const rows: Awaited<ReturnType<typeof parseDivulgaListing>>['rows'] = []
+  let scanned = 0
 
-  if (!response.ok) {
-    warnings.push({ code: 'blocked', url: LISTING_URL, message: `HTTP ${response.status}` })
-    return { source: 'divulga', fetchedAt: nowIso, candidates, filtered, warnings, requests, notes }
-  }
-
-  let html: string
-  try {
-    html = await response.text()
-  }
-  catch (error) {
-    warnings.push({
-      code: 'blocked',
-      url: LISTING_URL,
-      message: `leitura do corpo falhou: ${error instanceof Error ? error.message : String(error)}`,
-    })
-    return { source: 'divulga', fetchedAt: nowIso, candidates, filtered, warnings, requests, notes }
-  }
-
-  const listing = parseDivulgaListing(html)
-  notes.push(`${listing.scanned} linha(s) a.evento-row na lista de próximos`)
-
-  if (listing.scanned === 0) {
-    warnings.push({
-      code: 'shape-changed',
-      url: LISTING_URL,
-      message: 'a página respondeu mas nenhuma linha a.evento-row foi encontrada; o markup da lista mudou',
-    })
-  }
-
-  filtered.push(...listing.filtered)
-  if (listing.filtered.length > 0) {
-    const reasons = [...new Set(listing.filtered.map(record => record.reason))].join('; ')
-    warnings.push({
-      code: 'partial',
-      url: LISTING_URL,
-      message: `${listing.filtered.length} de ${listing.scanned} linha(s) descartada(s): ${reasons}`,
-    })
-  }
-
-  for (const row of listing.rows) {
-    if (candidates.length >= limit) {
-      notes.push(`limite de ${limit} candidatos atingido`)
-      break
+  for (const listingUrl of listingUrls) {
+    requests += 1
+    let response: Response
+    try {
+      response = await fetchImpl(listingUrl.url, { headers: { accept: 'text/html' } })
     }
-    candidates.push(toDivulgaCandidate(row, { fetchedAt: nowIso, sourceUrl: LISTING_URL }))
+    catch (error) {
+      warnings.push({
+        code: 'blocked',
+        url: listingUrl.url,
+        message: `falha de rede: ${error instanceof Error ? error.message : String(error)}`,
+      })
+      continue
+    }
+
+    if (!response.ok) {
+      warnings.push({ code: 'blocked', url: listingUrl.url, message: `HTTP ${response.status}` })
+      continue
+    }
+
+    let html: string
+    try {
+      html = await response.text()
+    }
+    catch (error) {
+      warnings.push({
+        code: 'blocked',
+        url: listingUrl.url,
+        message: `leitura do corpo falhou: ${error instanceof Error ? error.message : String(error)}`,
+      })
+      continue
+    }
+
+    const listing = parseDivulgaListing(html)
+    scanned += listing.scanned
+    notes.push(`${listing.scanned} linha(s) a.evento-row na lista de ${listingUrl.label}`)
+
+    if (listing.scanned === 0) {
+      warnings.push({
+        code: 'shape-changed',
+        url: listingUrl.url,
+        message: 'a página respondeu mas nenhuma linha a.evento-row foi encontrada; o markup da lista mudou',
+      })
+      continue
+    }
+
+    filtered.push(...listing.filtered)
+    if (listing.filtered.length > 0) {
+      const reasons = [...new Set(listing.filtered.map(record => record.reason))].join('; ')
+      warnings.push({
+        code: 'partial',
+        url: listingUrl.url,
+        message: `${listing.filtered.length} de ${listing.scanned} linha(s) descartada(s): ${reasons}`,
+      })
+    }
+
+    for (const row of listing.rows) {
+      if (candidates.length >= limit) {
+        notes.push(`limite de ${limit} candidatos atingido`)
+        break
+      }
+      candidates.push(toDivulgaCandidate(row, { fetchedAt: nowIso, sourceUrl: listingUrl.url }))
+      rows.push(row)
+    }
   }
 
-  const fromHeading = listing.rows.filter(row => row.yearSource === 'month-group').length
+  const fromHeading = rows.filter(row => row.yearSource === 'month-group').length
   if (fromHeading > 0) {
     notes.push(`${fromHeading} linha(s) com o ano vindo do grupo de mês, não do link`)
   }
-  const truncated = listing.rows.filter(row => row.tagsTruncated).length
+  const truncated = rows.filter(row => row.tagsTruncated).length
   if (truncated > 0) {
     notes.push(`${truncated} linha(s) com a lista de tags truncada pela fonte`)
   }
   // The two chips that justify this adapter are counted, not assumed: a renamed
   // `tag-gratis` would quietly stop marking events free, and a renamed location
   // span would quietly empty every city. Both are visible here instead.
-  if (listing.rows.length > 0) {
-    const free = listing.rows.filter(row => row.isFree).length
-    notes.push(`${free} de ${listing.rows.length} linha(s) com o chip Grátis`)
-    const placeless = listing.rows.filter(row => row.format !== 'online' && !row.city).length
+  if (rows.length > 0) {
+    const free = rows.filter(row => row.isFree).length
+    notes.push(`${free} de ${rows.length} linha(s) com o chip Grátis`)
+    const placeless = rows.filter(row => row.format !== 'online' && !row.city).length
     if (placeless > 0) {
       notes.push(`${placeless} linha(s) presencial/híbrida sem cidade na linha — conferir o markup de evento-meta`)
     }
     notes.push('a fonte não publica horário: as datas entram como dia inteiro')
   }
 
-  if (candidates.length === 0 && listing.scanned > 0) {
+  if (candidates.length === 0 && scanned > 0) {
     warnings.push({
       code: 'zero-results',
       url: LISTING_URL,
-      message: `a lista trouxe ${listing.scanned} linha(s) e nenhuma virou candidato`,
+      message: `a lista trouxe ${scanned} linha(s) e nenhuma virou candidato`,
     })
   }
 

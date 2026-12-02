@@ -141,6 +141,8 @@ export interface AdapterOptions {
   throttleMs?: number
   /** How long a successful GET is reused. Default 24 h; tests pass 0 to disable. */
   cacheTtlMs?: number
+  /** Backfill run: sources that expose a past listing may add it. */
+  includePast?: boolean
 }
 
 export interface SourceAdapter {
