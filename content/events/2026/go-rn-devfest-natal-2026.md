@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://www.gdg.natal.br/devfest
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/go-rn-devfest-natal-2026
 tickets: null

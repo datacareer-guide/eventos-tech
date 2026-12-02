@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.startupsummit.com.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/startup-summit-2026
 tickets: null

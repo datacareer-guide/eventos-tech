@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://quantum2025.org/iyq-event/o-cafe-quantico/
   - title: Página do evento
     url: https://www.linkedin.com/posts/maria-de-fatima-nunes-alves_tecnologiaquaesntica-computaaexaetoquaesntica-activity-7305256512254312448-fiej?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=acoaactkveebuje_e33pdtwj5ejxplty_9cvfgq
 tickets: null

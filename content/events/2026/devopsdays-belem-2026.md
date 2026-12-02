@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://devopsdays.org/events/2026-belem/welcome/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/devopsdays-belem-2026
 tickets: null

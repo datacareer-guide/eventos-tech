@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.mercadolivre.com.br/experience
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/mercado-livre-experience-2026
 tickets: null

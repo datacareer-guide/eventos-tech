@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.databricks.com/br/resources/webinar/data-ai-world-tour-sao-paulo
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/databricks-data-ai-world-tour-sao-paulo
 tickets: null

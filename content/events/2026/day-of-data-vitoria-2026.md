@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://dayofdata.org/2026-09-19-dayofdata1156/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/day-of-data-vitoria-2026
 tickets: null

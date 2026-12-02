@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://semanacaldeira.com.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/semana-caldeira-2026
 tickets: null

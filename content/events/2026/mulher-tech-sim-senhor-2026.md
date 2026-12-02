@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://2026.mulhertechsimsr.com.br/
   - title: Página do evento
     url: https://www.instagram.com/mulhertechsimsr/
 tickets: null

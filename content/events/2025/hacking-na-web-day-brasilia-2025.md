@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.sympla.com.br/evento/hnwd-brasilia-2025/2792915
   - title: Página do evento
     url: https://www.instagram.com/hackingnawebday/p/dayipmguorj/
 tickets: null

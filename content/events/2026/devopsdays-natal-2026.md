@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://devopsdays.org/events/2026-natal/welcome/
   - title: Página do evento
     url: https://linktr.ee/devopsdaysnatal
 tickets: null

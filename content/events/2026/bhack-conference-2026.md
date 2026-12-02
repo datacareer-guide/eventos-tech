@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.bhack.com.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/bhack-conference-2026
 tickets: null

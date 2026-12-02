@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://latam.cs4ca.com/venue/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/cs4ca-latam-2026
 tickets: null

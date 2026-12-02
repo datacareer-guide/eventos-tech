@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://aibrasil.ai/eventos/ai-brasil-experience-2026
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/ai-brasil-experience-2026
 tickets: null

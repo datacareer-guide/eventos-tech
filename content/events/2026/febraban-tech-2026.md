@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://portal.febraban.org.br/noticia/4491/pt-br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/febraban-tech-2026
 tickets: null

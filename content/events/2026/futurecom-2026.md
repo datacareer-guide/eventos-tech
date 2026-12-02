@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.futurecom.com.br/imprensa-releases-futurecom-2026/futurecom-2026-apresenta-novo-posicionamento-e-amplia-debate-sobre-conectividade-tecnologia-e-negcios/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/futurecom-2026
 tickets: null

@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.sympla.com.br/evento/hnwd-rio-de-janeiro/2446387
   - title: Página do evento
     url: https://www.instagram.com/hackingnawebday/
 tickets: null

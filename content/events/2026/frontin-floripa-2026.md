@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://frontin.floripa.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/frontin-floripa-2026
 tickets: null

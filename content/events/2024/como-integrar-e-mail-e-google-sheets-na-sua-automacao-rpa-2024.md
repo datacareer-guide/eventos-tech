@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://developers.google.com/apps-script/samples/automations/mail-merge?hl=pt-br
   - title: Página do evento
     url: https://www.linkedin.com/events/livecoding-comointegrare-maileg7168943418851708928
 tickets: null

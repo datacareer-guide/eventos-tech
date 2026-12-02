@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://docs.magalu.cloud/docs/devops-tools/cli-mgc/overview
   - title: Página do evento
     url: https://discord.com/events/1327339621306073171/1487184152167186472
 tickets: null

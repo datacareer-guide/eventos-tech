@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://comunidade.devsnorte.com/eventos/aws-community-day-brasil---edicao-norte-377
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/aws-community-day-brasil-edicao-norte
 tickets: null

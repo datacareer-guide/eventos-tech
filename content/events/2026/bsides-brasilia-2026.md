@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://bsidesbsb.com/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/bsides-brasilia-2026
 tickets: null

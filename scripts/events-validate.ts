@@ -18,7 +18,7 @@ import { parse as parseYaml } from 'yaml'
 
 import { eventFrontmatterStrictSchema } from '../shared/event-schema'
 import { CANONICAL_CATEGORIES, normalizeCategory } from '../shared/taxonomy'
-import { looksLikeSameEdition } from './duplicate-signals'
+import { createNameStats, looksLikeSameEdition } from './duplicate-signals'
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EVENTS_DIR = 'content/events'
@@ -371,8 +371,14 @@ export function validateEventFiles(options: ValidateOptions = {}): ValidateRepor
       const previous = sameDayAndCity.get(key)
       if (previous) {
         const signal = looksLikeSameEdition(
-          { name: typeof data.name === 'string' ? data.name : '', links: data.links as { url?: string }[] | undefined },
+          {
+            name: typeof data.name === 'string' ? data.name : '',
+            city: typeof data.city === 'string' ? data.city : null,
+            year: startDate?.slice(0, 4) ?? null,
+            links: data.links as { url?: string }[] | undefined,
+          },
           previous,
+          { stats: createNameStats([...sameDayAndCity.values()].map(entry => entry.name)), sameDay: true },
         )
         if (signal) {
           report.warnings.push({

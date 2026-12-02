@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://www.gtergts.nic.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/gts-41-gter-55-semana-de-infraestrutura-da-internet-nic-br
 tickets: null

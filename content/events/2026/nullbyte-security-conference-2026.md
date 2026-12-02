@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://cfp.nullbyte-con.org/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/nullbyte-security-conference-2026
 tickets: null

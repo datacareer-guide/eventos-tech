@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://www.sqlsaturdayfloripa.com.br/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/sql-saturday-floripa-2026
 tickets: null

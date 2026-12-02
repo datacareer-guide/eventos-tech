@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://agiletrendsbr.com/agile-trends-nordeste-2026/
   - title: Página do evento
     url: https://www.instagram.com/agiletrends/
 tickets: null

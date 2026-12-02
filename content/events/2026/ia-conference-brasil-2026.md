@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.iaconferencebrasil.com.br/ia-conference-faq.pdf
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/ia-conference-brasil-2026
 tickets: null

@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://news.cybersecuritysummit.com.br/news/evento-ciberseguranca-brasil-2026/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/cyber-security-summit-brasil-2026
 tickets: null

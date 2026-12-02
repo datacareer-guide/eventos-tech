@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.sympla.com.br/evento/hacking-na-web-day-sp/2547003
   - title: Página do evento
     url: https://www.instagram.com/hackingnawebday
 tickets: null

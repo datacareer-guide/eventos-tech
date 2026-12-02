@@ -14,6 +14,8 @@ venue: null
 isFree: true
 price: null
 links:
+  - title: Site oficial
+    url: https://semanadeinovacao.enap.gov.br/faq/
   - title: Página no divulga.dev
     url: https://www.divulga.dev/eventos/semana-de-inovacao-2026-enap
 tickets: null

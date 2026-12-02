@@ -14,6 +14,8 @@ venue: null
 isFree: false
 price: null
 links:
+  - title: Site oficial
+    url: https://www.sympla.com.br/evento/hnwd-belo-horizonte-2025/2899688
   - title: Página do evento
     url: https://www.instagram.com/hackingnawebday/p/dayipmguorj/
 tickets: null
