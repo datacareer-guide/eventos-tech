@@ -1,11 +1,11 @@
 ---
 name: Tech Woman (4º Edição Recife)
 slug: tech-woman-4-edicao-recife-2026
-status: tbd
-startDate: null
+status: confirmed
+startDate: "2026-08-29"
 endDate: null
 timezone: America/Sao_Paulo
-allDay: false
+allDay: true
 format: in-person
 city: Recife
 state: PE

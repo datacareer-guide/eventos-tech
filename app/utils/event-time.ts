@@ -97,9 +97,14 @@ function isDateOnly(value?: string | null): boolean {
   return Boolean(value && DATE_ONLY.test(value.trim()))
 }
 
-/** True when the event has no usable calendar slot yet (ADR 003: "Anunciados"). */
+/**
+ * True when the event has no calendar slot at all (ADR 003: "Anunciados").
+ *
+ * `status: tbd` is not this: a dated event whose organiser page we could not
+ * read belongs in the agenda with its date, and pushing it to the announced
+ * bucket made a 2026 conference look dateless.
+ */
 export function isEventTbd(event: EventTiming): boolean {
-  if (event.status === 'tbd') return true
   return startOf(event) === undefined
 }
 

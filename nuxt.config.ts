@@ -52,6 +52,18 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        {
+          rel: 'alternate',
+          type: 'text/calendar',
+          title: 'Calendário dos eventos',
+          href: '/calendar.ics',
+        },
+        {
+          rel: 'alternate',
+          type: 'application/rss+xml',
+          title: 'Eventos Tech',
+          href: '/rss.xml',
+        },
       ],
       meta: [
         { property: 'og:site_name', content: 'Eventos Tech' },
@@ -90,6 +102,8 @@ export default defineNuxtConfig({
         '/anunciados',
         ...readContentRoutes(),
         '/sitemap.xml',
+        '/calendar.ics',
+        '/rss.xml',
       ],
     },
   },

@@ -63,7 +63,7 @@ const badges = computed<RowBadge[]>(() => {
 
   if (event.status === 'cancelled') kinds.push('cancelled')
   else if (event.status === 'postponed') kinds.push('postponed')
-  else if (event.status === 'announced' || event.status === 'tbd') kinds.push('announced')
+  else if (!event.startDate) kinds.push('announced')
 
   if (event.format) kinds.push(event.format)
   if (isEventPast(event)) kinds.push('past')

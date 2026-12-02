@@ -31,6 +31,22 @@
           </li>
           <li>
             <a
+              href="/calendar.ics"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              Calendário
+            </a>
+          </li>
+          <li>
+            <a
+              href="/rss.xml"
+              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+            >
+              RSS
+            </a>
+          </li>
+          <li>
+            <a
               href="https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml"
               class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >

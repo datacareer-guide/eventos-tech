@@ -1,11 +1,11 @@
 ---
 name: Select Experience
 slug: select-experience-2026
-status: tbd
-startDate: null
+status: confirmed
+startDate: "2026-11-14"
 endDate: null
 timezone: America/Sao_Paulo
-allDay: false
+allDay: true
 format: in-person
 city: São Paulo
 state: SP

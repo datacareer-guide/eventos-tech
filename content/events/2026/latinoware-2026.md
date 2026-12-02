@@ -1,16 +1,16 @@
 ---
 name: Latinoware 2026
 slug: latinoware-2026
-status: tbd
-startDate: null
-endDate: null
+status: confirmed
+startDate: "2026-10-14"
+endDate: "2026-10-16"
 timezone: America/Sao_Paulo
-allDay: false
+allDay: true
 format: in-person
 city: Foz Do Iguaçu
 state: PR
 country: BR
-venue: null
+venue: Grand Carimã Resort & Convention Center
 isFree: false
 price: null
 links:
