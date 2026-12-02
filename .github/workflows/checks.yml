@@ -1,0 +1,51 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, lint, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `nuxt prepare` is executed automatically by the postinstall script.
+      - name: Install dependencies
+        run: npm ci
+
+      # Informational until typescript and vue-tsc are added to devDependencies;
+      # this step must not block a PR while the type surface is still being set up.
+      - name: Typecheck
+        run: npx nuxi typecheck
+        continue-on-error: true
+
+      - name: Lint
+        run: npm run lint --if-present
+
+      - name: Test
+        run: npm run test --if-present
+
+      - name: Validate events
+        run: npm run validate:events --if-present
+
+      - name: Generate static site
+        run: npm run generate
