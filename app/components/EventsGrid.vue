@@ -19,7 +19,7 @@
       </p>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <div
-          v-for="placeholder in itemsPerPage"
+          v-for="placeholder in 6"
           :key="placeholder"
           class="flex flex-col overflow-hidden rounded-[3px] border border-border bg-surface"
         >
@@ -116,46 +116,6 @@
         </section>
       </div>
 
-      <nav
-        v-if="totalPages > 1"
-        class="flex flex-wrap items-center justify-center gap-2"
-        aria-label="Paginação de eventos"
-      >
-        <button
-          type="button"
-          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-strong bg-surface text-ink transition-colors duration-150 hover:border-accent hover:text-accent disabled:opacity-50 sm:min-h-10 sm:min-w-10"
-          :disabled="currentPage === 1"
-          aria-label="Página anterior"
-          @click="currentPage -= 1"
-        >
-          <ArrowLeftIcon class="size-4 shrink-0" aria-hidden="true" />
-        </button>
-
-        <button
-          v-for="page in visiblePages"
-          :key="page"
-          type="button"
-          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border px-2 font-body text-sm font-semibold tabular-nums transition-colors duration-150 sm:min-h-10 sm:min-w-10"
-          :class="page === currentPage
-            ? 'border-accent bg-accent text-surface'
-            : 'border-border-strong bg-surface text-ink hover:border-accent hover:text-accent'"
-          :aria-label="`Página ${page}`"
-          :aria-current="page === currentPage ? 'page' : undefined"
-          @click="currentPage = page"
-        >
-          {{ page }}
-        </button>
-
-        <button
-          type="button"
-          class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-[2px] border border-border-strong bg-surface text-ink transition-colors duration-150 hover:border-accent hover:text-accent disabled:opacity-50 sm:min-h-10 sm:min-w-10"
-          :disabled="currentPage === totalPages"
-          aria-label="Próxima página"
-          @click="currentPage += 1"
-        >
-          <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
-        </button>
-      </nav>
     </template>
   </div>
 </template>
@@ -168,12 +128,7 @@
  * Legacy callers only pass `events`; every filter is a v-model with a local
  * default, so binding it (Phase 2C) is an upgrade, not a requirement.
  */
-import {
-  ArrowLeftIcon,
-  ArrowPathIcon,
-  ArrowRightIcon,
-  ExclamationTriangleIcon,
-} from '@heroicons/vue/16/solid'
+import { ArrowPathIcon, ExclamationTriangleIcon } from '@heroicons/vue/16/solid'
 import type { TechEvent } from '~/types/event'
 import { normalizeCategory } from '#shared/taxonomy'
 import {
@@ -206,7 +161,6 @@ const props = withDefaults(
     loading?: boolean
     error?: string | null
     retry?: () => void
-    itemsPerPage?: number
     /** The archive lives on its own page on the home listing; year hubs keep it. */
     showArchive?: boolean
     /** Events whose date is not confirmed live on /anunciados instead of the listing. */
@@ -216,7 +170,6 @@ const props = withDefaults(
     loading: false,
     error: null,
     retry: undefined,
-    itemsPerPage: 9,
     showArchive: true,
     hideTbd: false,
   },
@@ -279,23 +232,6 @@ const sortedEvents = computed(() => sortEventsForListing(matchedEvents.value, no
 const activeEvents = computed(() => sortedEvents.value.filter(event => !isEventPast(event, now.value)))
 const archiveEvents = computed(() => sortedEvents.value.filter(event => isEventPast(event, now.value)))
 
-const currentPage = ref(1)
-const totalPages = computed(() =>
-  Math.max(1, Math.ceil(activeEvents.value.length / props.itemsPerPage)),
-)
-
-const pagedActiveEvents = computed(() => {
-  const start = (currentPage.value - 1) * props.itemsPerPage
-  return activeEvents.value.slice(start, start + props.itemsPerPage)
-})
-
-const visiblePages = computed(() => {
-  const total = totalPages.value
-  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1)
-  const start = Math.min(Math.max(currentPage.value - 3, 1), total - 6)
-  return Array.from({ length: 7 }, (_, index) => start + index)
-})
-
 function groupByMonth(events: TechEvent[]): MonthGroup[] {
   const groups: MonthGroup[] = []
   for (const event of events) {
@@ -314,7 +250,7 @@ const upcomingGroups = computed<MonthGroup[]>(() => {
   const dated: TechEvent[] = []
   const undated: TechEvent[] = []
 
-  for (const event of pagedActiveEvents.value) {
+  for (const event of activeEvents.value) {
     if (isEventTbd(event)) undated.push(event)
     else dated.push(event)
   }
@@ -344,21 +280,12 @@ const sections = computed<CollectionSection[]>(() => {
   return list
 })
 
-watch([query, category, formatFilter, onlyCfp, onlyFree], () => {
-  currentPage.value = 1
-})
-
-watch(totalPages, (total) => {
-  if (currentPage.value > total) currentPage.value = total
-})
-
 function resetFilters(): void {
   query.value = ''
   category.value = ''
   formatFilter.value = ''
   onlyCfp.value = false
   onlyFree.value = false
-  currentPage.value = 1
 }
 
 function retryLoad(): void {
