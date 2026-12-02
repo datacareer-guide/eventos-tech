@@ -97,6 +97,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: 'Eventos', to: '/', exact: true },
   { label: '2027', to: '/events/2027', exact: false },
+  { label: 'Calendário', to: '/calendario', exact: false },
   { label: 'Passados', to: '/arquivo', exact: false },
   { label: 'Anunciados', to: '/anunciados', exact: false },
   { label: 'Submeter', to: 'https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml', exact: false, external: true },

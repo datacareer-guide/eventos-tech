@@ -99,6 +99,7 @@ export default defineNuxtConfig({
         '/',
         '/sobre',
         '/arquivo',
+        '/calendario',
         '/anunciados',
         ...readContentRoutes(),
         '/sitemap.xml',
