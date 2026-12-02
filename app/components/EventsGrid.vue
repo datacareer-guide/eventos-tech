@@ -62,7 +62,7 @@
         Nenhum evento com esses filtros
       </p>
       <p class="font-body text-sm text-ink-muted">
-        Nada corresponde à busca ou aos filtros ativos. Ajuste os critérios ou limpe tudo para ver a lista completa.
+        Nenhum evento corresponde à busca ou aos filtros ativos. Ajuste os critérios para ver a lista completa.
       </p>
       <button
         type="button"
@@ -207,12 +207,15 @@ const props = withDefaults(
     error?: string | null
     retry?: () => void
     itemsPerPage?: number
+    /** The archive lives on its own page on the home listing; year hubs keep it. */
+    showArchive?: boolean
   }>(),
   {
     loading: false,
     error: null,
     retry: undefined,
     itemsPerPage: 9,
+    showArchive: true,
   },
 )
 
@@ -327,7 +330,7 @@ const sections = computed<CollectionSection[]>(() => {
   if (upcomingGroups.value.length) {
     list.push({ key: 'upcoming', groups: upcomingGroups.value })
   }
-  if (archiveGroups.value.length) {
+  if (archiveGroups.value.length && props.showArchive) {
     list.push({
       key: 'archive',
       heading: 'Eventos passados',

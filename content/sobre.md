@@ -14,7 +14,7 @@ que foi corrigido. A curadoria é feita em pull request, por quem organiza e por
 participa da comunidade.
 
 Só publicamos o que dá para verificar. Se um evento ainda não confirmou datas, ele
-aparece como **anunciado**, com "datas a confirmar" no lugar de uma data inventada — e
+aparece como **anunciado**, com "datas a confirmar" no lugar de uma data inventada. E
 nunca anunciamos ingressos à venda sem uma janela de vendas conhecida.
 
 ## Como enviar ou atualizar um evento
@@ -23,7 +23,7 @@ nunca anunciamos ingressos à venda sem uma janela de vendas conhecida.
   formato, categorias, ingressos e chamada de trabalhos.
 - **Por pull request:** adicione ou edite um arquivo em `content/events/&lt;ano&gt;/`
   seguindo o template do repositório. A revisão acontece na conversa do PR.
-- **Correção rápida:** em qualquer página de evento, use o link "Sugerir edição" —
+- **Correção rápida:** em qualquer página de evento, use o link "Sugerir edição",
   ele abre a submissão já apontando para aquele evento.
 
 Você não precisa saber programar para contribuir: um PR com frontmatter correto é

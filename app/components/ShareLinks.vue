@@ -56,7 +56,7 @@ const statusMessage = ref('')
 let statusTimer: ReturnType<typeof setTimeout> | undefined
 
 const pageUrl = computed(() => props.url || `${SITE_URL}${route.fullPath}`)
-const shareText = computed(() => `${props.title} — ${pageUrl.value}`)
+const shareText = computed(() => `${props.title}: ${pageUrl.value}`)
 
 const targets = computed(() => [
   {

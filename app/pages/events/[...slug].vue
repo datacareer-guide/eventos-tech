@@ -1,20 +1,14 @@
 <template>
   <article v-if="page" class="flex flex-col gap-8">
     <img
-      v-if="imageSrc"
+      v-if="imageSrc && !heroFailed"
       :src="imageSrc"
       :alt="imageAlt"
       width="1120"
       height="560"
       class="aspect-[2/1] w-full rounded-[3px] border border-border object-cover"
+      @error="heroFailed = true"
     >
-    <EventPlaceholder
-      v-else
-      :format="page.format"
-      :title="page.name"
-      :city="page.city"
-      class="rounded-[3px]"
-    />
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div class="flex min-w-0 flex-col gap-8">
@@ -35,27 +29,35 @@
               <span class="sr-only">Data:</span>
               <span class="font-pixel text-base text-ink tabular-nums">{{ dateLabel }}</span>
             </p>
-            <p class="flex items-center gap-1.5">
-              <MapPinIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-              <span class="sr-only">Local:</span>
-              <span class="font-body text-sm text-ink-muted">{{ locationLabel }}</span>
-            </p>
           </div>
 
-          <p>
-            <NuxtLink
-              :to="editHref"
-              class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-border-strong bg-surface px-3 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+          <div v-if="official || ticketsHref" class="flex flex-wrap items-center gap-2">
+            <a
+              v-if="official"
+              :href="official.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center rounded-[2px] border border-accent bg-accent px-4 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
             >
-              <PencilSquareIcon class="size-4 shrink-0" aria-hidden="true" />
-              Sugerir edição
-            </NuxtLink>
-          </p>
+              {{ official.label }}
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+            <a
+              v-if="ticketsHref"
+              :href="ticketsHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+            >
+              {{ ticketsLabel }}
+              <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </div>
         </header>
 
         <div
           v-if="page.body"
-          class="prose max-w-none"
+          class="prose max-w-prose"
         >
           <ContentRenderer :value="page" />
         </div>
@@ -206,10 +208,28 @@
             </div>
           </dl>
         </section>
+
+        <p>
+          <a
+            :href="editHref"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-1.5 font-body text-sm text-ink-muted transition-colors duration-150 hover:text-accent sm:min-h-10"
+          >
+            <PencilSquareIcon class="size-4 shrink-0" aria-hidden="true" />
+            Encontrou um dado errado? Editar no GitHub
+            <span class="sr-only"> (abre em nova aba)</span>
+          </a>
+        </p>
       </div>
 
       <aside class="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
-        <section aria-labelledby="event-timeline-heading" class="flex flex-col gap-3">
+        <EventLocation :event="page" />
+
+        <section
+          aria-labelledby="event-timeline-heading"
+          class="flex flex-col gap-4 rounded-[3px] border border-border bg-surface-raised p-4"
+        >
           <h2 id="event-timeline-heading" class="font-pixel text-xl font-bold text-ink">
             Linha do tempo
           </h2>
@@ -233,7 +253,6 @@ import {
   ChatBubbleLeftIcon,
   CodeBracketIcon,
   GlobeAltIcon,
-  MapPinIcon,
   PencilSquareIcon,
 } from '@heroicons/vue/16/solid'
 import type { Component } from 'vue'
@@ -253,11 +272,13 @@ import {
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
 
 const route = useRoute()
+// Static directory hosts may redirect to a trailing slash; Content paths and
+// prerendered payload keys use the slashless URL.
+const eventPath = computed(() => route.path.replace(/\/+$/, ''))
 
 const { data: page, error } = await useAsyncData(
-  () => `event:${route.path}`,
-  () => queryCollection('events').path(route.path).first(),
-  { watch: [() => route.path] },
+  () => `event:${eventPath.value}`,
+  () => queryCollection('events').path(eventPath.value).first(),
 )
 
 if (error.value) {
@@ -289,11 +310,14 @@ const TICKET_LABELS: Record<TicketStatus, string> = {
 }
 
 const imageSrc = computed(() => sanitizeImageSrc(page.value?.image?.src))
+const heroFailed = ref(false)
 const imageAlt = computed(() => page.value?.image?.alt ?? page.value?.name ?? '')
 
+/** Editing an event is a Git edit today (docs/CURATION.md), so the link opens
+ * the exact file on GitHub, which forks for anyone without write access. */
 const editHref = computed(() => {
-  const path = page.value?.path ?? route.path
-  return `/submeter?edit=${path.replace(/^\/events\//, '')}`
+  const path = page.value?.path ?? eventPath.value
+  return `https://github.com/datacareer-guide/eventos-tech/edit/main/content${path}.md`
 })
 
 const datePending = computed(() => {
@@ -304,7 +328,7 @@ const datePending = computed(() => {
 })
 
 const dateLabel = computed(() => {
-  if (datePending.value) return 'Anunciado — datas a confirmar'
+  if (datePending.value) return 'Anunciado, com datas a confirmar'
   const event = page.value
   if (!event) return 'Data a definir'
   return formatDateRange(event.startDate, event.endDate, event.timezone ?? undefined)
@@ -345,10 +369,27 @@ const eventLinks = computed(() =>
 const ticketsHref = computed(() => sanitizeExternalUrl(page.value?.tickets?.url))
 const c4pHref = computed(() => sanitizeExternalUrl(page.value?.c4p?.url))
 
+/** Where to send someone who wants the event itself: the official page among
+the curated links, or the record it was ingested from. */
+const official = computed(() => {
+  const links = page.value?.links ?? []
+  const preferred = links.find(link => /site|website|oficial|página|pagina/i.test(link.title))
+  const chosen = preferred ?? links[0]
+  const fromLink = chosen ? sanitizeExternalUrl(chosen.url) : null
+  if (fromLink) return { href: fromLink, label: preferred ? 'Site oficial' : 'Site do evento' }
+
+  const source = page.value?.sources?.[0]
+  const fromSource = source ? sanitizeExternalUrl(source.url) : null
+  return fromSource ? { href: fromSource, label: 'Página do evento' } : null
+})
+
 const ticketStatus = computed<TicketStatus>(() =>
   page.value ? getTicketStatus(page.value, now.value) : 'none',
 )
 const ticketLabel = computed(() => TICKET_LABELS[ticketStatus.value])
+const ticketsLabel = computed(() =>
+  ticketStatus.value === 'available' ? 'Comprar ingresso' : 'Ingressos',
+)
 const priceLabel = computed(() => (page.value ? formatPrice(page.value) : 'Consulte o valor'))
 const hasActiveC4P = computed(() => isC4pActive(page.value?.c4p, now.value))
 
@@ -375,7 +416,10 @@ const badges = computed<DetailBadge[]>(() => {
   else if (isEventPast(event, now.value)) kinds.push('past')
   else if (datePending.value) kinds.push('announced')
 
-  kinds.push(event.format)
+  // "Presencial" is the default; only an online or hybrid format tells a
+  // reader something they cannot infer, and the location block states it too.
+  if (event.format === 'online' || event.format === 'hybrid') kinds.push(event.format)
+
   if (isFreeEvent.value) kinds.push('free')
   if (hasActiveC4P.value) kinds.push('cfp')
   if (ticketStatus.value === 'available') kinds.push('tickets')
@@ -383,7 +427,7 @@ const badges = computed<DetailBadge[]>(() => {
   return kinds.slice(0, 4)
 })
 
-const canonical = computed(() => `${SITE_URL}${page.value?.path ?? route.path}`)
+const canonical = computed(() => `${SITE_URL}${page.value?.path ?? eventPath.value}`)
 const pageTitle = computed(() => `${page.value?.name ?? 'Evento'} · Eventos Tech`)
 const pageDescription = computed(() => seoDescription())
 const socialImage = computed(() => imageSrc.value ?? `${SITE_URL}/img/og-default.png`)
@@ -400,15 +444,6 @@ useSeoMeta({
   ogImageAlt: imageAlt,
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
-})
-
-useHead({
-  link: computed(() => [{ rel: 'canonical', href: canonical.value }]),
-  script: computed(() =>
-    page.value
-      ? [{ type: 'application/ld+json' as const, textContent: buildEventJsonLd(page.value) }]
-      : [],
-  ),
 })
 
 function seoDescription(): string {
@@ -515,4 +550,15 @@ function buildEventJsonLd(event: TechEvent): Record<string, unknown> {
 
   return ld
 }
+
+// Unhead evaluates reactive entries immediately on the client, so register
+// this only after the schema lookup tables used by buildEventJsonLd exist.
+useHead({
+  link: computed(() => [{ rel: 'canonical', href: canonical.value }]),
+  script: computed(() =>
+    page.value
+      ? [{ type: 'application/ld+json' as const, textContent: buildEventJsonLd(page.value) }]
+      : [],
+  ),
+})
 </script>

@@ -41,7 +41,7 @@ useSeoMeta({
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/sobre`,
   ogImage: `${SITE_URL}/img/og-default.png`,
-  ogImageAlt: 'Eventos Tech — agenda de eventos de tecnologia no Brasil',
+  ogImageAlt: 'Eventos Tech, agenda de eventos de tecnologia no Brasil',
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
 })

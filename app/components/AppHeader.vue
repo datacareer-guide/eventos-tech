@@ -17,6 +17,8 @@
           class="inline-flex min-h-11 items-center rounded-sm px-3 font-pixel text-base text-ink-muted transition-colors duration-150 hover:text-accent"
           :class="isCurrent(item) ? 'text-accent' : undefined"
           :aria-current="isCurrent(item) ? 'page' : undefined"
+          :target="item.external ? '_blank' : undefined"
+          :rel="item.external ? 'noopener noreferrer' : undefined"
         >
           {{ item.label }}
         </NuxtLink>
@@ -73,6 +75,8 @@
               class="flex min-h-11 items-center rounded-sm px-2 font-pixel text-base text-ink-muted transition-colors duration-150 hover:text-accent"
               :class="isCurrent(item) ? 'text-accent' : undefined"
               :aria-current="isCurrent(item) ? 'page' : undefined"
+              :target="item.external ? '_blank' : undefined"
+              :rel="item.external ? 'noopener noreferrer' : undefined"
             >
               {{ item.label }}
             </NuxtLink>
@@ -88,13 +92,15 @@ interface NavItem {
   label: string
   to: string
   exact: boolean
+  external?: boolean
 }
 
 const navItems: NavItem[] = [
   { label: 'Eventos', to: '/', exact: true },
   { label: '2026', to: '/events/2026', exact: false },
   { label: '2025', to: '/events/2025', exact: false },
-  { label: 'Submeter', to: '/submeter', exact: false },
+  { label: 'Passados', to: '/arquivo', exact: false },
+  { label: 'Submeter', to: 'https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml', exact: false, external: true },
   { label: 'Sobre', to: '/sobre', exact: false },
 ]
 

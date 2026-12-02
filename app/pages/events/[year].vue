@@ -5,8 +5,8 @@
         Eventos em {{ year }}
       </h1>
       <p class="font-body text-base text-ink-muted">
-        Tudo que acontece na comunidade de tecnologia em {{ year }}, confirmado e por
-        confirmar. Os eventos passados continuam aqui como arquivo.
+        Eventos confirmados e anúncios de {{ year }}. Quando um evento termina, ele passa
+        para o arquivo.
       </p>
     </header>
 
@@ -22,12 +22,12 @@
         se ele já existe, veja a agenda completa.
       </p>
       <div class="flex flex-wrap items-center gap-2">
-        <NuxtLink
-          to="/submeter"
+        <a
+          href="https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml"
           class="inline-flex min-h-11 items-center rounded-[2px] border border-accent bg-accent px-3 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
         >
           Submeter evento
-        </NuxtLink>
+        </a>
         <NuxtLink
           to="/"
           class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong bg-surface px-3 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
@@ -104,7 +104,7 @@ useSeoMeta({
   ogDescription: pageDescription,
   ogUrl: canonical,
   ogImage: `${SITE_URL}/img/og-default.png`,
-  ogImageAlt: () => `Eventos Tech — agenda de ${year.value}`,
+  ogImageAlt: () => `Eventos Tech, agenda de ${year.value}`,
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
 })

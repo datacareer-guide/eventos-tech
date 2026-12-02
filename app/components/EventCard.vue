@@ -2,9 +2,11 @@
   <NuxtLink
     :to="event.path"
     class="group flex h-full flex-col overflow-hidden rounded-[3px] border border-border bg-surface transition-colors duration-150 hover:border-accent"
+    :class="showImage ? undefined : 'border-l-2 border-l-accent'"
   >
     <img
       v-if="showImage"
+      ref="imgEl"
       :src="imageSrc ?? undefined"
       :alt="imageAlt"
       width="640"
@@ -14,12 +16,6 @@
       class="aspect-[2/1] w-full border-b border-border object-cover"
       @error="imageFailed = true"
     >
-    <EventPlaceholder
-      v-else
-      :format="event.format"
-      :title="event.name"
-      :city="event.city"
-    />
 
     <div class="flex flex-1 flex-col gap-3 p-4">
       <ul v-if="badges.length" class="flex list-none flex-wrap gap-1.5">
@@ -28,24 +24,28 @@
         </li>
       </ul>
 
-      <h3 class="font-pixel text-xl font-bold leading-6 break-words text-ink group-hover:text-accent">
+      <h3
+        class="font-pixel font-bold leading-6 break-words text-ink group-hover:text-accent"
+        :class="showImage ? 'text-xl' : 'text-2xl'"
+      >
         {{ event.name }}
       </h3>
 
       <div class="flex flex-col gap-1">
-        <p class="flex items-center gap-1.5 font-pixel text-base text-ink tabular-nums">
-          <CalendarDaysIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-          <span>{{ dateLabel }}</span>
+        <p class="font-pixel text-base text-ink tabular-nums">
+          {{ dateLabel }}
         </p>
-        <p class="flex items-center gap-1.5 font-body text-sm text-ink-muted">
-          <MapPinIcon class="size-4 shrink-0" aria-hidden="true" />
-          <span class="break-words">{{ locationLabel }}</span>
+        <p class="font-body text-sm text-ink-muted">
+          {{ locationLabel }}
         </p>
       </div>
 
-      <span class="mt-auto inline-flex items-center gap-1 font-body text-sm font-semibold text-accent">
+      <p v-if="note" class="font-body text-sm text-ink-muted">
+        {{ note }}
+      </p>
+
+      <span class="mt-auto font-body text-sm font-semibold text-accent">
         Ver evento
-        <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
       </span>
     </div>
   </NuxtLink>
@@ -53,14 +53,16 @@
 
 <script setup lang="ts">
 /**
- * Flat editorial card (DESIGN.md §2). The whole card is one link, the banner
- * falls back to the designed placeholder instead of a broken image, and every
- * fact is a prop — the page owns fetching.
+ * Flat editorial card (DESIGN.md §2). The whole card is one link.
+ *
+ * With a banner the card is a picture card. Without one it is a text card: no
+ * empty banner, a larger title, an accent rule and one extra fact (CFP
+ * deadline or price), so a missing image never leaves a hole in the grid.
  */
-import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/vue/16/solid'
 import type { EventFormat, TechEvent } from '~/types/event'
 import {
   formatDateRange,
+  formatPrice,
   getTicketStatus,
   isC4pActive,
   isEventPast,
@@ -73,6 +75,14 @@ const props = defineProps<{
 }>()
 
 const imageFailed = ref(false)
+const imgEl = ref<HTMLImageElement | null>(null)
+
+// A remote banner that already failed before hydration never fires @error, so
+// the prerendered <img> would sit there broken. Re-check naturalWidth on mount.
+onMounted(() => {
+  const el = imgEl.value
+  if (el?.complete && el.naturalWidth === 0) imageFailed.value = true
+})
 
 const imageSrc = computed(() => props.event.image?.src ?? null)
 const imageAlt = computed(() => props.event.image?.alt ?? props.event.name)
@@ -89,6 +99,26 @@ const locationLabel = computed(() => {
   return 'Local a definir'
 })
 
+/** One extra fact, only when the banner is absent: the card has room to say
+ * why the event matters now. */
+const note = computed(() => {
+  if (showImage.value) return null
+
+  const c4p = props.event.c4p
+  if (c4p && isC4pActive(c4p) && c4p.endDate) {
+    return `CFP aberto até ${formatDateRange(c4p.endDate, c4p.endDate, props.event.timezone ?? undefined)}`
+  }
+
+  if (props.event.isFree === true || props.event.price?.from === 0) return 'Entrada gratuita'
+
+  const price = formatPrice(props.event)
+  if (price && price !== 'Consulte o valor') return price
+
+  if (getTicketStatus(props.event) === 'available') return 'Ingressos à venda'
+
+  return null
+})
+
 const badges = computed<CardBadge[]>(() => {
   const event = props.event
   const kinds: CardBadge[] = []
@@ -96,7 +126,8 @@ const badges = computed<CardBadge[]>(() => {
   if (event.status === 'cancelled') kinds.push('cancelled')
   else if (event.status === 'postponed') kinds.push('postponed')
 
-  if (event.format) kinds.push(event.format)
+  // "Presencial" is the default; online and hybrid are the informative cases.
+  if (event.format === 'online' || event.format === 'hybrid') kinds.push(event.format)
 
   if (event.isFree === true || event.price?.from === 0) kinds.push('free')
   if (isC4pActive(event.c4p)) kinds.push('cfp')

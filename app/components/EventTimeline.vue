@@ -18,7 +18,7 @@
           rel="noopener noreferrer"
           class="inline-flex min-h-11 items-center font-body text-sm font-semibold text-accent transition-colors duration-150 hover:text-accent-strong sm:min-h-10"
         >
-          Enviar proposta
+          {{ c4pActive ? 'Enviar proposta' : 'Ver o CFP' }}
           <span class="sr-only">(abre em nova aba)</span>
         </a>
       </template>
@@ -120,16 +120,17 @@ const placeLabel = computed(() => {
 </script>
 
 <style scoped>
-/* Rail at 3 px, markers centred on it: the marker sits at -24 px because the
-   list pads 24 px on the left (see TimelineItem's positioning contract). */
+/* Rail at 2 px in the strong border token, so the timeline reads as a drawn
+   element instead of a faint rule. The marker sits at -24 px because the list
+   pads 24 px on the left (see TimelineItem's positioning contract). */
 .timeline::before {
   content: '';
   position: absolute;
   top: 6px;
   bottom: 6px;
   left: 3px;
-  width: 1px;
-  background-color: var(--border);
+  width: 2px;
+  background-color: var(--border-strong);
 }
 
 :deep(.timeline-item) {
@@ -139,11 +140,11 @@ const placeLabel = computed(() => {
 :deep(.timeline-marker) {
   position: absolute;
   top: 8px;
-  left: -24px;
-  width: 8px;
-  height: 8px;
+  left: -25px;
+  width: 10px;
+  height: 10px;
   background-color: var(--surface);
-  border: 1px solid var(--border-strong);
+  border: 2px solid var(--border-strong);
 }
 
 :deep(.timeline-marker[data-active='true']) {

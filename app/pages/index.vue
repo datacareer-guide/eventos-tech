@@ -1,40 +1,89 @@
 <template>
-  <div class="flex flex-col gap-8">
-    <header class="flex max-w-prose flex-col gap-2">
-      <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
+  <div class="flex flex-col gap-10">
+    <section class="flex flex-col gap-6 border-b border-border pb-10">
+      <p class="font-body text-xs font-semibold tracking-[0.2em] text-ink-muted uppercase">
+        Agenda colaborativa
+      </p>
+
+      <h1 class="max-w-[18ch] font-pixel text-4xl font-bold leading-[1.1] text-ink sm:text-5xl lg:text-6xl">
         Eventos de tecnologia no Brasil
       </h1>
-      <p class="font-body text-base text-ink-muted">
-        Meetups, conferências e workshops reunidos em um só lugar. A curadoria é da
-        comunidade: cada evento é revisado em pull request e pode ser atualizado por
-        qualquer pessoa.
-      </p>
-    </header>
 
-    <EventsGrid
-      v-model:query="query"
-      v-model:category="category"
-      v-model:format="formatFilter"
-      v-model:only-cfp="onlyCfp"
-      v-model:only-free="onlyFree"
-      v-model:view-mode="viewMode"
-      :events="events ?? []"
-      :loading="isLoading"
-      :error="loadError"
-      :retry="refresh"
-    />
+      <p class="max-w-prose font-body text-base text-ink-muted sm:text-lg">
+        Conferências, meetups e workshops com data, local, ingressos e prazos de
+        submissão. A comunidade revisa cada evento em pull request.
+      </p>
+
+      <dl class="flex flex-wrap items-end gap-x-10 gap-y-4">
+        <div class="flex flex-col gap-0.5">
+          <dd class="font-pixel text-3xl font-bold leading-none text-ink tabular-nums">
+            {{ stats.upcoming }}
+          </dd>
+          <dt class="font-body text-sm text-ink-muted">
+            {{ stats.upcoming === 1 ? 'evento por vir' : 'eventos por vir' }}
+          </dt>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dd class="font-pixel text-3xl font-bold leading-none text-ink tabular-nums">
+            {{ stats.cities }}
+          </dd>
+          <dt class="font-body text-sm text-ink-muted">
+            {{ stats.cities === 1 ? 'cidade' : 'cidades' }}
+          </dt>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <dd class="font-pixel text-3xl font-bold leading-none text-accent tabular-nums">
+            {{ stats.cfp }}
+          </dd>
+          <dt class="font-body text-sm text-ink-muted">
+            com CFP aberto
+          </dt>
+        </div>
+      </dl>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="#agenda"
+          class="inline-flex min-h-11 items-center rounded-[2px] border border-accent bg-accent px-4 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
+        >
+          Ver agenda
+        </a>
+        <NuxtLink
+          to="/arquivo"
+          class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+        >
+          Eventos passados
+        </NuxtLink>
+      </div>
+    </section>
+
+    <section id="agenda" class="flex scroll-mt-20 flex-col gap-6">
+      <EventsGrid
+        v-model:query="query"
+        v-model:category="category"
+        v-model:format="formatFilter"
+        v-model:only-cfp="onlyCfp"
+        v-model:only-free="onlyFree"
+        v-model:view-mode="viewMode"
+        :events="events ?? []"
+        :loading="isLoading"
+        :error="loadError"
+        :retry="refresh"
+        :show-archive="false"
+      />
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
-import { sortEventsForListing } from '~/utils/event-time'
+import { isC4pActive, isEventPast, sortEventsForListing } from '~/utils/event-time'
 import { useEventFilters } from '~/composables/useEventFilters'
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
 const TITLE = 'Eventos de tecnologia no Brasil'
 const DESCRIPTION
-  = 'Agenda colaborativa de meetups, conferências e workshops de tecnologia no Brasil. Filtre por categoria, formato, CFP aberto e eventos gratuitos.'
+  = 'Agenda colaborativa de meetups, conferências e workshops de tecnologia no Brasil. Datas, locais, ingressos e prazos de submissão.'
 
 // Filters live in the URL, so a filtered listing is shareable (DESIGN.md §3).
 const {
@@ -58,6 +107,17 @@ const { data: events, status, error, refresh } = await useAsyncData<TechEvent[]>
 const isLoading = computed(() => status.value === 'pending')
 const loadError = computed(() => error.value?.message ?? null)
 
+// Same "now" the grid uses, so the hero numbers and the listing agree.
+const now = useState<Date>('events:listing-now', () => new Date())
+
+const stats = computed(() => {
+  const upcoming = (events.value ?? []).filter(event => !isEventPast(event, now.value))
+  const cities = new Set(upcoming.map(event => event.city).filter(Boolean))
+  const cfp = upcoming.filter(event => isC4pActive(event.c4p, now.value))
+
+  return { upcoming: upcoming.length, cities: cities.size, cfp: cfp.length }
+})
+
 useSeoMeta({
   title: `${TITLE} · Eventos Tech`,
   description: DESCRIPTION,
@@ -67,7 +127,7 @@ useSeoMeta({
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/`,
   ogImage: `${SITE_URL}/img/og-default.png`,
-  ogImageAlt: 'Eventos Tech — agenda de eventos de tecnologia no Brasil',
+  ogImageAlt: 'Eventos Tech, agenda de eventos de tecnologia no Brasil',
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
   twitterTitle: TITLE,
