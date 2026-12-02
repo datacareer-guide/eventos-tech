@@ -72,9 +72,11 @@ export interface VerificationResult {
  * meeting. Taking the first match read the past edition and reported a false
  * divergence.
  *
- * A page that states only the day and the month ("9 e 10 de Dezembro") is not
- * used: the year would come from the record, not from the page, and the page may
- * be describing another edition. Those records stay tbd with the host named.
+ * A page may state the day and the month next to the year without the two being
+ * one phrase: "9 e 10 de Dezembro, Multiplan Hall ... TDC 2026 em Porto Alegre".
+ * That is evidence from the page, so the date is read as a weak candidate and
+ * only accepted when the year the record claims appears within a short window of
+ * it. A page that never names a year stays tbd with the host reported.
  */
 export function parsePortugueseDates(
   html: string,
@@ -82,6 +84,7 @@ export function parsePortugueseDates(
 ): { start: string | null, end: string | null } {
   const text = deaccent(textOf(html).toLowerCase())
   const strong: { start: string, end: string | null, year: string }[] = []
+  const weak: { start: string, end: string | null }[] = []
   const expectedYear = options.expectedYear ?? null
 
   const monthIndex = (month: string | undefined) => MONTHS.indexOf(month ?? '')
@@ -111,10 +114,35 @@ export function parsePortugueseDates(
     strong.push({ start: date, end: null, year: String(year) })
   }
 
-  const sameYear = expectedYear ? strong.filter(candidate => candidate.year === expectedYear) : strong
-  if (expectedYear && sameYear.length === 0) return { start: null, end: null }
+  if (expectedYear) {
+    // The year is read from the neighbourhood of the date, never invented.
+    const near = (index: number, length: number) =>
+      text.slice(Math.max(0, index - 120), index + length + 120).includes(expectedYear)
 
-  const pool = sameYear
+    for (const match of text.matchAll(/(\d{1,2})\s*(?:a|e|-|ate)\s*(\d{1,2})\s*de\s*([a-z]+)(?!\s*de\s*\d{4})/g)) {
+      const [, from, to, month] = match
+      const index = monthIndex(month)
+      if (index < 0 || !near(match.index ?? 0, match[0].length)) continue
+      weak.push({
+        start: iso(expectedYear, index, String(from)),
+        end: iso(expectedYear, index, String(to)),
+      })
+    }
+
+    for (const match of text.matchAll(/(\d{1,2})\s*de\s*([a-z]+)(?!\s*de\s*\d{4})/g)) {
+      const [, day, month] = match
+      const index = monthIndex(month)
+      if (index < 0 || !near(match.index ?? 0, match[0].length)) continue
+      const date = iso(expectedYear, index, String(day))
+      if (weak.some(candidate => candidate.start === date || candidate.end === date)) continue
+      weak.push({ start: date, end: null })
+    }
+  }
+
+  const sameYear = expectedYear ? strong.filter(candidate => candidate.year === expectedYear) : strong
+  if (expectedYear && sameYear.length === 0 && strong.length > 0) return { start: null, end: null }
+
+  const pool = sameYear.length > 0 ? sameYear : weak
   if (pool.length === 0) return { start: null, end: null }
 
   const explicitRange = pool.find(candidate => candidate.end)

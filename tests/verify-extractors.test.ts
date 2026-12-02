@@ -489,11 +489,21 @@ describe('parsePortugueseDates: several editions on one page', () => {
 })
 
 describe('parsePortugueseDates: a page that states no year', () => {
-  it('refuses to borrow the year from the record', () => {
-    // tdcxpoa.com.br says "9 e 10 de Dezembro" and never states the year; the
-    // page may be describing another edition, so the record stays tbd.
-    const html = '<p>O TDCX Porto Alegre acontece nos dias 9 e 10 de Dezembro.</p>'
-    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({ start: null, end: null })
+  it('reads the days when the year sits near them, without being one phrase', () => {
+    // tdcxpoa.com.br: "9 e 10 de Dezembro, Multiplan Hall Barra Shopping Sul
+    // TDC 2026 em Porto Alegre". The year is evidence from the page.
+    const html = `<p>Ingresso 9 e 10 de Dezembro, Multiplan Hall Barra Shopping Sul TDC 2026 em Porto Alegre</p>`
+    expect(parsePortugueseDates(html, { expectedYear: '2026' })).toEqual({
+      start: '2026-12-09',
+      end: '2026-12-10',
+    })
+  })
+
+  it('refuses when no year is anywhere near the date', () => {
+    // codecon.dev/select says "Select Experience - 14 de novembro" and nothing
+    // else; borrowing 2027 from the record would confirm a guess.
+    const html = '<p>Select Experience - 14 de novembro</p><p>O encontro anual dos devs.</p>'
+    expect(parsePortugueseDates(html, { expectedYear: '2027' })).toEqual({ start: null, end: null })
   })
 
   it('still refuses when the page names another year', () => {
