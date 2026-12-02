@@ -21,6 +21,7 @@ import { meetupAdapter } from './adapters/meetup'
 import { codeconAdapter } from './adapters/codecon'
 import { frontinAdapter } from './adapters/frontin'
 import { guildAdapter } from './adapters/guild'
+import { gdgAdapter } from './adapters/gdg'
 import { campuspartyAdapter } from './adapters/campusparty'
 import { sessionizeAdapter } from './adapters/sessionize'
 import { symplaAdapter } from './adapters/sympla'
@@ -42,6 +43,7 @@ export const ADAPTERS: readonly SourceAdapter[] = [
   campuspartyAdapter as SourceAdapter,
   frontinAdapter as SourceAdapter,
   guildAdapter as SourceAdapter,
+  gdgAdapter as SourceAdapter,
 ]
 
 export interface SourceReport {
