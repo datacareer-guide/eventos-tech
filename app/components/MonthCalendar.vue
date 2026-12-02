@@ -36,7 +36,7 @@
                 <li v-for="event in cell.events.slice(0, 2)" :key="event.path">
                   <NuxtLink
                     :to="event.path"
-                    class="block truncate rounded-[2px] border border-border-strong bg-surface-raised px-1 py-0.5 font-body text-xs leading-4 text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
+                    class="flex min-h-6 items-center truncate rounded-[2px] border border-border-strong bg-surface-raised px-1 font-body text-xs leading-4 text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
                     :title="event.name"
                   >
                     {{ event.name }}
