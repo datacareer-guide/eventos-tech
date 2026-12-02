@@ -802,19 +802,26 @@ describe('run report', () => {
   })
 
   it('parses the CLI flags and rejects contradictory ones', () => {
-    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, help: false })
-    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, help: false })
+    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, skipVerify: false, help: false })
+    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, skipVerify: false, help: false })
     expect(parseArgs(['--source', 'luma', '--dry-run'])).toEqual({
       dryRun: true,
       includePast: false,
+      skipVerify: false,
       help: false,
       sources: ['luma'],
     })
-    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, help: false })
+    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, skipVerify: false, help: false })
     expect(parseArgs(['--dry-run', '--write'])).toEqual({
       error: '--dry-run and --write are mutually exclusive',
     })
     expect(parseArgs(['--nope'])).toEqual({ error: 'unrecognized argument: --nope' })
+    expect(parseArgs(['--include-past', '--skip-verify'])).toEqual({
+      dryRun: true,
+      includePast: true,
+      skipVerify: true,
+      help: false,
+    })
   })
 
   it('rejects an unknown adapter name before any network call', async () => {

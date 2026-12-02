@@ -101,6 +101,26 @@ host-level stop on 403/429. A parse that yields zero rows from a non-empty page 
 5. A `shape-changed` warning: a non-empty page that parses to zero rows. The code exists; adapters still have to emit it.
 6. Image policy: hotlink or rehost. Hotlinks rot (the 2025 Python Brasil banner is already 404), rehosting copies someone else's banner into our repo. Recommendation: hotlink, keep the source URL in `image.credit`, and let the card fall back to the text variant when it dies.
 
+## Measured: how often verification can actually confirm (2026-12-02)
+
+`scripts/ingest/verify.ts` ran against the organiser page of all 16 events in
+`content/`, with one request per second per host:
+
+| Source | Confirmed | Total | Why the rest failed |
+|---|---|---|---|
+| Luma | 2 | 2 | JSON-LD `Event` on the page, dates and city read cleanly |
+| DevOpsDays | 3 | 5 | Portuguese date in the welcome page text; the two misses are a stub page and a TBD edition |
+| TDC | 0 | 7 | dates are rendered by JavaScript or baked into the banner, never in HTML or meta |
+| Python Brasil 2025 | 0 | 1 | the page ships no date in HTML |
+| KCD Rio 2025 | 0 | 1 | the CNCF page is gone, HTTP 404 |
+| **Total** | **5** | **16** | **31%** |
+
+Consequence: verification gates Luma and DevOpsDays today. For TDC and Sympla a
+deterministic HTML check cannot confirm anything, so those adapters need a per-source
+extractor (Sympla's `__NEXT_DATA__`, TDC's page payload) before their events can be
+written as `confirmed`. Until then they enter as `tbd`, which is exactly what the
+status is for.
+
 ## Decisions taken (2026-12-02)
 
 1. **Backfill depth:** only events the verification step can confirm. An unverifiable

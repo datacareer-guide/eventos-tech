@@ -17,6 +17,7 @@ import { devopsdaysAdapter } from './adapters/devopsdays'
 import { lumaAdapter } from './adapters/luma'
 import { sessionizeAdapter } from './adapters/sessionize'
 import { planIngest, writePlannedEvents } from './normalize'
+import { verifyCandidate } from './verify'
 import type { AdapterWarning, CandidateEvent, SourceAdapter } from './types'
 
 export const ADAPTERS: readonly SourceAdapter[] = [
@@ -53,6 +54,7 @@ export interface RunReport {
   duplicates: { name: string; reason: string }[]
   invalid: { name: string; reason: string }[]
   past: { name: string; reason: string }[]
+  verification: { name: string; decision: string; url: string | null; note: string }[]
   written: string[]
   notes: string[]
 }
@@ -65,6 +67,9 @@ export interface RunOptions {
   includePast?: boolean
   /** Adapter names to run; omitted means every adapter. */
   sources?: string[]
+  /** Open the organiser page before writing. Off by default so library callers
+   * and tests stay offline; the CLI turns it on unless `--skip-verify`. */
+  verify?: boolean
 }
 
 /**
@@ -110,7 +115,40 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
     })
   }
 
-  const plan = planIngest(allCandidates, { root: options.root, now, includePast: options.includePast })
+  const verification: RunReport['verification'] = []
+  let kept = allCandidates
+
+  if (options.verify) {
+    kept = []
+    for (const candidate of allCandidates) {
+      const result = await verifyCandidate(candidate, { now })
+      verification.push({
+        name: candidate.name,
+        decision: result.decision,
+        url: result.url,
+        note: result.note,
+      })
+
+      if (result.decision === 'descartado') continue
+
+      if (result.decision === 'corrigido' && result.official) {
+        candidate.startDate = result.official.startDate
+        candidate.endDate = result.official.endDate ?? candidate.endDate
+        candidate.city = result.official.city ?? candidate.city
+        candidate.status = 'confirmed'
+      }
+      else if (result.decision === 'confirmado') {
+        candidate.status = 'confirmed'
+      }
+      else {
+        candidate.status = 'tbd'
+      }
+
+      kept.push(candidate)
+    }
+  }
+
+  const plan = planIngest(kept, { root: options.root, now, includePast: options.includePast })
 
   const report: RunReport = {
     root: options.root,
@@ -121,6 +159,7 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
     duplicates: plan.duplicates.map(entry => ({ name: entry.candidate.name, reason: entry.reason })),
     invalid: plan.invalid.map(entry => ({ name: entry.candidate.name, reason: entry.reason })),
     past: plan.past.map(entry => ({ name: entry.candidate.name, reason: entry.reason })),
+    verification,
     written: [],
     notes: plan.notes.map(note => `${note.candidate}: ${note.message}`),
   }
@@ -197,6 +236,9 @@ export function formatReport(report: RunReport): string[] {
   for (const entry of report.duplicates) lines.push(`  = duplicate ${entry.name}: ${entry.reason}`)
   for (const entry of report.invalid) lines.push(`  ! invalid ${entry.name}: ${entry.reason}`)
   for (const entry of report.past) lines.push(`  - past ${entry.name}: ${entry.reason}`)
+  for (const entry of report.verification ?? []) {
+    lines.push(`  v ${entry.decision} ${entry.name}: ${entry.note}`)
+  }
   for (const note of report.notes) lines.push(`  . ${note}`)
 
   for (const source of report.sources) {
@@ -213,6 +255,7 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
 
   --source <name|all>  adapter to run (${ADAPTERS.map(adapter => adapter.name).join(', ')}); default all
   --include-past       also write events that already ended (backfill)
+  --skip-verify        write provider facts without opening the organiser page
   --dry-run            plan only, write nothing (default)
   --write              create the planned files under content/events/<year>/
   --help               this text
@@ -221,12 +264,13 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
 interface CliArgs {
   dryRun: boolean
   includePast: boolean
+  skipVerify: boolean
   sources?: string[]
   help: boolean
 }
 
 export function parseArgs(argv: string[]): CliArgs | { error: string } {
-  const args: CliArgs = { dryRun: true, includePast: false, help: false }
+  const args: CliArgs = { dryRun: true, includePast: false, skipVerify: false, help: false }
   let explicitMode = false
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -249,6 +293,10 @@ export function parseArgs(argv: string[]): CliArgs | { error: string } {
     }
     if (arg === '--include-past') {
       args.includePast = true
+      continue
+    }
+    if (arg === '--skip-verify') {
+      args.skipVerify = true
       continue
     }
     if (arg === '--source') {
@@ -293,6 +341,7 @@ async function main(): Promise<number> {
       root,
       dryRun: parsed.dryRun,
       includePast: parsed.includePast,
+      verify: !parsed.skipVerify,
       sources: parsed.sources,
     })
   } catch (error) {
