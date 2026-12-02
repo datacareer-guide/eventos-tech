@@ -5,8 +5,8 @@
         Eventos passados
       </h1>
       <p class="font-body text-base text-ink-muted">
-        O histórico da agenda, do mais recente ao mais antigo. Cada edição continua
-        aberta para consulta: programação, local e links oficiais.
+        O histórico da agenda, por ano. Cada ano abre a lista completa, do mais recente ao
+        mais antigo.
       </p>
       <p>
         <NuxtLink
@@ -18,25 +18,19 @@
       </p>
     </header>
 
-    <section
-      v-for="group in groups"
-      :key="group.year"
-      :aria-labelledby="`year-${group.year}`"
-      class="flex flex-col gap-4"
-    >
-      <div class="flex flex-wrap items-baseline justify-between gap-2 border-t border-border pt-6">
-        <h2 :id="`year-${group.year}`" class="font-pixel text-2xl font-bold text-ink tabular-nums">
-          {{ group.year }}
-        </h2>
-        <p class="font-body text-sm text-ink-muted tabular-nums">
-          {{ group.events.length }} {{ group.events.length === 1 ? 'evento' : 'eventos' }}
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <EventCard v-for="event in group.events" :key="event.path" :event="event" />
-      </div>
-    </section>
+    <ul class="flex list-none flex-col border-t border-border">
+      <li v-for="group in groups" :key="group.year" class="border-b border-border">
+        <NuxtLink
+          :to="`/events/${group.year}`"
+          class="flex min-h-11 flex-wrap items-baseline justify-between gap-2 py-4 transition-colors duration-150 hover:text-accent"
+        >
+          <span class="font-pixel text-2xl font-bold tabular-nums text-ink">{{ group.year }}</span>
+          <span class="font-body text-sm text-ink-muted tabular-nums">
+            {{ group.events.length }} {{ group.events.length === 1 ? 'evento' : 'eventos' }}
+          </span>
+        </NuxtLink>
+      </li>
+    </ul>
 
     <p
       v-if="!groups.length"
@@ -54,7 +48,7 @@ import { isEventPast } from '~/utils/event-time'
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
 const TITLE = 'Eventos passados'
 const DESCRIPTION
-  = 'Histórico da agenda de eventos de tecnologia no Brasil, organizado por ano, com local, programação e links oficiais de cada edição.'
+  = 'Histórico da agenda de eventos de tecnologia no Brasil, ano a ano, com local, programação e links oficiais de cada edição.'
 
 const now = useState<Date>('events:listing-now', () => new Date())
 
@@ -66,6 +60,10 @@ const { data: events } = await useAsyncData<TechEvent[]>('events:archive', async
     .sort((a, b) => (b.endDate ?? b.startDate ?? '').localeCompare(a.endDate ?? a.startDate ?? ''))
 })
 
+/**
+ * A year index, not the whole archive: 884 cards in one document was 3.8 MB of
+ * HTML. The year hubs already list their own events, so this page only counts.
+ */
 const groups = computed(() => {
   const byYear = new Map<string, TechEvent[]>()
 

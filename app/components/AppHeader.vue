@@ -5,7 +5,6 @@
         to="/"
         class="flex min-h-11 items-center gap-2 rounded-sm text-ink transition-colors duration-150 hover:text-accent"
       >
-        <BrandMark :size="24" />
         <span class="font-pixel text-xl font-bold leading-none">Eventos Tech</span>
       </NuxtLink>
 
