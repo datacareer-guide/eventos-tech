@@ -804,16 +804,17 @@ describe('run report', () => {
   })
 
   it('parses the CLI flags and rejects contradictory ones', () => {
-    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, skipVerify: false, help: false })
-    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, skipVerify: false, help: false })
+    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, skipVerify: false, findLinks: false, help: false })
+    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, skipVerify: false, findLinks: false, help: false })
     expect(parseArgs(['--source', 'luma', '--dry-run'])).toEqual({
       dryRun: true,
       includePast: false,
       skipVerify: false,
+      findLinks: false,
       help: false,
       sources: ['luma'],
     })
-    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, skipVerify: false, help: false })
+    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, skipVerify: false, findLinks: false, help: false })
     expect(parseArgs(['--dry-run', '--write'])).toEqual({
       error: '--dry-run and --write are mutually exclusive',
     })
@@ -822,6 +823,14 @@ describe('run report', () => {
       dryRun: true,
       includePast: true,
       skipVerify: true,
+      findLinks: false,
+      help: false,
+    })
+    expect(parseArgs(['--find-links'])).toEqual({
+      dryRun: true,
+      includePast: false,
+      skipVerify: false,
+      findLinks: true,
       help: false,
     })
   })

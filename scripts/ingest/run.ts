@@ -20,6 +20,7 @@ import { lumaAdapter } from './adapters/luma'
 import { meetupAdapter } from './adapters/meetup'
 import { sessionizeAdapter } from './adapters/sessionize'
 import { symplaAdapter } from './adapters/sympla'
+import { findOfficialLink, type LinkFinderStats } from './link-finder'
 import { planIngest, writePlannedEvents } from './normalize'
 import { verifyCandidate } from './verify'
 import type { AdapterWarning, CandidateEvent, SourceAdapter } from './types'
@@ -63,6 +64,8 @@ export interface RunReport {
   invalid: { name: string; reason: string }[]
   past: { name: string; reason: string }[]
   verification: { name: string; decision: string; url: string | null; note: string }[]
+  /** Present only when `--find-links` ran: a silent zero looks like success. */
+  linkFinder?: LinkFinderStats
   written: string[]
   notes: string[]
 }
@@ -80,6 +83,10 @@ export interface RunOptions {
   /** Open the organiser page before writing. Off by default so library callers
    * and tests stay offline; the CLI turns it on unless `--skip-verify`. */
   verify?: boolean
+  /** Read the social page of a candidate that has no site of its own and adopt
+   * the official link it lists. Off by default: it is one extra request per
+   * social-only candidate. */
+  findLinks?: boolean
 }
 
 /**
@@ -120,9 +127,24 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
       duplicate: 0,
       invalid: 0,
       written: 0,
-      notes: result.notes ?? [],
+      notes: [...(result.notes ?? [])],
       warnings: result.warnings,
     })
+  }
+
+  // Before verification, so the page it opens is the organiser's own and not an
+  // Instagram profile that answers with a login wall.
+  let linkFinder: LinkFinderStats | undefined
+  if (options.findLinks) {
+    linkFinder = { considered: 0, pagesRead: 0, blocked: 0, found: 0 }
+    for (const candidate of allCandidates) {
+      const link = await findOfficialLink(candidate, {}, linkFinder)
+      if (!link) continue
+      candidate.links = [link, ...(candidate.links ?? [])]
+      const source = owner.get(candidate)
+      const target = source ? perSource.get(source) : undefined
+      target?.notes.push(`site oficial encontrado: ${link.url}`)
+    }
   }
 
   const verification: RunReport['verification'] = []
@@ -178,6 +200,7 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
     invalid: plan.invalid.map(entry => ({ name: entry.candidate.name, reason: entry.reason })),
     past: plan.past.map(entry => ({ name: entry.candidate.name, reason: entry.reason })),
     verification,
+    ...(linkFinder ? { linkFinder } : {}),
     written: [],
     notes: plan.notes.map(note => `${note.candidate}: ${note.message}`),
   }
@@ -257,6 +280,10 @@ export function formatReport(report: RunReport): string[] {
   for (const entry of report.verification ?? []) {
     lines.push(`  v ${entry.decision} ${entry.name}: ${entry.note}`)
   }
+  if (report.linkFinder) {
+    const { considered, pagesRead, blocked, found } = report.linkFinder
+    lines.push(`  l links: ${considered} candidate(s) with no site, ${pagesRead} page(s) read, ${blocked} blocked, ${found} official link(s) found`)
+  }
   for (const note of report.notes) lines.push(`  . ${note}`)
 
   for (const source of report.sources) {
@@ -274,6 +301,7 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
   --source <name|all>  adapter to run (${ADAPTERS.map(adapter => adapter.name).join(', ')}); default all
   --include-past       also write events that already ended (backfill)
   --skip-verify        write provider facts without opening the organiser page
+  --find-links         read the social page of an event with no site and adopt the official link it lists
   --limit <n>          cap candidates per adapter (default: the adapter's own cap)
   --dry-run            plan only, write nothing (default)
   --write              create the planned files under content/events/<year>/
@@ -284,13 +312,14 @@ interface CliArgs {
   dryRun: boolean
   includePast: boolean
   skipVerify: boolean
+  findLinks: boolean
   limit?: number
   sources?: string[]
   help: boolean
 }
 
 export function parseArgs(argv: string[]): CliArgs | { error: string } {
-  const args: CliArgs = { dryRun: true, includePast: false, skipVerify: false, help: false }
+  const args: CliArgs = { dryRun: true, includePast: false, skipVerify: false, findLinks: false, help: false }
   let explicitMode = false
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -317,6 +346,10 @@ export function parseArgs(argv: string[]): CliArgs | { error: string } {
     }
     if (arg === '--skip-verify') {
       args.skipVerify = true
+      continue
+    }
+    if (arg === '--find-links') {
+      args.findLinks = true
       continue
     }
     if (arg === '--limit') {
@@ -370,6 +403,7 @@ async function main(): Promise<number> {
       dryRun: parsed.dryRun,
       includePast: parsed.includePast,
       verify: !parsed.skipVerify,
+      findLinks: parsed.findLinks,
       limit: parsed.limit,
       sources: parsed.sources,
     })
