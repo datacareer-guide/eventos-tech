@@ -1,5 +1,5 @@
 ---
-name: Java Day Rio Preto - Comunidade Java Noroeste
+name: Java Day Rio Preto - Comunidade Java Noroeste (2024)
 slug: java-day-rio-preto-comunidade-java-noroeste-2024
 status: confirmed
 startDate: "2024-08-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Java Day Rio Preto - Comunidade Java Noroeste acontece em 31 de agosto de 2024, em São José do Rio Preto, SP. O formato é presencial.
 

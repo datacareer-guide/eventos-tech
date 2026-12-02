@@ -1,5 +1,5 @@
 ---
-name: 2º Meetup da PARAÍ - Comunidade Téc. de IA da Paraíba
+name: 2º Meetup da PARAÍ - Comunidade Téc. de IA da Paraíba (2024)
 slug: 2-meetup-da-parai-comunidade-tec-de-ia-da-paraiba-2024
 status: confirmed
 startDate: "2024-02-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 2º Meetup da PARAÍ - Comunidade Téc. de IA da Paraíba acontece em 20 de fevereiro de 2024, em Cabedelo, PB. O formato é presencial.
 

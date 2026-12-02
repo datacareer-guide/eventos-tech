@@ -1,5 +1,5 @@
 ---
-name: PlatformCon São Paulo
+name: PlatformCon São Paulo (2026)
 slug: platformcon-sao-paulo-2026
 status: confirmed
 startDate: "2026-11-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PlatformCon São Paulo acontece em 7 de novembro de 2026, em São Paulo, SP. O formato é presencial.
 

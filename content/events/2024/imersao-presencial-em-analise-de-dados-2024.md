@@ -1,5 +1,5 @@
 ---
-name: Imersão Presencial em Análise de dados
+name: Imersão Presencial em Análise de dados (2024)
 slug: imersao-presencial-em-analise-de-dados-2024
 status: confirmed
 startDate: "2024-09-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Imersão Presencial em Análise de dados acontece em 28 a 29 de setembro de 2024, em Recife, PE. O formato é presencial.
 

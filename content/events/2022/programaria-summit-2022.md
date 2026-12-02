@@ -1,5 +1,5 @@
 ---
-name: Programaria Summit
+name: Programaria Summit (2022)
 slug: programaria-summit-2022
 status: confirmed
 startDate: "2022-11-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Programaria Summit acontece em 17 a 19 de novembro de 2022, em São Paulo, SP. O formato é híbrido.
 

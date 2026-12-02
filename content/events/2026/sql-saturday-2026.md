@@ -1,5 +1,5 @@
 ---
-name: SQL Saturday
+name: SQL Saturday (2026)
 slug: sql-saturday-2026
 status: confirmed
 startDate: "2026-03-28"
@@ -32,6 +32,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 SQL Saturday acontece em 28 de março de 2026, em Guarulhos, SP. O formato é presencial.

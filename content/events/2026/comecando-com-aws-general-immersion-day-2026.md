@@ -1,5 +1,5 @@
 ---
-name: Começando com AWS - General Immersion Day
+name: Começando com AWS - General Immersion Day (2026)
 slug: comecando-com-aws-general-immersion-day-2026
 status: confirmed
 startDate: "2026-02-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Começando com AWS - General Immersion Day acontece em 24 a 25 de fevereiro de 2026. O formato é online.
 

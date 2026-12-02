@@ -1,5 +1,5 @@
 ---
-name: Mulher Tech Sim Senhor - 9º Edição
+name: Mulher Tech Sim Senhor - 9º Edição (2024)
 slug: mulher-tech-sim-senhor-9-edicao-2024
 status: confirmed
 startDate: "2024-03-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mulher Tech Sim Senhor - 9º Edição acontece em 2 de março de 2024, em Cabedelo, PB. O formato é presencial.
 

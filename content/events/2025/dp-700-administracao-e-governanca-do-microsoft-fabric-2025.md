@@ -1,5 +1,5 @@
 ---
-name: "DP-700: Administração e governança do Microsoft Fabric"
+name: "DP-700: Administração e governança do Microsoft Fabric (2025)"
 slug: dp-700-administracao-e-governanca-do-microsoft-fabric-2025
 status: confirmed
 startDate: "2025-04-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DP-700: Administração e governança do Microsoft Fabric acontece em 16 de abril de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Meetup de Devs do Vale do Paranhana
+name: Meetup de Devs do Vale do Paranhana (2025)
 slug: meetup-de-devs-do-vale-do-paranhana-2025
 status: confirmed
 startDate: "2025-05-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup de Devs do Vale do Paranhana acontece em 24 de maio de 2025, em Taquara, RS. O formato é presencial.
 

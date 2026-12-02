@@ -1,5 +1,5 @@
 ---
-name: Integrações Práticas com MCP Servers no VS Code e GitHub Copilot com Cynthia Zanoni
+name: Integrações Práticas com MCP Servers no VS Code e GitHub Copilot com Cynthia Zanoni (2025)
 slug: integracoes-praticas-com-mcp-servers-no-vs-code-e-github-copilot-com-2025
 status: confirmed
 startDate: "2025-06-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Integrações Práticas com MCP Servers no VS Code e GitHub Copilot com Cynthia Zanoni acontece em 26 de junho de 2025. O formato é online.
 

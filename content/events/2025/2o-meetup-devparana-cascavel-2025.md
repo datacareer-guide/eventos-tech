@@ -1,5 +1,5 @@
 ---
-name: 2o Meetup DevParaná Cascavel
+name: 2o Meetup DevParaná Cascavel (2025)
 slug: 2o-meetup-devparana-cascavel-2025
 status: confirmed
 startDate: "2025-04-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 2o Meetup DevParaná Cascavel acontece em 10 de abril de 2025, em São Paulo, SP. O formato é presencial.
 

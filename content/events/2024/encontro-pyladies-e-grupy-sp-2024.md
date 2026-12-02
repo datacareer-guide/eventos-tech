@@ -1,5 +1,5 @@
 ---
-name: Encontro PyLadies e Grupy SP
+name: Encontro PyLadies e Grupy SP (2024)
 slug: encontro-pyladies-e-grupy-sp-2024
 status: confirmed
 startDate: "2024-09-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Encontro PyLadies e Grupy SP acontece em 19 de setembro de 2024, em São Paulo, SP. O formato é presencial.
 

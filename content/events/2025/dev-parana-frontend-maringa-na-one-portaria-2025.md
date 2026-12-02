@@ -1,5 +1,5 @@
 ---
-name: "Dev Paraná: Frontend Maringá na One Portaria"
+name: "Dev Paraná: Frontend Maringá na One Portaria (2025)"
 slug: dev-parana-frontend-maringa-na-one-portaria-2025
 status: confirmed
 startDate: "2025-05-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dev Paraná: Frontend Maringá na One Portaria acontece em 29 de maio de 2025, em Maringá, PR. O formato é presencial.
 

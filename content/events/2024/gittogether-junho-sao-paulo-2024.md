@@ -1,5 +1,5 @@
 ---
-name: GitTogether - Junho/São Paulo
+name: GitTogether - Junho/São Paulo (2024)
 slug: gittogether-junho-sao-paulo-2024
 status: confirmed
 startDate: "2024-06-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether - Junho/São Paulo acontece em 28 de junho de 2024, em São Paulo, SP. O formato é presencial.
 

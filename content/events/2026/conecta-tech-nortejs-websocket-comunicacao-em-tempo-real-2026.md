@@ -1,5 +1,5 @@
 ---
-name: "Conecta Tech/Nortejs - WebSocket: Comunicação em Tempo Real"
+name: "Conecta Tech/Nortejs - WebSocket: Comunicação em Tempo Real (2026)"
 slug: conecta-tech-nortejs-websocket-comunicacao-em-tempo-real-2026
 status: confirmed
 startDate: "2026-01-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Conecta Tech/Nortejs - WebSocket: Comunicação em Tempo Real acontece em 19 de janeiro de 2026, em Manaus, AM. O formato é presencial.
 

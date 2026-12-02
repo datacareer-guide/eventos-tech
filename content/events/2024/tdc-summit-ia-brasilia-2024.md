@@ -1,5 +1,5 @@
 ---
-name: TDC Summit IA Brasília
+name: TDC Summit IA Brasília (2024)
 slug: tdc-summit-ia-brasilia-2024
 status: confirmed
 startDate: "2024-10-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Summit IA Brasília acontece em 23 a 24 de outubro de 2024, em Brasília, DF. O formato é híbrido.
 

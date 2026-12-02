@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup - Do local ao Global ESG: Amazônia e tecnologia"
+name: "FIAP Meetup - Do local ao Global ESG: Amazônia e tecnologia (2025)"
 slug: fiap-meetup-do-local-ao-global-esg-amazonia-e-tecnologia-2025
 status: confirmed
 startDate: "2025-10-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup - Do local ao Global ESG: Amazônia e tecnologia acontece em 28 de outubro de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "Meetup de Comunidade: Do desenvolvimento à proteção, construindo aplicações PHP com consciência"
+name: "Meetup de Comunidade: Do desenvolvimento à proteção, construindo aplicações PHP com consciência (2025)"
 slug: meetup-de-comunidade-do-desenvolvimento-a-protecao-construindo-2025
 status: confirmed
 startDate: "2025-05-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup de Comunidade: Do desenvolvimento à proteção, construindo aplicações PHP com consciência acontece em 13 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

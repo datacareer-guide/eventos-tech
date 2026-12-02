@@ -1,5 +1,5 @@
 ---
-name: Security Leaders Nacional
+name: Security Leaders Nacional (2025)
 slug: security-leaders-nacional-2025
 status: confirmed
 startDate: "2025-10-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Security Leaders Nacional acontece em 22 a 23 de outubro de 2025, em São Paulo, SP. O formato é presencial.
 

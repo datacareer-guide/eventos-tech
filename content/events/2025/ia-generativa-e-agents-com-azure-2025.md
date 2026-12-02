@@ -1,5 +1,5 @@
 ---
-name: IA Generativa e Agents com Azure
+name: IA Generativa e Agents com Azure (2025)
 slug: ia-generativa-e-agents-com-azure-2025
 status: confirmed
 startDate: "2025-06-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 IA Generativa e Agents com Azure acontece em 28 de junho de 2025, em São Paulo, SP. O formato é presencial.
 

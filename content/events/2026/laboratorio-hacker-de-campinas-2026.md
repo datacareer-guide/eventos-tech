@@ -1,5 +1,5 @@
 ---
-name: Laboratório Hacker de Campinas
+name: Laboratório Hacker de Campinas (2026)
 slug: laboratorio-hacker-de-campinas-2026
 status: confirmed
 startDate: "2026-10-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Laboratório Hacker de Campinas acontece em 7 de outubro de 2026, em Campinas, SP. O formato é presencial.
 

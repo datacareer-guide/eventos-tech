@@ -1,5 +1,5 @@
 ---
-name: "DP-700: Prepare-se para o dia do exame e Q&A"
+name: "DP-700: Prepare-se para o dia do exame e Q&A (2025)"
 slug: dp-700-prepare-se-para-o-dia-do-exame-e-q-a-2025
 status: confirmed
 startDate: "2025-04-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DP-700: Prepare-se para o dia do exame e Q&A acontece em 23 de abril de 2025. O formato é online.
 

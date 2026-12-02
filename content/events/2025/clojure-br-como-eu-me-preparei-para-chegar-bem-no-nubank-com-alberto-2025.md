@@ -1,5 +1,5 @@
 ---
-name: "[Clojure BR] Como eu me preparei para chegar bem no Nubank com Alberto Souza"
+name: "[Clojure BR] Como eu me preparei para chegar bem no Nubank com Alberto Souza (2025)"
 slug: clojure-br-como-eu-me-preparei-para-chegar-bem-no-nubank-com-alberto-2025
 status: confirmed
 startDate: "2025-03-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 [Clojure BR] Como eu me preparei para chegar bem no Nubank com Alberto Souza acontece em 20 de março de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: LINUXtips.local - Brasília
+name: LINUXtips.local - Brasília (2024)
 slug: linuxtips-local-brasilia-2024
 status: confirmed
 startDate: "2024-12-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 LINUXtips.local - Brasília acontece em 11 de dezembro de 2024, em Brasília, DF. O formato é presencial.
 

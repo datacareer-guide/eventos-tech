@@ -1,5 +1,5 @@
 ---
-name: Futurecom
+name: Futurecom (2024)
 slug: futurecom-2024
 status: confirmed
 startDate: "2024-10-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Futurecom acontece em 8 a 10 de outubro de 2024, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "Meetup de Comunidade: Do Código à Startup, explorando o potencial da IA"
+name: "Meetup de Comunidade: Do Código à Startup, explorando o potencial da IA (2025)"
 slug: meetup-de-comunidade-do-codigo-a-startup-explorando-o-potencial-da-ia-2025
 status: confirmed
 startDate: "2025-05-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup de Comunidade: Do Código à Startup, explorando o potencial da IA acontece em 29 de maio de 2025, em Porto Alegre, RS. O formato é presencial.
 

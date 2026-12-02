@@ -1,5 +1,5 @@
 ---
-name: DevopsDays Curitiba
+name: DevopsDays Curitiba (2025)
 slug: devopsdays-curitiba-2025
 status: confirmed
 startDate: "2025-08-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevopsDays Curitiba acontece em 30 de agosto de 2025, em Curitiba, PR. O formato é presencial.
 

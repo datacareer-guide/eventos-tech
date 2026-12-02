@@ -1,5 +1,5 @@
 ---
-name: Front in Floripa
+name: Front in Floripa (2026)
 slug: front-in-floripa-2026
 status: confirmed
 startDate: "2026-11-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Front in Floripa acontece em 28 de novembro de 2026, em Florianópolis, SC. O formato é presencial.
 

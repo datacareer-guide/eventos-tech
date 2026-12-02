@@ -1,5 +1,5 @@
 ---
-name: "Meetup Construindo para o Futuro: Desafios e Soluções na Escalabilidade c/Microserviços"
+name: "Meetup Construindo para o Futuro: Desafios e Soluções na Escalabilidade c/Microserviços (2024)"
 slug: meetup-construindo-para-o-futuro-desafios-e-solucoes-na-escalabilidade-2024
 status: confirmed
 startDate: "2024-10-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Construindo para o Futuro: Desafios e Soluções na Escalabilidade c/Microserviços acontece em 30 de outubro de 2024, em São Paulo, SP. O formato é presencial.
 

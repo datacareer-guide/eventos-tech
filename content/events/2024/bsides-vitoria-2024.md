@@ -1,5 +1,5 @@
 ---
-name: BSides - Vitória
+name: BSides - Vitória (2024)
 slug: bsides-vitoria-2024
 status: confirmed
 startDate: "2024-05-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 BSides - Vitória acontece em 18 de maio de 2024, em Vitória, ES. O formato é presencial.
 

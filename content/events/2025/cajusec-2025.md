@@ -1,5 +1,5 @@
 ---
-name: CajuSec
+name: CajuSec (2025)
 slug: cajusec-2025
 status: confirmed
 startDate: "2025-07-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CajuSec acontece em 19 de julho de 2025, em Aracaju, SE. O formato é presencial.
 

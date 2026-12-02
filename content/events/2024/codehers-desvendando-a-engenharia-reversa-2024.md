@@ -1,5 +1,5 @@
 ---
-name: CodeHERs - Desvendando a Engenharia Reversa
+name: CodeHERs - Desvendando a Engenharia Reversa (2024)
 slug: codehers-desvendando-a-engenharia-reversa-2024
 status: confirmed
 startDate: "2024-07-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CodeHERs - Desvendando a Engenharia Reversa acontece em 6 a 14 de julho de 2024. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Frontend Maringá na Accion
+name: Frontend Maringá na Accion (2025)
 slug: frontend-maringa-na-accion-2025
 status: confirmed
 startDate: "2025-03-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Frontend Maringá na Accion acontece em 26 de março de 2025, em Maringá, PR. O formato é presencial.
 

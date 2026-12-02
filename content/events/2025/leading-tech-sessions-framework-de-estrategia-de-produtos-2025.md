@@ -1,5 +1,5 @@
 ---
-name: "Leading Tech Sessions: Framework de Estratégia de Produtos"
+name: "Leading Tech Sessions: Framework de Estratégia de Produtos (2025)"
 slug: leading-tech-sessions-framework-de-estrategia-de-produtos-2025
 status: confirmed
 startDate: "2025-06-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Leading Tech Sessions: Framework de Estratégia de Produtos acontece em 13 de junho de 2025. O formato é online.
 

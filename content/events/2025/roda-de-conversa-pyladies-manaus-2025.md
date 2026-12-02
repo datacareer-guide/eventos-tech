@@ -1,5 +1,5 @@
 ---
-name: Roda de Conversa Pyladies Manaus
+name: Roda de Conversa Pyladies Manaus (2025)
 slug: roda-de-conversa-pyladies-manaus-2025
 status: confirmed
 startDate: "2025-01-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Roda de Conversa Pyladies Manaus acontece em 25 de janeiro de 2025, em Manaus, AM. O formato é presencial.
 

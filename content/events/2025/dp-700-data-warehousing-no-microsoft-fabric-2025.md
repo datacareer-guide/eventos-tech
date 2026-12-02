@@ -1,5 +1,5 @@
 ---
-name: "DP-700: Data Warehousing no Microsoft Fabric"
+name: "DP-700: Data Warehousing no Microsoft Fabric (2025)"
 slug: dp-700-data-warehousing-no-microsoft-fabric-2025
 status: confirmed
 startDate: "2025-04-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DP-700: Data Warehousing no Microsoft Fabric acontece em 14 de abril de 2025. O formato é online.
 

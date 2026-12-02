@@ -1,5 +1,5 @@
 ---
-name: CodeCon
+name: CodeCon (2023)
 slug: codecon-2023
 status: confirmed
 startDate: "2023-06-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CodeCon acontece em 22 a 23 de junho de 2023. O formato é online.
 

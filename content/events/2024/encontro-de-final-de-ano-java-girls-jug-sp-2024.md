@@ -1,5 +1,5 @@
 ---
-name: Encontro de final de ano Java Girls JUG - SP
+name: Encontro de final de ano Java Girls JUG - SP (2024)
 slug: encontro-de-final-de-ano-java-girls-jug-sp-2024
 status: confirmed
 startDate: "2024-12-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Encontro de final de ano Java Girls JUG - SP acontece em 14 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

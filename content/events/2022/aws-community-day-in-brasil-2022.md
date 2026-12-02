@@ -1,5 +1,5 @@
 ---
-name: AWS Community Day in Brasil
+name: AWS Community Day in Brasil (2022)
 slug: aws-community-day-in-brasil-2022
 status: confirmed
 startDate: "2022-11-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Community Day in Brasil acontece em 5 de novembro de 2022. O formato é online.
 

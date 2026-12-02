@@ -1,5 +1,5 @@
 ---
-name: 8.8 Matrix Brasil
+name: 8.8 Matrix Brasil (2025)
 slug: 8-8-matrix-brasil-2025
 status: confirmed
 startDate: "2025-11-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 8.8 Matrix Brasil acontece em 14 a 15 de novembro de 2025, em São Paulo, SP. O formato é presencial.
 

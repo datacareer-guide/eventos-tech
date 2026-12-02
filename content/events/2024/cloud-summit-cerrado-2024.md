@@ -1,5 +1,5 @@
 ---
-name: Cloud Summit Cerrado
+name: Cloud Summit Cerrado (2024)
 slug: cloud-summit-cerrado-2024
 status: confirmed
 startDate: "2024-05-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Cloud Summit Cerrado acontece em 15 a 16 de maio de 2024, em Goiânia, GO. O formato é híbrido.
 

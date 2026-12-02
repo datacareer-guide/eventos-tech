@@ -1,5 +1,5 @@
 ---
-name: Boas práticas para dominar o GitHub Copilot Chat
+name: Boas práticas para dominar o GitHub Copilot Chat (2025)
 slug: boas-praticas-para-dominar-o-github-copilot-chat-2025
 status: confirmed
 startDate: "2025-06-24"
@@ -29,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 Boas práticas para dominar o GitHub Copilot Chat acontece em 24 de junho de 2025. O formato é online.

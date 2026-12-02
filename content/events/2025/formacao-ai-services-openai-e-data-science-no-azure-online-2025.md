@@ -1,5 +1,5 @@
 ---
-name: Formação AI Services, OpenAI e Data Science no Azure - Online
+name: Formação AI Services, OpenAI e Data Science no Azure - Online (2025)
 slug: formacao-ai-services-openai-e-data-science-no-azure-online-2025
 status: confirmed
 startDate: "2025-05-17"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Formação AI Services, OpenAI e Data Science no Azure - Online acontece em 17 a 18 de maio de 2025. O formato é online.
 

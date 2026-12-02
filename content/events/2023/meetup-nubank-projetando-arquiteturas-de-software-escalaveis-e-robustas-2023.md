@@ -1,5 +1,5 @@
 ---
-name: Meetup Nubank - Projetando arquiteturas de software escaláveis e robustas
+name: Meetup Nubank - Projetando arquiteturas de software escaláveis e robustas (2023)
 slug: meetup-nubank-projetando-arquiteturas-de-software-escalaveis-e-robustas-2023
 status: confirmed
 startDate: "2023-10-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Nubank - Projetando arquiteturas de software escaláveis e robustas acontece em 26 de outubro de 2023, em São Paulo, SP. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: Imersão Full Stack & Full Cycle
+name: Imersão Full Stack & Full Cycle (2022)
 slug: imersao-full-stack-full-cycle-2022
 status: confirmed
 startDate: "2022-10-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Imersão Full Stack & Full Cycle acontece em 17 a 24 de outubro de 2022. O formato é online.
 

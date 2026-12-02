@@ -1,5 +1,5 @@
 ---
-name: Latinoware
+name: Latinoware (2025)
 slug: latinoware-2025
 status: confirmed
 startDate: "2025-10-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Latinoware acontece em 22 a 25 de outubro de 2025, em Foz Do Iguaçu, PR. O formato é presencial.
 

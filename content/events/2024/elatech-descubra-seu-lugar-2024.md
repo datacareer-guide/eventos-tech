@@ -1,5 +1,5 @@
 ---
-name: ElaTech - Descubra seu Lugar
+name: ElaTech - Descubra seu Lugar (2024)
 slug: elatech-descubra-seu-lugar-2024
 status: confirmed
 startDate: "2024-11-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 ElaTech - Descubra seu Lugar acontece em 23 de novembro de 2024, em Fortaleza, CE. O formato é presencial.
 

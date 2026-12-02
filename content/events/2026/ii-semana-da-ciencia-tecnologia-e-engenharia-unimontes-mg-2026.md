@@ -1,5 +1,5 @@
 ---
-name: II SEMANA DA CIÊNCIA, TECNOLOGIA E ENGENHARIA - Unimontes/MG
+name: II SEMANA DA CIÊNCIA, TECNOLOGIA E ENGENHARIA - Unimontes/MG (2026)
 slug: ii-semana-da-ciencia-tecnologia-e-engenharia-unimontes-mg-2026
 status: confirmed
 startDate: "2026-05-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 II SEMANA DA CIÊNCIA, TECNOLOGIA E ENGENHARIA - Unimontes/MG acontece em 18 a 22 de maio de 2026, em Montes Claros, MG. O formato é presencial.
 

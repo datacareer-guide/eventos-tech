@@ -1,5 +1,5 @@
 ---
-name: IA Network Summit
+name: IA Network Summit (2026)
 slug: ia-network-summit-2026
 status: confirmed
 startDate: "2026-05-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 IA Network Summit acontece em 8 de maio de 2026, em São Paulo, SP. O formato é presencial.
 

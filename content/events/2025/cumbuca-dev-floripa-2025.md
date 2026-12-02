@@ -1,5 +1,5 @@
 ---
-name: Cumbuca Dev Floripa
+name: Cumbuca Dev Floripa (2025)
 slug: cumbuca-dev-floripa-2025
 status: confirmed
 startDate: "2025-05-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Cumbuca Dev Floripa acontece em 31 de maio de 2025, em Florianópolis, SC. O formato é híbrido.
 

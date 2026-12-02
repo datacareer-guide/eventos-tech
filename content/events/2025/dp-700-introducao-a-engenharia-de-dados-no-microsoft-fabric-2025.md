@@ -1,5 +1,5 @@
 ---
-name: "DP-700: Introdução à engenharia de dados no Microsoft Fabric"
+name: "DP-700: Introdução à engenharia de dados no Microsoft Fabric (2025)"
 slug: dp-700-introducao-a-engenharia-de-dados-no-microsoft-fabric-2025
 status: confirmed
 startDate: "2025-04-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DP-700: Introdução à engenharia de dados no Microsoft Fabric acontece em 7 de abril de 2025. O formato é online.
 

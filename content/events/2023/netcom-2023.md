@@ -1,5 +1,5 @@
 ---
-name: NETCOM
+name: NETCOM (2023)
 slug: netcom-2023
 status: confirmed
 startDate: "2023-08-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 NETCOM acontece em 1 a 3 de agosto de 2023, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "FIAP & PM3 - IA e Dados: estratégias para antecipar clientes e gerar produção"
+name: "FIAP & PM3 - IA e Dados: estratégias para antecipar clientes e gerar produção (2025)"
 slug: fiap-pm3-ia-e-dados-estrategias-para-antecipar-clientes-e-gerar-producao-2025
 status: confirmed
 startDate: "2025-02-20"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP & PM3 - IA e Dados: estratégias para antecipar clientes e gerar produção acontece em 20 de fevereiro de 2025. O formato é online.
 

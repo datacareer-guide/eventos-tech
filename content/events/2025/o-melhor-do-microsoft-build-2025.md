@@ -1,5 +1,5 @@
 ---
-name: O Melhor do Microsoft Build
+name: O Melhor do Microsoft Build (2025)
 slug: o-melhor-do-microsoft-build-2025
 status: confirmed
 startDate: "2025-06-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 O Melhor do Microsoft Build acontece em 17 de junho de 2025. O formato é online.
 

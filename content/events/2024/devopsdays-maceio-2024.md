@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Maceio
+name: DevOpsDays Maceio (2024)
 slug: devopsdays-maceio-2024
 status: confirmed
 startDate: "2024-11-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Maceio acontece em 30 de novembro de 2024, em Maceio, AL. O formato é presencial.
 

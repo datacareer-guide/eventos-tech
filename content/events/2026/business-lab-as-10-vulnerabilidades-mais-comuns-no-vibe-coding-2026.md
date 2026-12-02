@@ -1,5 +1,5 @@
 ---
-name: Business [Lab] | As 10 vulnerabilidades mais comuns no vibe coding
+name: Business [Lab] | As 10 vulnerabilidades mais comuns no vibe coding (2026)
 slug: business-lab-as-10-vulnerabilidades-mais-comuns-no-vibe-coding-2026
 status: confirmed
 startDate: "2026-09-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Business [Lab] | As 10 vulnerabilidades mais comuns no vibe coding acontece em 4 de setembro de 2026. O formato é online.
 

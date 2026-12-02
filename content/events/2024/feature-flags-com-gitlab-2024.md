@@ -1,5 +1,5 @@
 ---
-name: Feature Flags com GitLab
+name: Feature Flags com GitLab (2024)
 slug: feature-flags-com-gitlab-2024
 status: confirmed
 startDate: "2024-09-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Feature Flags com GitLab acontece em 26 de setembro de 2024, em Porto Alegre, RS. O formato é presencial.
 

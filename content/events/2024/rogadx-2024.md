@@ -1,5 +1,5 @@
 ---
-name: ROGADX
+name: ROGADX (2024)
 slug: rogadx-2024
 status: confirmed
 startDate: "2024-08-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 ROGADX acontece em 30 a 31 de agosto de 2024, em Maceió, AL. O formato é presencial.
 

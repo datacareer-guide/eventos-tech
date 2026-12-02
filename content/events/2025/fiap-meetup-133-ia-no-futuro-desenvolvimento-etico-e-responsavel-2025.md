@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup #133 - IA no futuro: desenvolvimento ético e responsável"
+name: "FIAP Meetup #133 - IA no futuro: desenvolvimento ético e responsável (2025)"
 slug: fiap-meetup-133-ia-no-futuro-desenvolvimento-etico-e-responsavel-2025
 status: confirmed
 startDate: "2025-01-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup #133 - IA no futuro: desenvolvimento ético e responsável acontece em 23 de janeiro de 2025. O formato é online.
 

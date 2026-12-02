@@ -1,5 +1,5 @@
 ---
-name: Belém Global Elixir Meetup
+name: Belém Global Elixir Meetup (2025)
 slug: belem-global-elixir-meetup-2025
 status: confirmed
 startDate: "2025-09-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Belém Global Elixir Meetup acontece em 25 de setembro de 2025, em Belém, PA. O formato é presencial.
 

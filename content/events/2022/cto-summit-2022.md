@@ -1,5 +1,5 @@
 ---
-name: CTO Summit
+name: CTO Summit (2022)
 slug: cto-summit-2022
 status: confirmed
 startDate: "2022-11-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CTO Summit acontece em 8 a 9 de novembro de 2022. O formato é online.
 

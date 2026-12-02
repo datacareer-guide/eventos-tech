@@ -1,5 +1,5 @@
 ---
-name: BB Digital Week
+name: BB Digital Week (2025)
 slug: bb-digital-week-2025
 status: confirmed
 startDate: "2025-10-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 BB Digital Week acontece em 28 a 30 de outubro de 2025, em Brasília, DF. O formato é presencial.
 

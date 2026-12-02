@@ -1,5 +1,5 @@
 ---
-name: "FIAP Masterclass - Next Level Innovation: o futuro tech e o impacto nos negócios"
+name: "FIAP Masterclass - Next Level Innovation: o futuro tech e o impacto nos negócios (2025)"
 slug: fiap-masterclass-next-level-innovation-o-futuro-tech-e-o-impacto-nos-2025
 status: confirmed
 startDate: "2025-03-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Masterclass - Next Level Innovation: o futuro tech e o impacto nos negócios acontece em 25 de março de 2025, em São Paulo, SP. O formato é presencial.
 

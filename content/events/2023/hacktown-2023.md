@@ -1,5 +1,5 @@
 ---
-name: HackTown
+name: HackTown (2023)
 slug: hacktown-2023
 status: confirmed
 startDate: "2023-08-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 HackTown acontece em 17 a 20 de agosto de 2023, em Santa Rita do Sapucaí, MG. O formato é presencial.
 

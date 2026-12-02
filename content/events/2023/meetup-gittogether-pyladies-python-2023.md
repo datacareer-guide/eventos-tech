@@ -1,5 +1,5 @@
 ---
-name: Meetup - GitTogether + Pyladies + Python
+name: Meetup - GitTogether + Pyladies + Python (2023)
 slug: meetup-gittogether-pyladies-python-2023
 status: confirmed
 startDate: "2023-06-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup - GitTogether + Pyladies + Python acontece em 15 a 16 de junho de 2023, em Florianópolis, SC. O formato é presencial.
 

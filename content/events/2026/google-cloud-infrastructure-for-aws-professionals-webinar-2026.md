@@ -1,5 +1,5 @@
 ---
-name: Google Cloud Infrastructure for AWS Professionals - Webinar
+name: Google Cloud Infrastructure for AWS Professionals - Webinar (2026)
 slug: google-cloud-infrastructure-for-aws-professionals-webinar-2026
 status: confirmed
 startDate: "2026-03-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Google Cloud Infrastructure for AWS Professionals - Webinar acontece em 19 a 20 de março de 2026. O formato é online.
 

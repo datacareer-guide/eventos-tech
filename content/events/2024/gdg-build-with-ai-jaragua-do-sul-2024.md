@@ -1,5 +1,5 @@
 ---
-name: GDG Build With AI - Jaraguá do Sul
+name: GDG Build With AI - Jaraguá do Sul (2024)
 slug: gdg-build-with-ai-jaragua-do-sul-2024
 status: confirmed
 startDate: "2024-05-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDG Build With AI - Jaraguá do Sul acontece em 3 de maio de 2024, em Jaraguá do Sul, SC. O formato é presencial.
 

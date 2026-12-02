@@ -1,5 +1,5 @@
 ---
-name: "FIAP + Alura + PM3: Carreiras em T no mercado de tecnologia"
+name: "FIAP + Alura + PM3: Carreiras em T no mercado de tecnologia (2025)"
 slug: fiap-alura-pm3-carreiras-em-t-no-mercado-de-tecnologia-2025
 status: confirmed
 startDate: "2025-04-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP + Alura + PM3: Carreiras em T no mercado de tecnologia acontece em 24 de abril de 2025, em São Paulo, SP. O formato é presencial.
 

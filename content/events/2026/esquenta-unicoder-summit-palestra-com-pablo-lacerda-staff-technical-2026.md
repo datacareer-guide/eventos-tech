@@ -1,5 +1,5 @@
 ---
-name: Esquenta Unicoder Summit - Palestra com Pablo Lacerda - Staff Technical Lead Manager do Google nos Estados Unidos
+name: Esquenta Unicoder Summit - Palestra com Pablo Lacerda - Staff Technical Lead Manager do Google nos Estados Unidos (2026)
 slug: esquenta-unicoder-summit-palestra-com-pablo-lacerda-staff-technical-2026
 status: confirmed
 startDate: "2026-06-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Esquenta Unicoder Summit - Palestra com Pablo Lacerda - Staff Technical Lead Manager do Google nos Estados Unidos acontece em 23 de junho de 2026, em Montes Claros, MG. O formato é presencial.
 

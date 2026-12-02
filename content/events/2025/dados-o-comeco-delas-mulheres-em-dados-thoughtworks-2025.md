@@ -1,5 +1,5 @@
 ---
-name: Dados, o começo delas [Mulheres em Dados + Thoughtworks]
+name: Dados, o começo delas [Mulheres em Dados + Thoughtworks] (2025)
 slug: dados-o-comeco-delas-mulheres-em-dados-thoughtworks-2025
 status: confirmed
 startDate: "2025-05-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dados, o começo delas [Mulheres em Dados + Thoughtworks] acontece em 24 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

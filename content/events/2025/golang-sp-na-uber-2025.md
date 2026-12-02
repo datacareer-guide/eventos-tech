@@ -1,5 +1,5 @@
 ---
-name: Golang SP na Uber
+name: Golang SP na Uber (2025)
 slug: golang-sp-na-uber-2025
 status: confirmed
 startDate: "2025-02-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Golang SP na Uber acontece em 12 de fevereiro de 2025, em São Paulo, SP. O formato é presencial.
 

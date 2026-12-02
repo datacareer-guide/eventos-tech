@@ -1,5 +1,5 @@
 ---
-name: Descrever aplicações e serviços do Microsoft 365
+name: Descrever aplicações e serviços do Microsoft 365 (2025)
 slug: descrever-aplicacoes-e-servicos-do-microsoft-365-2025
 status: confirmed
 startDate: "2025-01-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Descrever aplicações e serviços do Microsoft 365 acontece em 20 de janeiro de 2025. O formato é online.
 

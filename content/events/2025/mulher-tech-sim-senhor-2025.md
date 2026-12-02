@@ -1,5 +1,5 @@
 ---
-name: Mulher Tech Sim Senhor
+name: Mulher Tech Sim Senhor (2025)
 slug: mulher-tech-sim-senhor-2025
 status: confirmed
 startDate: "2025-03-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mulher Tech Sim Senhor acontece em 15 de março de 2025, em João Pessoa, PB. O formato é presencial.
 

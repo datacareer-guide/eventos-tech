@@ -1,5 +1,5 @@
 ---
-name: "DevPR: Meetup Qualidade de software"
+name: "DevPR: Meetup Qualidade de software (2024)"
 slug: devpr-meetup-qualidade-de-software-2024
 status: confirmed
 startDate: "2024-09-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR: Meetup Qualidade de software acontece em 26 de setembro de 2024, em Maringá, PR. O formato é presencial.
 

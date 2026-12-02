@@ -1,5 +1,5 @@
 ---
-name: Portera Day
+name: Portera Day (2024)
 slug: portera-day-2024
 status: confirmed
 startDate: "2024-10-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Portera Day acontece em 19 de outubro de 2024, em Goiânia, GO. O formato é presencial.
 

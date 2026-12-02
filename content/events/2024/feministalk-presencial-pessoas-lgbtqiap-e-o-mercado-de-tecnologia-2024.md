@@ -1,5 +1,5 @@
 ---
-name: Feministalk Presencial - Pessoas LGBTQIAP+ e o mercado de tecnologia
+name: Feministalk Presencial - Pessoas LGBTQIAP+ e o mercado de tecnologia (2024)
 slug: feministalk-presencial-pessoas-lgbtqiap-e-o-mercado-de-tecnologia-2024
 status: confirmed
 startDate: "2024-06-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Feministalk Presencial - Pessoas LGBTQIAP+ e o mercado de tecnologia acontece em 22 de junho de 2024, em São Paulo, SP. O formato é presencial.
 

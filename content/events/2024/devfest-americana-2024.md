@@ -1,5 +1,5 @@
 ---
-name: DevFest Americana
+name: DevFest Americana (2024)
 slug: devfest-americana-2024
 status: confirmed
 startDate: "2024-11-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevFest Americana acontece em 23 de novembro de 2024, em Americana, SP. O formato é presencial.
 

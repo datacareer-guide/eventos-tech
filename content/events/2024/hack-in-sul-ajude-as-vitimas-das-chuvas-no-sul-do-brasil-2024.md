@@ -1,5 +1,5 @@
 ---
-name: "Hack in Sul: Ajude as Vítimas das Chuvas no Sul do Brasil!"
+name: "Hack in Sul: Ajude as Vítimas das Chuvas no Sul do Brasil! (2024)"
 slug: hack-in-sul-ajude-as-vitimas-das-chuvas-no-sul-do-brasil-2024
 status: confirmed
 startDate: "2024-05-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hack in Sul: Ajude as Vítimas das Chuvas no Sul do Brasil! acontece em 8 de maio de 2024. O formato é online.
 

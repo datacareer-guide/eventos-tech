@@ -1,5 +1,5 @@
 ---
-name: GambiConf
+name: GambiConf (2025)
 slug: gambiconf-2025
 status: confirmed
 startDate: "2025-11-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GambiConf acontece em 29 a 30 de novembro de 2025, em São Paulo, SP. O formato é híbrido.
 

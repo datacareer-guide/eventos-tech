@@ -1,5 +1,5 @@
 ---
-name: AWS Summit
+name: AWS Summit (2024)
 slug: aws-summit-2024
 status: confirmed
 startDate: "2024-08-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Summit acontece em 15 de agosto de 2024, em São Paulo, SP. O formato é híbrido.
 

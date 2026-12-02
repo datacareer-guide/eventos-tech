@@ -1,5 +1,5 @@
 ---
-name: CyberSecFest SP
+name: CyberSecFest SP (2025)
 slug: cybersecfest-sp-2025
 status: confirmed
 startDate: "2025-08-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CyberSecFest SP acontece em 21 de agosto de 2025, em São Paulo, SP. O formato é presencial.
 

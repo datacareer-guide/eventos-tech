@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup #136 - Além do código: IA e as escolhas de carreiras"
+name: "FIAP Meetup #136 - Além do código: IA e as escolhas de carreiras (2025)"
 slug: fiap-meetup-136-alem-do-codigo-ia-e-as-escolhas-de-carreiras-2025
 status: confirmed
 startDate: "2025-02-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup #136 - Além do código: IA e as escolhas de carreiras acontece em 11 de fevereiro de 2025, em São Paulo, SP. O formato é presencial.
 

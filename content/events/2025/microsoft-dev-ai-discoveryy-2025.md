@@ -1,5 +1,5 @@
 ---
-name: Microsoft Dev & AI discoveryy
+name: Microsoft Dev & AI discoveryy (2025)
 slug: microsoft-dev-ai-discoveryy-2025
 status: confirmed
 startDate: "2025-06-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Dev & AI discoveryy acontece em 11 a 12 de junho de 2025. O formato é online.
 

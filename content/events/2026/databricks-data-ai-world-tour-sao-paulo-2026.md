@@ -1,5 +1,5 @@
 ---
-name: Databricks Data + AI World Tour São Paulo
+name: Databricks Data + AI World Tour São Paulo (2026)
 slug: databricks-data-ai-world-tour-sao-paulo-2026
 status: confirmed
 startDate: "2026-09-16"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Databricks Data + AI World Tour São Paulo acontece em 16 de setembro de 2026, em São Paulo, SP. O formato é presencial.
 

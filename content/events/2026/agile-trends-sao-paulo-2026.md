@@ -1,5 +1,5 @@
 ---
-name: Agile Trends São Paulo
+name: Agile Trends São Paulo (2026)
 slug: agile-trends-sao-paulo-2026
 status: confirmed
 startDate: "2026-08-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Agile Trends São Paulo acontece em 1 de agosto de 2026, em São Paulo, SP. O formato é presencial.
 

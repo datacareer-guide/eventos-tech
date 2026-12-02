@@ -1,5 +1,5 @@
 ---
-name: Explorer Lab - JS DOM
+name: Explorer Lab - JS DOM (2022)
 slug: explorer-lab-js-dom-2022
 status: confirmed
 startDate: "2022-10-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Explorer Lab - JS DOM acontece em 17 a 19 de outubro de 2022. O formato é online.
 

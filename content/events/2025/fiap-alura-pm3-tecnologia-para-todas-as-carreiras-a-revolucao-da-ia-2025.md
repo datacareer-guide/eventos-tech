@@ -1,5 +1,5 @@
 ---
-name: "FIAP + Alura + PM3: Tecnologia para todas as carreiras - a revolução da IA"
+name: "FIAP + Alura + PM3: Tecnologia para todas as carreiras - a revolução da IA (2025)"
 slug: fiap-alura-pm3-tecnologia-para-todas-as-carreiras-a-revolucao-da-ia-2025
 status: confirmed
 startDate: "2025-05-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP + Alura + PM3: Tecnologia para todas as carreiras - a revolução da IA acontece em 21 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

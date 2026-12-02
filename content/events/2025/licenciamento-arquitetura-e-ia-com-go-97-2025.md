@@ -1,5 +1,5 @@
 ---
-name: "Licenciamento, Arquitetura e IA com Go - #97"
+name: "Licenciamento, Arquitetura e IA com Go - #97 (2025)"
 slug: licenciamento-arquitetura-e-ia-com-go-97-2025
 status: confirmed
 startDate: "2025-07-10"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Licenciamento, Arquitetura e IA com Go - #97 acontece em 10 de julho de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Hacktoberfest - UESPI Parnaíba
+name: Hacktoberfest - UESPI Parnaíba (2025)
 slug: hacktoberfest-uespi-parnaiba-2025
 status: confirmed
 startDate: "2025-10-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hacktoberfest - UESPI Parnaíba acontece em 18 de outubro de 2025, em Parnaíba, PI. O formato é presencial.
 

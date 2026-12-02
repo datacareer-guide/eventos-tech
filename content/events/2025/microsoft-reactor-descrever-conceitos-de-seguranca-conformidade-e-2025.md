@@ -1,5 +1,5 @@
 ---
-name: "Microsoft Reactor: Descrever conceitos de segurança, conformidade e identidade"
+name: "Microsoft Reactor: Descrever conceitos de segurança, conformidade e identidade (2025)"
 slug: microsoft-reactor-descrever-conceitos-de-seguranca-conformidade-e-2025
 status: confirmed
 startDate: "2025-03-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Reactor: Descrever conceitos de segurança, conformidade e identidade acontece em 24 de março de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Construindo agents autônomos inteligentes com Copilot Studio e AI Builder
+name: Construindo agents autônomos inteligentes com Copilot Studio e AI Builder (2025)
 slug: construindo-agents-autonomos-inteligentes-com-copilot-studio-e-ai-2025
 status: confirmed
 startDate: "2025-01-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Construindo agents autônomos inteligentes com Copilot Studio e AI Builder acontece em 28 de janeiro de 2025. O formato é online.
 

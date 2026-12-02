@@ -1,5 +1,5 @@
 ---
-name: "Elas na IA: Live Inaugural - Apresentação do Programa - Painel sobre carreira em Data & AI"
+name: "Elas na IA: Live Inaugural - Apresentação do Programa - Painel sobre carreira em Data & AI (2025)"
 slug: elas-na-ia-live-inaugural-apresentacao-do-programa-painel-sobre-2025
 status: confirmed
 startDate: "2025-05-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Elas na IA: Live Inaugural - Apresentação do Programa - Painel sobre carreira em Data & AI acontece em 19 de maio de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: "Thasfin #16 | Fcamara | Elastic | Orange Juice"
+name: "Thasfin #16 | Fcamara | Elastic | Orange Juice (2024)"
 slug: thasfin-16-fcamara-elastic-orange-juice-2024
 status: confirmed
 startDate: "2024-04-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Thasfin #16 | Fcamara | Elastic | Orange Juice acontece em 19 de abril de 2024, em Santos, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Caravana Cloud and Data
+name: Caravana Cloud and Data (2023)
 slug: caravana-cloud-and-data-2023
 status: confirmed
 startDate: "2023-05-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Caravana Cloud and Data acontece em 27 de maio de 2023, em Salvador, BA. O formato é presencial.
 

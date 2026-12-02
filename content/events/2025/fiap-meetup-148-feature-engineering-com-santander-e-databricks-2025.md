@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup #148: Feature Engineering com Santander e Databricks."
+name: "FIAP Meetup #148: Feature Engineering com Santander e Databricks. (2025)"
 slug: fiap-meetup-148-feature-engineering-com-santander-e-databricks-2025
 status: confirmed
 startDate: "2025-05-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup #148: Feature Engineering com Santander e Databricks. acontece em 14 de maio de 2025, em São Paulo, SP. O formato é híbrido.
 

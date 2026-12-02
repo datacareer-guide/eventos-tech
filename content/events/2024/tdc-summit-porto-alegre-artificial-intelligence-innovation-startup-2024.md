@@ -1,5 +1,5 @@
 ---
-name: "TDC Summit Porto Alegre: Artificial Intelligence, Innovation & Startup, Agility and You"
+name: "TDC Summit Porto Alegre: Artificial Intelligence, Innovation & Startup, Agility and You (2024)"
 slug: tdc-summit-porto-alegre-artificial-intelligence-innovation-startup-2024
 status: confirmed
 startDate: "2024-12-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Summit Porto Alegre: Artificial Intelligence, Innovation & Startup, Agility and You acontece em 4 a 5 de dezembro de 2024, em Porto Alegre, RS. O formato é híbrido.
 

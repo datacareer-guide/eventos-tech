@@ -1,5 +1,5 @@
 ---
-name: Mulheres e Inteligência Artificial
+name: Mulheres e Inteligência Artificial (2025)
 slug: mulheres-e-inteligencia-artificial-2025
 status: confirmed
 startDate: "2025-03-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mulheres e Inteligência Artificial acontece em 15 de março de 2025. O formato é online.
 

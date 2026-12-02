@@ -1,5 +1,5 @@
 ---
-name: Código Carioca - 3ª Edição
+name: Código Carioca - 3ª Edição (2024)
 slug: codigo-carioca-3-edicao-2024
 status: confirmed
 startDate: "2024-03-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Código Carioca - 3ª Edição acontece em 23 de março de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 

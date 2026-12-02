@@ -1,5 +1,5 @@
 ---
-name: Excel Weekend 10
+name: Excel Weekend 10 (2025)
 slug: excel-weekend-10-2025
 status: confirmed
 startDate: "2025-02-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Excel Weekend 10 acontece em 7 de fevereiro de 2025, em São Paulo, SP. O formato é híbrido.
 

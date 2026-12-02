@@ -1,5 +1,5 @@
 ---
-name: Rcoketseat NLW Connect
+name: Rcoketseat NLW Connect (2025)
 slug: rcoketseat-nlw-connect-2025
 status: confirmed
 startDate: "2025-02-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Rcoketseat NLW Connect acontece em 17 a 20 de fevereiro de 2025. O formato é online.
 

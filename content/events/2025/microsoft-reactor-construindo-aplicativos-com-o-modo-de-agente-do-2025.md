@@ -1,5 +1,5 @@
 ---
-name: "Microsoft Reactor: Construindo aplicativos com o modo de agente do GitHub Copilot"
+name: "Microsoft Reactor: Construindo aplicativos com o modo de agente do GitHub Copilot (2025)"
 slug: microsoft-reactor-construindo-aplicativos-com-o-modo-de-agente-do-2025
 status: confirmed
 startDate: "2025-04-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Reactor: Construindo aplicativos com o modo de agente do GitHub Copilot acontece em 8 de abril de 2025. O formato é online.
 

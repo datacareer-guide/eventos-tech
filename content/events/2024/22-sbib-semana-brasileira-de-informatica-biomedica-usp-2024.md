@@ -1,5 +1,5 @@
 ---
-name: 22ª SBIB - Semana Brasileira de Informática Biomédica - USP
+name: 22ª SBIB - Semana Brasileira de Informática Biomédica - USP (2024)
 slug: 22-sbib-semana-brasileira-de-informatica-biomedica-usp-2024
 status: confirmed
 startDate: "2024-09-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 22ª SBIB - Semana Brasileira de Informática Biomédica - USP acontece em 23 a 27 de setembro de 2024, em São Paulo, SP. O formato é híbrido.
 

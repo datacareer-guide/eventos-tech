@@ -1,5 +1,5 @@
 ---
-name: The Developer's Life Weekend
+name: The Developer's Life Weekend (2023)
 slug: the-developer-s-life-weekend-2023
 status: confirmed
 startDate: "2023-11-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 The Developer's Life Weekend acontece em 9 a 11 de novembro de 2023, em Campo Mourão, PR. O formato é híbrido.
 

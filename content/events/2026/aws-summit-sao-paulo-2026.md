@@ -1,5 +1,5 @@
 ---
-name: AWS Summit São Paulo
+name: AWS Summit São Paulo (2026)
 slug: aws-summit-sao-paulo-2026
 status: confirmed
 startDate: "2026-09-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Summit São Paulo acontece em 3 de setembro de 2026, em São Paulo, SP. O formato é presencial.
 

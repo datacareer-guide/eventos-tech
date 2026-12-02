@@ -1,5 +1,5 @@
 ---
-name: Meetup Red Hat São Paulo e comunidade ElasticSearch
+name: Meetup Red Hat São Paulo e comunidade ElasticSearch (2024)
 slug: meetup-red-hat-sao-paulo-e-comunidade-elasticsearch-2024
 status: confirmed
 startDate: "2024-12-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Red Hat São Paulo e comunidade ElasticSearch acontece em 4 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

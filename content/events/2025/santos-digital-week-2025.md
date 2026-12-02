@@ -1,5 +1,5 @@
 ---
-name: Santos Digital Week
+name: Santos Digital Week (2025)
 slug: santos-digital-week-2025
 status: confirmed
 startDate: "2025-11-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Santos Digital Week acontece em 13 a 14 de novembro de 2025, em Santos, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: DevFest Cerrado
+name: DevFest Cerrado (2022)
 slug: devfest-cerrado-2022
 status: confirmed
 startDate: "2022-11-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevFest Cerrado acontece em 26 de novembro de 2022, em Uberlândia, MG. O formato é presencial.
 

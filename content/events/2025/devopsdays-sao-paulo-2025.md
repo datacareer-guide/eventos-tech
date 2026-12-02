@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays São Paulo
+name: DevOpsDays São Paulo (2025)
 slug: devopsdays-sao-paulo-2025
 status: confirmed
 startDate: "2025-11-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays São Paulo acontece em 22 de novembro de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: NodeBR 68 - IFood - Front-End Universe
+name: NodeBR 68 - IFood - Front-End Universe (2024)
 slug: nodebr-68-ifood-front-end-universe-2024
 status: confirmed
 startDate: "2024-03-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 NodeBR 68 - IFood - Front-End Universe acontece em 1 de março de 2024, em Campinas, SP. O formato é presencial.
 

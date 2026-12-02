@@ -1,5 +1,5 @@
 ---
-name: GitTogether São Paulo - Abril
+name: GitTogether São Paulo - Abril (2023)
 slug: gittogether-sao-paulo-abril-2023
 status: confirmed
 startDate: "2023-04-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether São Paulo - Abril acontece em 28 de abril de 2023, em São Paulo, SP. O formato é presencial.
 

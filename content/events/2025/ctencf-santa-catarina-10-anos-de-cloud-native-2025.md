@@ -1,5 +1,5 @@
 ---
-name: "cTENcf Santa Catarina: 10 Anos de Cloud Native"
+name: "cTENcf Santa Catarina: 10 Anos de Cloud Native (2025)"
 slug: ctencf-santa-catarina-10-anos-de-cloud-native-2025
 status: confirmed
 startDate: "2025-06-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 cTENcf Santa Catarina: 10 Anos de Cloud Native acontece em 25 de junho de 2025, em Florianópolis, SC. O formato é presencial.
 

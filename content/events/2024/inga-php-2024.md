@@ -1,5 +1,5 @@
 ---
-name: Ingá.php
+name: Ingá.php (2024)
 slug: inga-php-2024
 status: confirmed
 startDate: "2024-08-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Ingá.php acontece em 29 de agosto de 2024, em Maringá, PR. O formato é presencial.
 

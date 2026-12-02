@@ -1,5 +1,5 @@
 ---
-name: Brasil - Imersão IA em Java!
+name: Brasil - Imersão IA em Java! (2024)
 slug: brasil-imersao-ia-em-java-2024
 status: confirmed
 startDate: "2024-05-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Brasil - Imersão IA em Java! acontece em 4 de maio de 2024. O formato é online.
 

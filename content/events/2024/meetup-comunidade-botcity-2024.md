@@ -1,5 +1,5 @@
 ---
-name: Meetup Comunidade BotCity
+name: Meetup Comunidade BotCity (2024)
 slug: meetup-comunidade-botcity-2024
 status: confirmed
 startDate: "2024-10-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Comunidade BotCity acontece em 19 de outubro de 2024, em São Paulo, SP. O formato é presencial.
 

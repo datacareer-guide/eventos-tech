@@ -1,5 +1,5 @@
 ---
-name: AWS Cloud Experience
+name: AWS Cloud Experience (2023)
 slug: aws-cloud-experience-2023
 status: confirmed
 startDate: "2023-07-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Cloud Experience acontece em 13 de julho de 2023, em Rio de Janeiro, RJ. O formato é presencial.
 

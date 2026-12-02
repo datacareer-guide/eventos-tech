@@ -1,5 +1,5 @@
 ---
-name: "NodeBR #74 - Redescobrindo o Open Source"
+name: "NodeBR #74 - Redescobrindo o Open Source (2025)"
 slug: nodebr-74-redescobrindo-o-open-source-2025
 status: confirmed
 startDate: "2025-06-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 NodeBR #74 - Redescobrindo o Open Source acontece em 27 de junho de 2025, em São Paulo, SP. O formato é presencial.
 

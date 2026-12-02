@@ -1,5 +1,5 @@
 ---
-name: MVP CONF REGIONAL FLORIANÓPOLIS
+name: MVP CONF REGIONAL FLORIANÓPOLIS (2026)
 slug: mvp-conf-regional-florianopolis-2026
 status: confirmed
 startDate: "2026-11-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 MVP CONF REGIONAL FLORIANÓPOLIS acontece em 7 de novembro de 2026, em Florianópolis, SC. O formato é presencial.
 

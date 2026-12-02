@@ -1,5 +1,5 @@
 ---
-name: Dev Summit V
+name: Dev Summit V (2022)
 slug: dev-summit-v-2022
 status: confirmed
 startDate: "2022-12-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dev Summit V acontece em 5 a 7 de dezembro de 2022. O formato é online.
 

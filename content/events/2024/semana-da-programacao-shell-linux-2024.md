@@ -1,5 +1,5 @@
 ---
-name: Semana da Programação Shell Linux
+name: Semana da Programação Shell Linux (2024)
 slug: semana-da-programacao-shell-linux-2024
 status: confirmed
 startDate: "2024-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Semana da Programação Shell Linux acontece em 11 a 14 de março de 2024. O formato é online.
 

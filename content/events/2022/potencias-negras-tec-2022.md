@@ -1,5 +1,5 @@
 ---
-name: Potências Negras Tec
+name: Potências Negras Tec (2022)
 slug: potencias-negras-tec-2022
 status: confirmed
 startDate: "2022-11-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Potências Negras Tec acontece em 5 de novembro de 2022. O formato é online.
 

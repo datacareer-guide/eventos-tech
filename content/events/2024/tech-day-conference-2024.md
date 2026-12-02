@@ -1,5 +1,5 @@
 ---
-name: Tech Day Conference
+name: Tech Day Conference (2024)
 slug: tech-day-conference-2024
 status: confirmed
 startDate: "2024-06-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Tech Day Conference acontece em 29 de junho de 2024, em Potirendaba, SP. O formato é presencial.
 

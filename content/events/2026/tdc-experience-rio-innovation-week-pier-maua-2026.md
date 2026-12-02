@@ -1,5 +1,5 @@
 ---
-name: TDC Experience Rio Innovation Week | Píer Mauá
+name: TDC Experience Rio Innovation Week | Píer Mauá (2026)
 slug: tdc-experience-rio-innovation-week-pier-maua-2026
 status: confirmed
 startDate: "2026-08-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Experience Rio Innovation Week | Píer Mauá acontece em 5 a 6 de agosto de 2026, em Rio De Janeiro, RJ. O formato é híbrido.
 

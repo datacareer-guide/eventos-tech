@@ -1,5 +1,5 @@
 ---
-name: Princípios básicos e conceitos de nuvem
+name: Princípios básicos e conceitos de nuvem (2025)
 slug: principios-basicos-e-conceitos-de-nuvem-2025
 status: confirmed
 startDate: "2025-01-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Princípios básicos e conceitos de nuvem acontece em 15 de janeiro de 2025. O formato é online.
 

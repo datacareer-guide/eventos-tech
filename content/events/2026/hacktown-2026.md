@@ -1,5 +1,5 @@
 ---
-name: HackTown
+name: HackTown (2026)
 slug: hacktown-2026
 status: confirmed
 startDate: "2026-09-03"
@@ -29,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 HackTown acontece em 3 a 7 de setembro de 2026, em Santa Rita Do Sapucaí, MG. O formato é presencial.

@@ -1,5 +1,5 @@
 ---
-name: AWS Summit
+name: AWS Summit (2023)
 slug: aws-summit-2023
 status: confirmed
 startDate: "2023-08-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Summit acontece em 3 de agosto de 2023, em São Paulo, SP. O formato é presencial.
 

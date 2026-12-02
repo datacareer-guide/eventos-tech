@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Rio de Janeiro
+name: DevOpsDays Rio de Janeiro (2023)
 slug: devopsdays-rio-de-janeiro-2023
 status: confirmed
 startDate: "2023-08-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Rio de Janeiro acontece em 19 de agosto de 2023, em Rio de Janeiro, RJ. O formato é presencial.
 

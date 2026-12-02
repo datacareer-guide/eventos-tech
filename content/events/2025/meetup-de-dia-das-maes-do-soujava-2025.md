@@ -1,5 +1,5 @@
 ---
-name: Meetup de Dia das Mães do SouJava
+name: Meetup de Dia das Mães do SouJava (2025)
 slug: meetup-de-dia-das-maes-do-soujava-2025
 status: confirmed
 startDate: "2025-05-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup de Dia das Mães do SouJava acontece em 21 de maio de 2025, em São Paulo, SP. O formato é híbrido.
 

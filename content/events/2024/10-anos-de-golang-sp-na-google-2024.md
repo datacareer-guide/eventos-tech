@@ -1,5 +1,5 @@
 ---
-name: 10 Anos de Golang SP na Google
+name: 10 Anos de Golang SP na Google (2024)
 slug: 10-anos-de-golang-sp-na-google-2024
 status: confirmed
 startDate: "2024-12-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 10 Anos de Golang SP na Google acontece em 11 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

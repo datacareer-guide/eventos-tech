@@ -1,5 +1,5 @@
 ---
-name: Mulheres na Tecnologia - Comunidade Mana Jobs A.I
+name: Mulheres na Tecnologia - Comunidade Mana Jobs A.I (2025)
 slug: mulheres-na-tecnologia-comunidade-mana-jobs-a-i-2025
 status: confirmed
 startDate: "2025-04-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mulheres na Tecnologia - Comunidade Mana Jobs A.I acontece em 4 de abril de 2025, em São Paulo, SP. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: Maratona Feministech
+name: Maratona Feministech (2022)
 slug: maratona-feministech-2022
 status: confirmed
 startDate: "2022-11-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Maratona Feministech acontece em 20 de novembro de 2022. O formato é online.
 

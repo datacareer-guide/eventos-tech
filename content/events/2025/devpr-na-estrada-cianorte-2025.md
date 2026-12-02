@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Cianorte"
+name: "DevPR na Estrada: Cianorte (2025)"
 slug: devpr-na-estrada-cianorte-2025
 status: confirmed
 startDate: "2025-03-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Cianorte acontece em 12 de março de 2025, em Cianorte, PR. O formato é presencial.
 

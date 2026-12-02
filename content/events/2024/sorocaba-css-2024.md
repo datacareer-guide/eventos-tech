@@ -1,5 +1,5 @@
 ---
-name: Sorocaba CSS
+name: Sorocaba CSS (2024)
 slug: sorocaba-css-2024
 status: confirmed
 startDate: "2024-10-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Sorocaba CSS acontece em 26 de outubro de 2024, em Sorocaba, SP. O formato é presencial.
 

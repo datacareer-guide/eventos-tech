@@ -1,5 +1,5 @@
 ---
-name: The Developer's Weekend
+name: The Developer's Weekend (2022)
 slug: the-developer-s-weekend-2022
 status: confirmed
 startDate: "2022-11-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 The Developer's Weekend acontece em 4 a 5 de novembro de 2022, em Campo Mourão, PR. O formato é híbrido.
 

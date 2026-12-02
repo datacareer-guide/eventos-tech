@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup #140: Estratégias de negócios e IA para as transformações do mercado"
+name: "FIAP Meetup #140: Estratégias de negócios e IA para as transformações do mercado (2025)"
 slug: fiap-meetup-140-estrategias-de-negocios-e-ia-para-as-transformacoes-do-2025
 status: confirmed
 startDate: "2025-03-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup #140: Estratégias de negócios e IA para as transformações do mercado acontece em 18 de março de 2025, em São Paulo, SP. O formato é híbrido.
 

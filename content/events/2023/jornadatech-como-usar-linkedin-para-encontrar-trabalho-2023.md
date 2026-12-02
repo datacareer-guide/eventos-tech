@@ -1,5 +1,5 @@
 ---
-name: "JornadaTech: Como usar LinkedIn para encontrar trabalho"
+name: "JornadaTech: Como usar LinkedIn para encontrar trabalho (2023)"
 slug: jornadatech-como-usar-linkedin-para-encontrar-trabalho-2023
 status: confirmed
 startDate: "2023-02-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 JornadaTech: Como usar LinkedIn para encontrar trabalho acontece em 23 de fevereiro de 2023. O formato é online.
 

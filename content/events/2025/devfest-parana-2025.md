@@ -1,5 +1,5 @@
 ---
-name: DevFest Paraná
+name: DevFest Paraná (2025)
 slug: devfest-parana-2025
 status: confirmed
 startDate: "2025-11-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevFest Paraná acontece em 16 de novembro de 2025, em Ponta Grossa, PR. O formato é presencial.
 

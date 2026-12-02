@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup - UX e produto na era da IA: expandindo possibilidades"
+name: "FIAP Meetup - UX e produto na era da IA: expandindo possibilidades (2024)"
 slug: fiap-meetup-ux-e-produto-na-era-da-ia-expandindo-possibilidades-2024
 status: confirmed
 startDate: "2024-12-09"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 FIAP Meetup - UX e produto na era da IA: expandindo possibilidades acontece em 9 de dezembro de 2024. O formato é online.

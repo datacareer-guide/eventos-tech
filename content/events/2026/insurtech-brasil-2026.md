@@ -1,5 +1,5 @@
 ---
-name: Insurtech Brasil
+name: Insurtech Brasil (2026)
 slug: insurtech-brasil-2026
 status: confirmed
 startDate: "2026-05-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Insurtech Brasil acontece em 28 de maio de 2026, em São Paulo, SP. O formato é presencial.
 

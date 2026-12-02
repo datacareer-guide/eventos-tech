@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup #140 - Tech-Driven Marketing: o novo jogo."
+name: "FIAP Meetup #140 - Tech-Driven Marketing: o novo jogo. (2025)"
 slug: fiap-meetup-140-tech-driven-marketing-o-novo-jogo-2025
 status: confirmed
 startDate: "2025-03-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup #140 - Tech-Driven Marketing: o novo jogo. acontece em 6 de março de 2025. O formato é online.
 

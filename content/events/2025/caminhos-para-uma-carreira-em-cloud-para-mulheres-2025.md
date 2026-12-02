@@ -1,5 +1,5 @@
 ---
-name: Caminhos para uma Carreira em Cloud para Mulheres
+name: Caminhos para uma Carreira em Cloud para Mulheres (2025)
 slug: caminhos-para-uma-carreira-em-cloud-para-mulheres-2025
 status: confirmed
 startDate: "2025-01-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Caminhos para uma Carreira em Cloud para Mulheres acontece em 13 de janeiro de 2025. O formato é online.
 

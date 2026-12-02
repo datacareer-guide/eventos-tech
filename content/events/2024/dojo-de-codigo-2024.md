@@ -1,5 +1,5 @@
 ---
-name: Dojo de Código
+name: Dojo de Código (2024)
 slug: dojo-de-codigo-2024
 status: confirmed
 startDate: "2024-12-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dojo de Código acontece em 9 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

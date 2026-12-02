@@ -1,5 +1,5 @@
 ---
-name: Microsoft Build //localhost:florianópolis
+name: Microsoft Build //localhost:florianópolis (2026)
 slug: microsoft-build-localhost-florianopolis-2026
 status: confirmed
 startDate: "2026-06-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Build //localhost:florianópolis acontece em 20 de junho de 2026, em Florianópolis, SC. O formato é presencial.
 

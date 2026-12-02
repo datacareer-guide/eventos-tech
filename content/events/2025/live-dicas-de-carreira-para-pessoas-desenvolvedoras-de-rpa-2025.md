@@ -1,5 +1,5 @@
 ---
-name: "Live: Dicas de carreira para pessoas desenvolvedoras de RPA"
+name: "Live: Dicas de carreira para pessoas desenvolvedoras de RPA (2025)"
 slug: live-dicas-de-carreira-para-pessoas-desenvolvedoras-de-rpa-2025
 status: confirmed
 startDate: "2025-01-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Live: Dicas de carreira para pessoas desenvolvedoras de RPA acontece em 13 de janeiro de 2025. O formato é online.
 

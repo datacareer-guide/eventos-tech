@@ -1,5 +1,5 @@
 ---
-name: FrontIn Sampa + Code In The Dark
+name: FrontIn Sampa + Code In The Dark (2023)
 slug: frontin-sampa-code-in-the-dark-2023
 status: confirmed
 startDate: "2023-07-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FrontIn Sampa + Code In The Dark acontece em 29 de julho de 2023, em São Paulo, SP. O formato é presencial.
 

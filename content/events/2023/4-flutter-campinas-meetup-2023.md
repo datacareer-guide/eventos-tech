@@ -1,5 +1,5 @@
 ---
-name: 4º Flutter Campinas Meetup
+name: 4º Flutter Campinas Meetup (2023)
 slug: 4-flutter-campinas-meetup-2023
 status: confirmed
 startDate: "2023-02-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 4º Flutter Campinas Meetup acontece em 16 de fevereiro de 2023, em Campinas, SP. O formato é presencial.
 

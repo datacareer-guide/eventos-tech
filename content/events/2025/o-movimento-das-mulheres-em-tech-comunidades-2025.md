@@ -1,5 +1,5 @@
 ---
-name: O Movimento das Mulheres em Tech - comunidades
+name: O Movimento das Mulheres em Tech - comunidades (2025)
 slug: o-movimento-das-mulheres-em-tech-comunidades-2025
 status: confirmed
 startDate: "2025-03-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 O Movimento das Mulheres em Tech - comunidades acontece em 10 de março de 2025. O formato é online.
 

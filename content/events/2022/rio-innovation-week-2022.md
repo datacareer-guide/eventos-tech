@@ -1,5 +1,5 @@
 ---
-name: Rio Innovation Week
+name: Rio Innovation Week (2022)
 slug: rio-innovation-week-2022
 status: confirmed
 startDate: "2022-11-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Rio Innovation Week acontece em 8 a 11 de novembro de 2022, em Rio de Janeiro, RJ. O formato é presencial.
 

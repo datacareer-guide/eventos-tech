@@ -1,5 +1,5 @@
 ---
-name: GDG Build With AI - Edição em Sorocaba
+name: GDG Build With AI - Edição em Sorocaba (2024)
 slug: gdg-build-with-ai-edicao-em-sorocaba-2024
 status: confirmed
 startDate: "2024-05-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDG Build With AI - Edição em Sorocaba acontece em 4 de maio de 2024, em Sorocaba, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Meetup SouJava Campinas
+name: Meetup SouJava Campinas (2024)
 slug: meetup-soujava-campinas-2024
 status: confirmed
 startDate: "2024-02-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup SouJava Campinas acontece em 26 de fevereiro de 2024, em Campinas, SP. O formato é presencial.
 

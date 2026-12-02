@@ -1,5 +1,5 @@
 ---
-name: Meetup de Engenharia de Software do Nubank
+name: Meetup de Engenharia de Software do Nubank (2024)
 slug: meetup-de-engenharia-de-software-do-nubank-2024
 status: confirmed
 startDate: "2024-10-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup de Engenharia de Software do Nubank acontece em 31 de outubro de 2024, em São Paulo, SP. O formato é híbrido.
 

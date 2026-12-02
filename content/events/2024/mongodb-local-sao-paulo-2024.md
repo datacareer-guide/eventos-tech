@@ -1,5 +1,5 @@
 ---
-name: MongoDB.local São Paulo
+name: MongoDB.local São Paulo (2024)
 slug: mongodb-local-sao-paulo-2024
 status: confirmed
 startDate: "2024-10-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 MongoDB.local São Paulo acontece em 30 de outubro de 2024, em São Paulo, SP. O formato é presencial.
 

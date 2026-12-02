@@ -1,5 +1,5 @@
 ---
-name: Paraibajs
+name: Paraibajs (2026)
 slug: paraibajs-2026
 status: confirmed
 startDate: "2026-09-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Paraibajs acontece em 12 de setembro de 2026, em João Pessoa, PB. O formato é presencial.
 

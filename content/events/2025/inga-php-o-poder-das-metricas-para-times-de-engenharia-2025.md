@@ -1,5 +1,5 @@
 ---
-name: "[Ingá.php] O poder das métricas para times de engenharia"
+name: "[Ingá.php] O poder das métricas para times de engenharia (2025)"
 slug: inga-php-o-poder-das-metricas-para-times-de-engenharia-2025
 status: confirmed
 startDate: "2025-02-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 [Ingá.php] O poder das métricas para times de engenharia acontece em 27 de fevereiro de 2025, em Maringá, PR. O formato é presencial.
 

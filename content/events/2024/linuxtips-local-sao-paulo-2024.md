@@ -1,5 +1,5 @@
 ---
-name: LINUXtips.local - São Paulo
+name: LINUXtips.local - São Paulo (2024)
 slug: linuxtips-local-sao-paulo-2024
 status: confirmed
 startDate: "2024-12-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 LINUXtips.local - São Paulo acontece em 14 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

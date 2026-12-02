@@ -1,5 +1,5 @@
 ---
-name: Platforms Talks no BB - Banco do Brasil
+name: Platforms Talks no BB - Banco do Brasil (2025)
 slug: platforms-talks-no-bb-banco-do-brasil-2025
 status: confirmed
 startDate: "2025-03-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Platforms Talks no BB - Banco do Brasil acontece em 27 de março de 2025. O formato é online.
 

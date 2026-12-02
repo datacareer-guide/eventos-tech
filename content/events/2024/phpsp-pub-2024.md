@@ -1,5 +1,5 @@
 ---
-name: PHPSP Pub
+name: PHPSP Pub (2024)
 slug: phpsp-pub-2024
 status: confirmed
 startDate: "2024-12-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PHPSP Pub acontece em 12 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

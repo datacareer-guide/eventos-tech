@@ -1,5 +1,5 @@
 ---
-name: Mind The Sec
+name: Mind The Sec (2025)
 slug: mind-the-sec-2025
 status: confirmed
 startDate: "2025-09-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mind The Sec acontece em 16 a 18 de setembro de 2025, em São Paulo, SP. O formato é presencial.
 

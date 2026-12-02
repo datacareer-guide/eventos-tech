@@ -1,5 +1,5 @@
 ---
-name: PHPSP Pub
+name: PHPSP Pub (2025)
 slug: phpsp-pub-2025
 status: confirmed
 startDate: "2025-01-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PHPSP Pub acontece em 9 de janeiro de 2025, em São Paulo, SP. O formato é presencial.
 

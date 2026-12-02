@@ -1,5 +1,5 @@
 ---
-name: The Latin America Rails Conference
+name: The Latin America Rails Conference (2024)
 slug: the-latin-america-rails-conference-2024
 status: confirmed
 startDate: "2024-04-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 The Latin America Rails Conference acontece em 4 a 5 de abril de 2024, em São Paulo, SP. O formato é presencial.
 

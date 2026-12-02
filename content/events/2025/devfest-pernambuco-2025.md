@@ -1,5 +1,5 @@
 ---
-name: DEVFEST Pernambuco
+name: DEVFEST Pernambuco (2025)
 slug: devfest-pernambuco-2025
 status: confirmed
 startDate: "2025-12-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DEVFEST Pernambuco acontece em 26 de dezembro de 2025, em Recife, PE. O formato é presencial.
 

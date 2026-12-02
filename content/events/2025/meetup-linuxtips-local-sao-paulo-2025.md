@@ -1,5 +1,5 @@
 ---
-name: Meetup LINUXtips.local São Paulo
+name: Meetup LINUXtips.local São Paulo (2025)
 slug: meetup-linuxtips-local-sao-paulo-2025
 status: confirmed
 startDate: "2025-05-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup LINUXtips.local São Paulo acontece em 31 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

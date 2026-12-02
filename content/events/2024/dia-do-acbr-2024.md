@@ -1,5 +1,5 @@
 ---
-name: Dia do ACBr
+name: Dia do ACBr (2024)
 slug: dia-do-acbr-2024
 status: confirmed
 startDate: "2024-11-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dia do ACBr acontece em 8 a 9 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

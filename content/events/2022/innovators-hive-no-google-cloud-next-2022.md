@@ -1,5 +1,5 @@
 ---
-name: Innovators Hive no Google Cloud Next
+name: Innovators Hive no Google Cloud Next (2022)
 slug: innovators-hive-no-google-cloud-next-2022
 status: confirmed
 startDate: "2022-11-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Innovators Hive no Google Cloud Next acontece em 25 de novembro de 2022. O formato é online.
 

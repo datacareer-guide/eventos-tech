@@ -1,5 +1,5 @@
 ---
-name: MVP CONF - Curitiba
+name: MVP CONF - Curitiba (2025)
 slug: mvp-conf-curitiba-2025
 status: confirmed
 startDate: "2025-09-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 MVP CONF - Curitiba acontece em 27 de setembro de 2025, em Curitiba, PR. O formato é presencial.
 

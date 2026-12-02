@@ -1,5 +1,5 @@
 ---
-name: Carnaval do SouJava na Oracle
+name: Carnaval do SouJava na Oracle (2025)
 slug: carnaval-do-soujava-na-oracle-2025
 status: confirmed
 startDate: "2025-02-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Carnaval do SouJava na Oracle acontece em 25 de fevereiro de 2025, em São Paulo, SP. O formato é híbrido.
 

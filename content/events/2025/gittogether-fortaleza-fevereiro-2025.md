@@ -1,5 +1,5 @@
 ---
-name: GitTogether Fortaleza - Fevereiro
+name: GitTogether Fortaleza - Fevereiro (2025)
 slug: gittogether-fortaleza-fevereiro-2025
 status: confirmed
 startDate: "2025-02-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether Fortaleza - Fevereiro acontece em 15 de fevereiro de 2025, em Fortaleza, CE. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Front in Floripa
+name: Front in Floripa (2022)
 slug: front-in-floripa-2022
 status: confirmed
 startDate: "2022-11-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Front in Floripa acontece em 19 de novembro de 2022, em Florianópolis, SC. O formato é presencial.
 

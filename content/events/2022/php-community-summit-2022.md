@@ -1,5 +1,5 @@
 ---
-name: PHP Community Summit
+name: PHP Community Summit (2022)
 slug: php-community-summit-2022
 status: confirmed
 startDate: "2022-10-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PHP Community Summit acontece em 20 a 21 de outubro de 2022, em São Paulo, SP. O formato é híbrido.
 

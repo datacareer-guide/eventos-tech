@@ -1,5 +1,5 @@
 ---
-name: FrontIn Comunidades
+name: FrontIn Comunidades (2022)
 slug: frontin-comunidades-2022
 status: confirmed
 startDate: "2022-10-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FrontIn Comunidades acontece em 22 de outubro de 2022, em São Paulo, SP. O formato é presencial.
 

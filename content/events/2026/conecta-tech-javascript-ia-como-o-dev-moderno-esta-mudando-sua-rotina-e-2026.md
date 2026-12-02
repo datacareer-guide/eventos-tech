@@ -1,5 +1,5 @@
 ---
-name: "Conecta Tech - JavaScript + IA: Como o Dev Moderno Está Mudando Sua Rotina e Suas Entregas"
+name: "Conecta Tech - JavaScript + IA: Como o Dev Moderno Está Mudando Sua Rotina e Suas Entregas (2026)"
 slug: conecta-tech-javascript-ia-como-o-dev-moderno-esta-mudando-sua-rotina-e-2026
 status: confirmed
 startDate: "2026-01-26"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Conecta Tech - JavaScript + IA: Como o Dev Moderno Está Mudando Sua Rotina e Suas Entregas acontece em 26 de janeiro de 2026, em Manaus, AM. O formato é presencial.
 

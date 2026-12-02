@@ -1,5 +1,5 @@
 ---
-name: AWS Community Day Brasil — Edição Norte
+name: AWS Community Day Brasil — Edição Norte (2026)
 slug: aws-community-day-brasil-edicao-norte-2026
 status: confirmed
 startDate: "2026-10-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Community Day Brasil — Edição Norte acontece em 31 de outubro de 2026, em Belém, PA. O formato é presencial.
 

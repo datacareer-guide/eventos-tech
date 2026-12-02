@@ -1,5 +1,5 @@
 ---
-name: II Modelagem Computacional Sertão Mineiro
+name: II Modelagem Computacional Sertão Mineiro (2025)
 slug: ii-modelagem-computacional-sertao-mineiro-2025
 status: confirmed
 startDate: "2025-08-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 II Modelagem Computacional Sertão Mineiro acontece em 14 a 16 de agosto de 2025, em Montes Claros, MG. O formato é presencial.
 

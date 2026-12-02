@@ -1,5 +1,5 @@
 ---
-name: DevopsDays Rio de Janeiro
+name: DevopsDays Rio de Janeiro (2025)
 slug: devopsdays-rio-de-janeiro-2025
 status: confirmed
 startDate: "2025-08-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevopsDays Rio de Janeiro acontece em 16 de agosto de 2025, em Rio De Janeiro, RJ. O formato é presencial.
 

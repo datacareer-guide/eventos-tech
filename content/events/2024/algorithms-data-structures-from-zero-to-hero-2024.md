@@ -1,5 +1,5 @@
 ---
-name: Algorithms & Data Structures - From Zero to Hero
+name: Algorithms & Data Structures - From Zero to Hero (2024)
 slug: algorithms-data-structures-from-zero-to-hero-2024
 status: confirmed
 startDate: "2024-05-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Algorithms & Data Structures - From Zero to Hero acontece em 3 a 10 de maio de 2024. O formato é online.
 

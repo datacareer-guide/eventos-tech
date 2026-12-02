@@ -1,5 +1,5 @@
 ---
-name: "AGI Club #1 - Ifood Lab"
+name: "AGI Club #1 - Ifood Lab (2025)"
 slug: agi-club-1-ifood-lab-2025
 status: confirmed
 startDate: "2025-02-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AGI Club #1 - Ifood Lab acontece em 19 de fevereiro de 2025, em Osasco, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: WoMakersCode
+name: WoMakersCode (2022)
 slug: womakerscode-2022
 status: confirmed
 startDate: "2022-11-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 WoMakersCode acontece em 5 de novembro de 2022. O formato é online.
 

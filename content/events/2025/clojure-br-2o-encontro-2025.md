@@ -1,5 +1,5 @@
 ---
-name: "[Clojure BR] 2o Encontro"
+name: "[Clojure BR] 2o Encontro (2025)"
 slug: clojure-br-2o-encontro-2025
 status: confirmed
 startDate: "2025-05-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 [Clojure BR] 2o Encontro acontece em 22 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

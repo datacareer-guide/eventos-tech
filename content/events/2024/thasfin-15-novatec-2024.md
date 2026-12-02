@@ -1,5 +1,5 @@
 ---
-name: "Thasfin #15 | Novatec"
+name: "Thasfin #15 | Novatec (2024)"
 slug: thasfin-15-novatec-2024
 status: confirmed
 startDate: "2024-03-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Thasfin #15 | Novatec acontece em 23 de março de 2024, em São Paulo, SP. O formato é presencial.
 

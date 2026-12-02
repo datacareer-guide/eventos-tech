@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Ponta Grossa"
+name: "DevPR na Estrada: Ponta Grossa (2025)"
 slug: devpr-na-estrada-ponta-grossa-2025
 status: confirmed
 startDate: "2025-03-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Ponta Grossa acontece em 13 de março de 2025, em Ponta Grossa, PR. O formato é presencial.
 

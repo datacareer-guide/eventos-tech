@@ -1,5 +1,5 @@
 ---
-name: "GitHub Actions: Reusabilidade"
+name: "GitHub Actions: Reusabilidade (2025)"
 slug: github-actions-reusabilidade-2025
 status: confirmed
 startDate: "2025-06-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitHub Actions: Reusabilidade acontece em 10 de junho de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Semana da Liderança em Tecnologia
+name: Semana da Liderança em Tecnologia (2025)
 slug: semana-da-lideranca-em-tecnologia-2025
 status: confirmed
 startDate: "2025-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Semana da Liderança em Tecnologia acontece em 11 a 13 de março de 2025. O formato é online.
 

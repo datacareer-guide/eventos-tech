@@ -1,5 +1,5 @@
 ---
-name: Dev Fest Cerrado
+name: Dev Fest Cerrado (2024)
 slug: dev-fest-cerrado-2024
 status: confirmed
 startDate: "2024-11-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dev Fest Cerrado acontece em 23 de novembro de 2024, em Goiânia, GO. O formato é presencial.
 

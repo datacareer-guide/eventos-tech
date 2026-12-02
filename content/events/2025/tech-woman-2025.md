@@ -1,5 +1,5 @@
 ---
-name: Tech Woman
+name: Tech Woman (2025)
 slug: tech-woman-2025
 status: confirmed
 startDate: "2025-07-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Tech Woman acontece em 26 de julho de 2025, em Recife, PE. O formato é presencial.
 

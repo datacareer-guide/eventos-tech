@@ -1,5 +1,5 @@
 ---
-name: Tech Hub Conf JF
+name: Tech Hub Conf JF (2025)
 slug: tech-hub-conf-jf-2025
 status: confirmed
 startDate: "2025-05-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Tech Hub Conf JF acontece em 31 de maio de 2025, em Juiz De Fora, MG. O formato é presencial.
 

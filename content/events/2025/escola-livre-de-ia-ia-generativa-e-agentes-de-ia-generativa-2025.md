@@ -1,5 +1,5 @@
 ---
-name: "Escola Livre de IA​: IA Generativa e Agentes de IA Generativa​"
+name: "Escola Livre de IA​: IA Generativa e Agentes de IA Generativa​ (2025)"
 slug: escola-livre-de-ia-ia-generativa-e-agentes-de-ia-generativa-2025
 status: confirmed
 startDate: "2025-06-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Escola Livre de IA​: IA Generativa e Agentes de IA Generativa​ acontece em 12 de junho de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Estratégia de estudos para evoluir em Dev RPA
+name: Estratégia de estudos para evoluir em Dev RPA (2024)
 slug: estrategia-de-estudos-para-evoluir-em-dev-rpa-2024
 status: confirmed
 startDate: "2024-10-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Estratégia de estudos para evoluir em Dev RPA acontece em 31 de outubro de 2024. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Google i/O Extended - GDG Joinville
+name: Google i/O Extended - GDG Joinville (2024)
 slug: google-i-o-extended-gdg-joinville-2024
 status: confirmed
 startDate: "2024-07-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Google i/O Extended - GDG Joinville acontece em 6 de julho de 2024, em Joinville, SC. O formato é presencial.
 

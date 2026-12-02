@@ -1,5 +1,5 @@
 ---
-name: Hackathon CODA.CE
+name: Hackathon CODA.CE (2026)
 slug: hackathon-coda-ce-2026
 status: confirmed
 startDate: "2026-07-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hackathon CODA.CE acontece em 16 de julho de 2026, em Fortaleza, CE. O formato é presencial.
 

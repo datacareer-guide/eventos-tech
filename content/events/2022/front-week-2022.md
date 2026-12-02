@@ -1,5 +1,5 @@
 ---
-name: Front Week
+name: Front Week (2022)
 slug: front-week-2022
 status: confirmed
 startDate: "2022-11-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Front Week acontece em 6 a 9 de novembro de 2022. O formato é online.
 

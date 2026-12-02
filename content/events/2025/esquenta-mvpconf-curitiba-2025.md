@@ -1,5 +1,5 @@
 ---
-name: Esquenta MVPConf - Curitiba
+name: Esquenta MVPConf - Curitiba (2025)
 slug: esquenta-mvpconf-curitiba-2025
 status: confirmed
 startDate: "2025-09-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Esquenta MVPConf - Curitiba acontece em 27 de setembro de 2025, em Curitiba, PR. O formato é presencial.
 

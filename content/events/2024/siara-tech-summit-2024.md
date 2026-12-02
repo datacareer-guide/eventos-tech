@@ -1,5 +1,5 @@
 ---
-name: Siará Tech Summit
+name: Siará Tech Summit (2024)
 slug: siara-tech-summit-2024
 status: confirmed
 startDate: "2024-10-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Siará Tech Summit acontece em 23 a 25 de outubro de 2024, em Fortaleza, CE. O formato é presencial.
 

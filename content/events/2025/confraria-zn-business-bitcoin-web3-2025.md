@@ -1,5 +1,5 @@
 ---
-name: Confraria ZN - Business, Bitcoin & web3
+name: Confraria ZN - Business, Bitcoin & web3 (2025)
 slug: confraria-zn-business-bitcoin-web3-2025
 status: confirmed
 startDate: "2025-04-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Confraria ZN - Business, Bitcoin & web3 acontece em 5 de abril de 2025, em São Paulo, SP. O formato é presencial.
 

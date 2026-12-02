@@ -1,5 +1,5 @@
 ---
-name: Pylestras de Março das Pyladies + Grupy @ Obramax
+name: Pylestras de Março das Pyladies + Grupy @ Obramax (2025)
 slug: pylestras-de-marco-das-pyladies-grupy-obramax-2025
 status: confirmed
 startDate: "2025-03-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Pylestras de Março das Pyladies + Grupy @ Obramax acontece em 13 de março de 2025, em São Paulo, SP. O formato é presencial.
 

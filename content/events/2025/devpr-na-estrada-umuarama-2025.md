@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Umuarama"
+name: "DevPR na Estrada: Umuarama (2025)"
 slug: devpr-na-estrada-umuarama-2025
 status: confirmed
 startDate: "2025-03-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Umuarama acontece em 13 de março de 2025, em Umuarama, PR. O formato é presencial.
 

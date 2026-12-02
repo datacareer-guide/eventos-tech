@@ -1,5 +1,5 @@
 ---
-name: "Encontro de Mulheres na Tecnologia: Edição Sul"
+name: "Encontro de Mulheres na Tecnologia: Edição Sul (2025)"
 slug: encontro-de-mulheres-na-tecnologia-edicao-sul-2025
 status: confirmed
 startDate: "2025-05-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Encontro de Mulheres na Tecnologia: Edição Sul acontece em 10 de maio de 2025, em Canoas, RS. O formato é presencial.
 

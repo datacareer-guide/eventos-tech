@@ -1,5 +1,5 @@
 ---
-name: "FIAP + Alura - Tecnologia Compartilhada: ecossistemas que impulsionam inovação"
+name: "FIAP + Alura - Tecnologia Compartilhada: ecossistemas que impulsionam inovação (2025)"
 slug: fiap-alura-tecnologia-compartilhada-ecossistemas-que-impulsionam-2025
 status: confirmed
 startDate: "2025-05-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP + Alura - Tecnologia Compartilhada: ecossistemas que impulsionam inovação acontece em 20 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

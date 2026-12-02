@@ -1,5 +1,5 @@
 ---
-name: Festival SGB Na Estrada Uberlândia
+name: Festival SGB Na Estrada Uberlândia (2026)
 slug: festival-sgb-na-estrada-uberlandia-2026
 status: confirmed
 startDate: "2026-06-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Festival SGB Na Estrada Uberlândia acontece em 20 de junho de 2026, em Uberlândia, MG. O formato é presencial.
 

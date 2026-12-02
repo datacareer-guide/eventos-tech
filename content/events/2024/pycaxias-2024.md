@@ -1,5 +1,5 @@
 ---
-name: PyCaxias
+name: PyCaxias (2024)
 slug: pycaxias-2024
 status: confirmed
 startDate: "2024-07-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PyCaxias acontece em 6 de julho de 2024, em Caxias do Sul, RS. O formato é presencial.
 

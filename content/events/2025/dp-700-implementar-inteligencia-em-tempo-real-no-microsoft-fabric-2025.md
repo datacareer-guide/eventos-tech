@@ -1,5 +1,5 @@
 ---
-name: "DP-700: Implementar inteligência em tempo real no Microsoft Fabric"
+name: "DP-700: Implementar inteligência em tempo real no Microsoft Fabric (2025)"
 slug: dp-700-implementar-inteligencia-em-tempo-real-no-microsoft-fabric-2025
 status: confirmed
 startDate: "2025-04-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DP-700: Implementar inteligência em tempo real no Microsoft Fabric acontece em 9 de abril de 2025. O formato é online.
 

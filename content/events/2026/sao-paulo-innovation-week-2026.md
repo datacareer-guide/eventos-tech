@@ -1,5 +1,5 @@
 ---
-name: São Paulo Innovation Week
+name: São Paulo Innovation Week (2026)
 slug: sao-paulo-innovation-week-2026
 status: confirmed
 startDate: "2026-05-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 São Paulo Innovation Week acontece em 13 a 15 de maio de 2026, em São Paulo, SP. O formato é presencial.
 

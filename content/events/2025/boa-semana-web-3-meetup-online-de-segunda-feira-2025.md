@@ -1,5 +1,5 @@
 ---
-name: Boa semana web 3 Meetup Online de Segunda-feira
+name: Boa semana web 3 Meetup Online de Segunda-feira (2025)
 slug: boa-semana-web-3-meetup-online-de-segunda-feira-2025
 status: confirmed
 startDate: "2025-01-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Boa semana web 3 Meetup Online de Segunda-feira acontece em 27 de janeiro de 2025. O formato é online.
 

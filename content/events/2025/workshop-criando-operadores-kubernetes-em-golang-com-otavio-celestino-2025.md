@@ -1,5 +1,5 @@
 ---
-name: "Workshop: Criando Operadores Kubernetes em GoLang com Otávio Celestino"
+name: "Workshop: Criando Operadores Kubernetes em GoLang com Otávio Celestino (2025)"
 slug: workshop-criando-operadores-kubernetes-em-golang-com-otavio-celestino-2025
 status: confirmed
 startDate: "2025-10-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Workshop: Criando Operadores Kubernetes em GoLang com Otávio Celestino acontece em 1 de outubro de 2025. O formato é online.
 

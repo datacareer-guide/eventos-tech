@@ -1,5 +1,5 @@
 ---
-name: Desenvolvimento Android com Kotlin
+name: Desenvolvimento Android com Kotlin (2022)
 slug: desenvolvimento-android-com-kotlin-2022
 status: confirmed
 startDate: "2022-10-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Desenvolvimento Android com Kotlin acontece em 22 de outubro de 2022. O formato é online.
 

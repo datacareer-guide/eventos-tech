@@ -1,5 +1,5 @@
 ---
-name: Desenvolvimento de Agentes Inteligentes com AI, C#, RAG, Devprime e Azure OpenAI
+name: Desenvolvimento de Agentes Inteligentes com AI, C#, RAG, Devprime e Azure OpenAI (2025)
 slug: desenvolvimento-de-agentes-inteligentes-com-ai-c-rag-devprime-e-azure-2025
 status: confirmed
 startDate: "2025-03-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Desenvolvimento de Agentes Inteligentes com AI, C#, RAG, Devprime e Azure OpenAI acontece em 21 de março de 2025, em São Paulo, SP. O formato é híbrido.
 

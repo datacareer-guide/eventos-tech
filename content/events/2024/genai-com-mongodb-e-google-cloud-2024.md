@@ -1,5 +1,5 @@
 ---
-name: GenAI com MongoDB e Google Cloud
+name: GenAI com MongoDB e Google Cloud (2024)
 slug: genai-com-mongodb-e-google-cloud-2024
 status: confirmed
 startDate: "2024-11-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GenAI com MongoDB e Google Cloud acontece em 12 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

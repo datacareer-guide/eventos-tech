@@ -1,5 +1,5 @@
 ---
-name: TDC São Paulo
+name: TDC São Paulo (2024)
 slug: tdc-sao-paulo-2024
 status: confirmed
 startDate: "2024-09-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC São Paulo acontece em 18 a 20 de setembro de 2024, em São Paulo, SP. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: Computer on the beach
+name: Computer on the beach (2025)
 slug: computer-on-the-beach-2025
 status: confirmed
 startDate: "2025-04-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Computer on the beach acontece em 2 a 5 de abril de 2025, em Itajaí, SC. O formato é presencial.
 

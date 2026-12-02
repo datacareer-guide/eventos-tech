@@ -1,5 +1,5 @@
 ---
-name: "Café Quântico: Introdução às Tecnologias Quânticas - O Futuro está chegando - Quantum Brasil"
+name: "Café Quântico: Introdução às Tecnologias Quânticas - O Futuro está chegando - Quantum Brasil (2025)"
 slug: cafe-quantico-introducao-as-tecnologias-quanticas-o-futuro-esta-2025
 status: confirmed
 startDate: "2025-03-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Café Quântico: Introdução às Tecnologias Quânticas - O Futuro está chegando - Quantum Brasil acontece em 19 de março de 2025. O formato é online.
 

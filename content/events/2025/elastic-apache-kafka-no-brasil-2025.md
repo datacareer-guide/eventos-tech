@@ -1,5 +1,5 @@
 ---
-name: Elastic & Apache Kafka® no Brasil
+name: Elastic & Apache Kafka® no Brasil (2025)
 slug: elastic-apache-kafka-no-brasil-2025
 status: confirmed
 startDate: "2025-02-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Elastic & Apache Kafka® no Brasil acontece em 13 de fevereiro de 2025. O formato é online.
 

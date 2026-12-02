@@ -1,5 +1,5 @@
 ---
-name: Frontin Elas Programam
+name: Frontin Elas Programam (2023)
 slug: frontin-elas-programam-2023
 status: confirmed
 startDate: "2023-04-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Frontin Elas Programam acontece em 29 de abril de 2023, em São Paulo, SP. O formato é presencial.
 

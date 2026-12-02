@@ -1,5 +1,5 @@
 ---
-name: "Thasfin + Feministech #Hacktoberfest"
+name: "Thasfin + Feministech #Hacktoberfest (2022)"
 slug: thasfin-feministech-hacktoberfest-2022
 status: confirmed
 startDate: "2022-10-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Thasfin + Feministech #Hacktoberfest acontece em 19 de outubro de 2022, em São Paulo, SP. O formato é presencial.
 

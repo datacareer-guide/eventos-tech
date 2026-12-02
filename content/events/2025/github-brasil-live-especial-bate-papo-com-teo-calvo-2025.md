@@ -1,5 +1,5 @@
 ---
-name: "GitHub Brasil - Live Especial: Bate Papo com Téo Calvo"
+name: "GitHub Brasil - Live Especial: Bate Papo com Téo Calvo (2025)"
 slug: github-brasil-live-especial-bate-papo-com-teo-calvo-2025
 status: confirmed
 startDate: "2025-05-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitHub Brasil - Live Especial: Bate Papo com Téo Calvo acontece em 7 de maio de 2025. O formato é online.
 

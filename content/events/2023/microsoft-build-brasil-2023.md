@@ -1,5 +1,5 @@
 ---
-name: Microsoft Build Brasil
+name: Microsoft Build Brasil (2023)
 slug: microsoft-build-brasil-2023
 status: confirmed
 startDate: "2023-06-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Build Brasil acontece em 22 de junho de 2023, em São Paulo, SP. O formato é presencial.
 

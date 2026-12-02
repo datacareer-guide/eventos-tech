@@ -1,5 +1,5 @@
 ---
-name: Encontro de Fevereiro no Núcleo de Tecnologia do MTST
+name: Encontro de Fevereiro no Núcleo de Tecnologia do MTST (2025)
 slug: encontro-de-fevereiro-no-nucleo-de-tecnologia-do-mtst-2025
 status: confirmed
 startDate: "2025-02-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Encontro de Fevereiro no Núcleo de Tecnologia do MTST acontece em 6 de fevereiro de 2025, em São Paulo, SP. O formato é presencial.
 

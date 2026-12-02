@@ -1,5 +1,5 @@
 ---
-name: DCD>Connect | São Paulo
+name: DCD>Connect | São Paulo (2024)
 slug: dcd-connect-sao-paulo-2024
 status: confirmed
 startDate: "2024-11-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DCD>Connect | São Paulo acontece em 5 a 6 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

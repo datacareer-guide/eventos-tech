@@ -1,5 +1,5 @@
 ---
-name: GitTogether São Paulo - Março
+name: GitTogether São Paulo - Março (2023)
 slug: gittogether-sao-paulo-marco-2023
 status: confirmed
 startDate: "2023-03-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether São Paulo - Março acontece em 21 de março de 2023, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "FIAP #140 - XP Inc: a importância dos profissionais tech no mercado financeiro"
+name: "FIAP #140 - XP Inc: a importância dos profissionais tech no mercado financeiro (2025)"
 slug: fiap-140-xp-inc-a-importancia-dos-profissionais-tech-no-mercado-2025
 status: confirmed
 startDate: "2025-02-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP #140 - XP Inc: a importância dos profissionais tech no mercado financeiro acontece em 27 de fevereiro de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Sysadminas -  Sec4U! Uma jornada em busca da sua flag
+name: Sysadminas -  Sec4U! Uma jornada em busca da sua flag (2022)
 slug: sysadminas-sec4u-uma-jornada-em-busca-da-sua-flag-2022
 status: confirmed
 startDate: "2022-10-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Sysadminas -  Sec4U! Uma jornada em busca da sua flag acontece em 20 de outubro de 2022. O formato é online.
 

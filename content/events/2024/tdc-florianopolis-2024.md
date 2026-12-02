@@ -1,5 +1,5 @@
 ---
-name: TDC Florianópolis
+name: TDC Florianópolis (2024)
 slug: tdc-florianopolis-2024
 status: confirmed
 startDate: "2024-06-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Florianópolis acontece em 12 a 14 de junho de 2024, em Florianópolis, SC. O formato é híbrido.
 

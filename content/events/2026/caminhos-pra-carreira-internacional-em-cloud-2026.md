@@ -1,5 +1,5 @@
 ---
-name: Caminhos pra carreira internacional em Cloud
+name: Caminhos pra carreira internacional em Cloud (2026)
 slug: caminhos-pra-carreira-internacional-em-cloud-2026
 status: confirmed
 startDate: "2026-04-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Caminhos pra carreira internacional em Cloud acontece em 22 de abril de 2026, em Montes Claros, MG. O formato é presencial.
 

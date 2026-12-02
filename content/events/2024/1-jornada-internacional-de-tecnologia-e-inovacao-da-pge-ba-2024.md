@@ -1,5 +1,5 @@
 ---
-name: 1ª Jornada Internacional de Tecnologia e Inovação da PGE/BA
+name: 1ª Jornada Internacional de Tecnologia e Inovação da PGE/BA (2024)
 slug: 1-jornada-internacional-de-tecnologia-e-inovacao-da-pge-ba-2024
 status: confirmed
 startDate: "2024-10-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 1ª Jornada Internacional de Tecnologia e Inovação da PGE/BA acontece em 15 a 18 de outubro de 2024, em Salvador, BA. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "Leading Tech Sessions: Aplicando DORA Metrics e DevEx na gestão de times"
+name: "Leading Tech Sessions: Aplicando DORA Metrics e DevEx na gestão de times (2025)"
 slug: leading-tech-sessions-aplicando-dora-metrics-e-devex-na-gestao-de-times-2025
 status: confirmed
 startDate: "2025-03-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Leading Tech Sessions: Aplicando DORA Metrics e DevEx na gestão de times acontece em 27 de março de 2025. O formato é online.
 

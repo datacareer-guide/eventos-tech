@@ -1,5 +1,5 @@
 ---
-name: 13º Meetup Presencial - Front-End CE
+name: 13º Meetup Presencial - Front-End CE (2023)
 slug: 13-meetup-presencial-front-end-ce-2023
 status: confirmed
 startDate: "2023-08-26"
@@ -29,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 13º Meetup Presencial - Front-End CE acontece em 26 de agosto de 2023, em Fortaleza, CE. O formato é presencial.

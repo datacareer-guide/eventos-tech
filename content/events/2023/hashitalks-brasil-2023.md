@@ -1,5 +1,5 @@
 ---
-name: Hashitalks Brasil
+name: Hashitalks Brasil (2023)
 slug: hashitalks-brasil-2023
 status: confirmed
 startDate: "2023-07-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hashitalks Brasil acontece em 15 de julho de 2023. O formato é online.
 

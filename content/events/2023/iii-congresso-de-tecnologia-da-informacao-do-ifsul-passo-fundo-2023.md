@@ -1,5 +1,5 @@
 ---
-name: III Congresso de Tecnologia da Informação do IFSul Passo Fundo
+name: III Congresso de Tecnologia da Informação do IFSul Passo Fundo (2023)
 slug: iii-congresso-de-tecnologia-da-informacao-do-ifsul-passo-fundo-2023
 status: confirmed
 startDate: "2023-06-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 III Congresso de Tecnologia da Informação do IFSul Passo Fundo acontece em 1 a 3 de junho de 2023, em Passo Fundo, RS. O formato é híbrido.
 

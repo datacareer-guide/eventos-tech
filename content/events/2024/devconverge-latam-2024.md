@@ -1,5 +1,5 @@
 ---
-name: DevConverge LATAM
+name: DevConverge LATAM (2024)
 slug: devconverge-latam-2024
 status: confirmed
 startDate: "2024-09-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevConverge LATAM acontece em 25 de setembro de 2024, em São Paulo, SP. O formato é presencial.
 

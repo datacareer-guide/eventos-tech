@@ -1,5 +1,5 @@
 ---
-name: RoadSec
+name: RoadSec (2023)
 slug: roadsec-2023
 status: confirmed
 startDate: "2023-07-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 RoadSec acontece em 15 de julho de 2023, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Curitiba"
+name: "DevPR na Estrada: Curitiba (2025)"
 slug: devpr-na-estrada-curitiba-2025
 status: confirmed
 startDate: "2025-03-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Curitiba acontece em 12 de março de 2025, em Curitiba, PR. O formato é presencial.
 

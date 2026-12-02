@@ -1,5 +1,5 @@
 ---
-name: Recife Data Saturday - 2ª Edição
+name: Recife Data Saturday - 2ª Edição (2024)
 slug: recife-data-saturday-2-edicao-2024
 status: confirmed
 startDate: "2024-03-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Recife Data Saturday - 2ª Edição acontece em 16 de março de 2024, em Recife, PE. O formato é presencial.
 

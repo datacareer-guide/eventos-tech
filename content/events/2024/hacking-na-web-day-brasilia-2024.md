@@ -1,5 +1,5 @@
 ---
-name: Hacking na Web Day Brasília
+name: Hacking na Web Day Brasília (2024)
 slug: hacking-na-web-day-brasilia-2024
 status: confirmed
 startDate: "2024-04-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hacking na Web Day Brasília acontece em 13 de abril de 2024, em Brasília, DF. O formato é presencial.
 

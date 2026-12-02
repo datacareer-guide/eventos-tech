@@ -1,5 +1,5 @@
 ---
-name: Codecon Universe
+name: Codecon Universe (2025)
 slug: codecon-universe-2025
 status: confirmed
 startDate: "2025-05-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Codecon Universe acontece em 17 a 18 de maio de 2025, em Joinville, SC. O formato é presencial.
 

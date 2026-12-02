@@ -1,5 +1,5 @@
 ---
-name: AWS UG MOC - Aumentando a Produtividade em Iac com IA
+name: AWS UG MOC - Aumentando a Produtividade em Iac com IA (2025)
 slug: aws-ug-moc-aumentando-a-produtividade-em-iac-com-ia-2025
 status: confirmed
 startDate: "2025-07-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS UG MOC - Aumentando a Produtividade em Iac com IA acontece em 1 de julho de 2025. O formato é online.
 

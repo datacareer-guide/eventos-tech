@@ -1,5 +1,5 @@
 ---
-name: FIAP MEETUP - Game Dev & Inteligência Artificial
+name: FIAP MEETUP - Game Dev & Inteligência Artificial (2024)
 slug: fiap-meetup-game-dev-inteligencia-artificial-2024
 status: confirmed
 startDate: "2024-12-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP MEETUP - Game Dev & Inteligência Artificial acontece em 4 de dezembro de 2024. O formato é online.
 

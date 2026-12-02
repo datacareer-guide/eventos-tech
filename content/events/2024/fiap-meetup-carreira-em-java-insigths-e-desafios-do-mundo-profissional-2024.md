@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup - Carreira em Java: insigths e desafios do mundo profissional"
+name: "FIAP Meetup - Carreira em Java: insigths e desafios do mundo profissional (2024)"
 slug: fiap-meetup-carreira-em-java-insigths-e-desafios-do-mundo-profissional-2024
 status: confirmed
 startDate: "2024-11-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup - Carreira em Java: insigths e desafios do mundo profissional acontece em 5 de novembro de 2024, em São Paulo, SP. O formato é híbrido.
 

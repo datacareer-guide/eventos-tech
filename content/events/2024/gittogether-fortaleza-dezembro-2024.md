@@ -1,5 +1,5 @@
 ---
-name: GitTogether Fortaleza - Dezembro
+name: GitTogether Fortaleza - Dezembro (2024)
 slug: gittogether-fortaleza-dezembro-2024
 status: confirmed
 startDate: "2024-12-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether Fortaleza - Dezembro acontece em 7 de dezembro de 2024, em Fortaleza, CE. O formato é presencial.
 

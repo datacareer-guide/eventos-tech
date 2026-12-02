@@ -1,5 +1,5 @@
 ---
-name: PHP Rio
+name: PHP Rio (2025)
 slug: php-rio-2025
 status: confirmed
 startDate: "2025-11-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PHP Rio acontece em 27 de novembro de 2025, em Rio De Janeiro, RJ. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Tech Woman
+name: Tech Woman (2026)
 slug: tech-woman-2026
 status: confirmed
 startDate: "2026-11-14"
@@ -33,6 +33,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 Tech Woman acontece em 14 de novembro de 2026, em Recife, PE. O formato é presencial.

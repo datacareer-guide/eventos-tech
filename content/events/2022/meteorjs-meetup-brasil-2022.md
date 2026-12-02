@@ -1,5 +1,5 @@
 ---
-name: MeteorJS Meetup Brasil
+name: MeteorJS Meetup Brasil (2022)
 slug: meteorjs-meetup-brasil-2022
 status: confirmed
 startDate: "2022-10-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 MeteorJS Meetup Brasil acontece em 20 de outubro de 2022. O formato é online.
 

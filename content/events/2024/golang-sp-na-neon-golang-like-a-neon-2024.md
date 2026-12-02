@@ -1,5 +1,5 @@
 ---
-name: Golang SP na Neon - Golang like a neon!
+name: Golang SP na Neon - Golang like a neon! (2024)
 slug: golang-sp-na-neon-golang-like-a-neon-2024
 status: confirmed
 startDate: "2024-03-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Golang SP na Neon - Golang like a neon! acontece em 14 de março de 2024, em São Paulo, SP. O formato é presencial.
 

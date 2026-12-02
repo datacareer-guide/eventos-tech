@@ -1,5 +1,5 @@
 ---
-name: "SWP Talks #12"
+name: "SWP Talks #12 (2022)"
 slug: swp-talks-12-2022
 status: confirmed
 startDate: "2022-11-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 SWP Talks #12 acontece em 17 de novembro de 2022, em Pelotas, RS. O formato é presencial.
 

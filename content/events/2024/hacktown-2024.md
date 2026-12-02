@@ -1,5 +1,5 @@
 ---
-name: Hacktown
+name: Hacktown (2024)
 slug: hacktown-2024
 status: confirmed
 startDate: "2024-08-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hacktown acontece em 1 a 4 de agosto de 2024, em Santa Rita do Sapucaí, MG. O formato é presencial.
 

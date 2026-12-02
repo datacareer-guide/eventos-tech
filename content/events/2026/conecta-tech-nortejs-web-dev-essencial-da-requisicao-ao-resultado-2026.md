@@ -1,5 +1,5 @@
 ---
-name: "Conecta Tech/Nortejs - Web Dev Essencial: Da Requisição ao Resultado"
+name: "Conecta Tech/Nortejs - Web Dev Essencial: Da Requisição ao Resultado (2026)"
 slug: conecta-tech-nortejs-web-dev-essencial-da-requisicao-ao-resultado-2026
 status: confirmed
 startDate: "2026-01-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Conecta Tech/Nortejs - Web Dev Essencial: Da Requisição ao Resultado acontece em 12 de janeiro de 2026, em Manaus, AM. O formato é presencial.
 

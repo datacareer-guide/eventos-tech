@@ -1,5 +1,5 @@
 ---
-name: "Muito Além do SaaS: Arquiteturas Multi-Agentes e o Futuro do Agent-as-a-Service"
+name: "Muito Além do SaaS: Arquiteturas Multi-Agentes e o Futuro do Agent-as-a-Service (2025)"
 slug: muito-alem-do-saas-arquiteturas-multi-agentes-e-o-futuro-do-agent-as-a-2025
 status: confirmed
 startDate: "2025-03-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Muito Além do SaaS: Arquiteturas Multi-Agentes e o Futuro do Agent-as-a-Service acontece em 10 de março de 2025. O formato é online.
 

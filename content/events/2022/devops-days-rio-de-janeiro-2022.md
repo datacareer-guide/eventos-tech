@@ -1,5 +1,5 @@
 ---
-name: DevOps Days Rio de Janeiro
+name: DevOps Days Rio de Janeiro (2022)
 slug: devops-days-rio-de-janeiro-2022
 status: confirmed
 startDate: "2022-11-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOps Days Rio de Janeiro acontece em 5 de novembro de 2022, em Rio de Janeiro, RJ. O formato é presencial.
 

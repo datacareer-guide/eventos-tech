@@ -1,5 +1,5 @@
 ---
-name: codecon<summit>
+name: codecon<summit> (2023)
 slug: codecon-summit-2023
 status: confirmed
 startDate: "2023-08-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 codecon<summit> acontece em 26 de agosto de 2023, em Joinville, SC. O formato é presencial.
 

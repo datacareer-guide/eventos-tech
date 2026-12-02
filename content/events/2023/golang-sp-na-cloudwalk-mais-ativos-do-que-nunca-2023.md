@@ -1,5 +1,5 @@
 ---
-name: "Golang SP na Cloudwalk: Mais ativos do que nunca"
+name: "Golang SP na Cloudwalk: Mais ativos do que nunca (2023)"
 slug: golang-sp-na-cloudwalk-mais-ativos-do-que-nunca-2023
 status: confirmed
 startDate: "2023-10-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Golang SP na Cloudwalk: Mais ativos do que nunca acontece em 18 de outubro de 2023, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "Flutter + Test: Como grandes empresas testam seus apps"
+name: "Flutter + Test: Como grandes empresas testam seus apps (2025)"
 slug: flutter-test-como-grandes-empresas-testam-seus-apps-2025
 status: confirmed
 startDate: "2025-02-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Flutter + Test: Como grandes empresas testam seus apps acontece em 27 de fevereiro de 2025. O formato é online.
 

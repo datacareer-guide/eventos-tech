@@ -1,5 +1,5 @@
 ---
-name: PGConf.Brasil
+name: PGConf.Brasil (2024)
 slug: pgconf-brasil-2024
 status: confirmed
 startDate: "2024-11-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PGConf.Brasil acontece em 7 a 8 de novembro de 2024, em Belo Horizonte, MG. O formato é presencial.
 

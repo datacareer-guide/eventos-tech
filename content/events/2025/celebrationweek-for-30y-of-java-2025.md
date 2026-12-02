@@ -1,5 +1,5 @@
 ---
-name: CelebrationWeek for 30y of Java
+name: CelebrationWeek for 30y of Java (2025)
 slug: celebrationweek-for-30y-of-java-2025
 status: confirmed
 startDate: "2025-06-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CelebrationWeek for 30y of Java acontece em 16 a 20 de junho de 2025. O formato é online.
 

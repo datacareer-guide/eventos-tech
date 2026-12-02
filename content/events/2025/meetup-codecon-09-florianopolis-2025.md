@@ -1,5 +1,5 @@
 ---
-name: "Meetup Codecon - #09 Florianópolis"
+name: "Meetup Codecon - #09 Florianópolis (2025)"
 slug: meetup-codecon-09-florianopolis-2025
 status: confirmed
 startDate: "2025-01-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Codecon - #09 Florianópolis acontece em 21 de janeiro de 2025, em Florianópolis, SC. O formato é presencial.
 

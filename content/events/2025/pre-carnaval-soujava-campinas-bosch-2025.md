@@ -1,5 +1,5 @@
 ---
-name: Pré Carnaval SouJava Campinas + Bosch!
+name: Pré Carnaval SouJava Campinas + Bosch! (2025)
 slug: pre-carnaval-soujava-campinas-bosch-2025
 status: confirmed
 startDate: "2025-02-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Pré Carnaval SouJava Campinas + Bosch! acontece em 26 de fevereiro de 2025, em Campinas, SP. O formato é presencial.
 

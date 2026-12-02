@@ -1,5 +1,5 @@
 ---
-name: "DevPR: Meetup sobre empregabilidade"
+name: "DevPR: Meetup sobre empregabilidade (2024)"
 slug: devpr-meetup-sobre-empregabilidade-2024
 status: confirmed
 startDate: "2024-09-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR: Meetup sobre empregabilidade acontece em 19 de setembro de 2024, em Maringá, PR. O formato é presencial.
 

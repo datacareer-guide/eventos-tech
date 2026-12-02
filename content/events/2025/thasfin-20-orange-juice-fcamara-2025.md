@@ -1,5 +1,5 @@
 ---
-name: "Thasfin #20 | Orange Juice | Fcamara"
+name: "Thasfin #20 | Orange Juice | Fcamara (2025)"
 slug: thasfin-20-orange-juice-fcamara-2025
 status: confirmed
 startDate: "2025-01-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Thasfin #20 | Orange Juice | Fcamara acontece em 23 de janeiro de 2025, em São Paulo, SP. O formato é presencial.
 

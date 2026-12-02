@@ -1,5 +1,5 @@
 ---
-name: Flutterando Connect
+name: Flutterando Connect (2024)
 slug: flutterando-connect-2024
 status: confirmed
 startDate: "2024-12-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Flutterando Connect acontece em 14 de dezembro de 2024, em Santos, SP. O formato é híbrido.
 

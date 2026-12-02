@@ -1,5 +1,5 @@
 ---
-name: CS4CA LatAm Summit
+name: CS4CA LatAm Summit (2025)
 slug: cs4ca-latam-summit-2025
 status: confirmed
 startDate: "2025-10-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CS4CA LatAm Summit acontece em 28 a 29 de outubro de 2025, em São Paulo, SP. O formato é presencial.
 

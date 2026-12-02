@@ -1,5 +1,5 @@
 ---
-name: Maratona de Certificações Microsoft- online gratuito + vouchers de certificações
+name: Maratona de Certificações Microsoft- online gratuito + vouchers de certificações (2025)
 slug: maratona-de-certificacoes-microsoft-online-gratuito-vouchers-de-2025
 status: confirmed
 startDate: "2025-05-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Maratona de Certificações Microsoft- online gratuito + vouchers de certificações acontece em 6 de maio de 2025. O formato é online.
 

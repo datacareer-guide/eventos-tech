@@ -1,5 +1,5 @@
 ---
-name: "Golang SP na Sigma Software - #96"
+name: "Golang SP na Sigma Software - #96 (2025)"
 slug: golang-sp-na-sigma-software-96-2025
 status: confirmed
 startDate: "2025-05-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Golang SP na Sigma Software - #96 acontece em 15 de maio de 2025, em São Paulo, SP. O formato é presencial.
 

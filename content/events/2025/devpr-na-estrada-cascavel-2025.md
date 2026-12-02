@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Cascavel"
+name: "DevPR na Estrada: Cascavel (2025)"
 slug: devpr-na-estrada-cascavel-2025
 status: confirmed
 startDate: "2025-03-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Cascavel acontece em 10 de março de 2025, em Cascavel, PR. O formato é presencial.
 

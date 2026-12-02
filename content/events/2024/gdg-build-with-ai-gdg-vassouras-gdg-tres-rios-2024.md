@@ -1,5 +1,5 @@
 ---
-name: GDG Build with AI - GDG Vassouras & GDG Três Rios
+name: GDG Build with AI - GDG Vassouras & GDG Três Rios (2024)
 slug: gdg-build-with-ai-gdg-vassouras-gdg-tres-rios-2024
 status: confirmed
 startDate: "2024-05-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDG Build with AI - GDG Vassouras & GDG Três Rios acontece em 4 de maio de 2024, em Vassouras, RJ. O formato é presencial.
 

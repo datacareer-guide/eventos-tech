@@ -1,5 +1,5 @@
 ---
-name: "DevOps Saturday: GitHub, Containers, Carreira, Certificações"
+name: "DevOps Saturday: GitHub, Containers, Carreira, Certificações (2025)"
 slug: devops-saturday-github-containers-carreira-certificacoes-2025
 status: confirmed
 startDate: "2025-03-15"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOps Saturday: GitHub, Containers, Carreira, Certificações acontece em 15 de março de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "DevPR: Meetup Ruby on Rails"
+name: "DevPR: Meetup Ruby on Rails (2024)"
 slug: devpr-meetup-ruby-on-rails-2024
 status: confirmed
 startDate: "2024-09-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR: Meetup Ruby on Rails acontece em 10 de setembro de 2024, em Francisco Beltrão, PR. O formato é presencial.
 

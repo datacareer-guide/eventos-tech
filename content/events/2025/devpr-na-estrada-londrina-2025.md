@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Londrina"
+name: "DevPR na Estrada: Londrina (2025)"
 slug: devpr-na-estrada-londrina-2025
 status: confirmed
 startDate: "2025-03-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Londrina acontece em 13 de março de 2025, em Londrina, PR. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: 1º Encontro de Mulheres em Tecnologia no Cerrado - Celebrando a diversidade fem
+name: 1º Encontro de Mulheres em Tecnologia no Cerrado - Celebrando a diversidade fem (2025)
 slug: 1-encontro-de-mulheres-em-tecnologia-no-cerrado-celebrando-a-2025
 status: confirmed
 startDate: "2025-03-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 1º Encontro de Mulheres em Tecnologia no Cerrado - Celebrando a diversidade fem acontece em 29 de março de 2025, em Brasília, DF. O formato é presencial.
 

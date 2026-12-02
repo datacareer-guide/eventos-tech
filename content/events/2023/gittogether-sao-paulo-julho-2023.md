@@ -1,5 +1,5 @@
 ---
-name: GitTogether São Paulo Julho
+name: GitTogether São Paulo Julho (2023)
 slug: gittogether-sao-paulo-julho-2023
 status: confirmed
 startDate: "2023-07-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether São Paulo Julho acontece em 22 de julho de 2023, em São Paulo, SP. O formato é presencial.
 

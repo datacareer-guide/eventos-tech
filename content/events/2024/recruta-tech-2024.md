@@ -1,5 +1,5 @@
 ---
-name: Recruta Tech
+name: Recruta Tech (2024)
 slug: recruta-tech-2024
 status: confirmed
 startDate: "2024-10-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Recruta Tech acontece em 5 de outubro de 2024, em Curitiba, PR. O formato é presencial.
 

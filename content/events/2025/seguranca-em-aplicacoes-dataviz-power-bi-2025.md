@@ -1,5 +1,5 @@
 ---
-name: Segurança em aplicações + Dataviz / Power BI
+name: Segurança em aplicações + Dataviz / Power BI (2025)
 slug: seguranca-em-aplicacoes-dataviz-power-bi-2025
 status: confirmed
 startDate: "2025-05-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Segurança em aplicações + Dataviz / Power BI acontece em 24 de maio de 2025, em Campinas, SP. O formato é presencial.
 

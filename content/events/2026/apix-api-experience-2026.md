@@ -1,5 +1,5 @@
 ---
-name: APIX - API Experience
+name: APIX - API Experience (2026)
 slug: apix-api-experience-2026
 status: confirmed
 startDate: "2026-05-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 APIX - API Experience acontece em 21 de maio de 2026, em São Paulo, SP. O formato é presencial.
 

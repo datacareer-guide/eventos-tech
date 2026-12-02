@@ -1,5 +1,5 @@
 ---
-name: Devopsdays Natal
+name: Devopsdays Natal (2026)
 slug: devopsdays-natal-2026
 status: confirmed
 startDate: "2026-05-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Devopsdays Natal acontece em 16 de maio de 2026, em Natal, RN. O formato é presencial.
 

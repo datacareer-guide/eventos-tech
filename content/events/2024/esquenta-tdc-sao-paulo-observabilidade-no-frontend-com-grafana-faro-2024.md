@@ -1,5 +1,5 @@
 ---
-name: Esquenta TDC São Paulo - Observabilidade no frontend com Grafana Faro
+name: Esquenta TDC São Paulo - Observabilidade no frontend com Grafana Faro (2024)
 slug: esquenta-tdc-sao-paulo-observabilidade-no-frontend-com-grafana-faro-2024
 status: confirmed
 startDate: "2024-08-06"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Esquenta TDC São Paulo - Observabilidade no frontend com Grafana Faro acontece em 6 de agosto de 2024, em Porto Alegre, RS. O formato é presencial.
 

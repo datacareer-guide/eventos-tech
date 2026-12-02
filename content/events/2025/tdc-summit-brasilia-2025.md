@@ -1,5 +1,5 @@
 ---
-name: TDC Summit Brasília
+name: TDC Summit Brasília (2025)
 slug: tdc-summit-brasilia-2025
 status: confirmed
 startDate: "2025-11-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Summit Brasília acontece em 26 a 27 de novembro de 2025, em Brasília, DF. O formato é híbrido.
 

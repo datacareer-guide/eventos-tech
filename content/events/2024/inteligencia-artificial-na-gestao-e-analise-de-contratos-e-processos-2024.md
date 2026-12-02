@@ -1,5 +1,5 @@
 ---
-name: Inteligência Artificial na Gestão e Análise de Contratos e Processos
+name: Inteligência Artificial na Gestão e Análise de Contratos e Processos (2024)
 slug: inteligencia-artificial-na-gestao-e-analise-de-contratos-e-processos-2024
 status: confirmed
 startDate: "2024-10-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Inteligência Artificial na Gestão e Análise de Contratos e Processos acontece em 17 de outubro de 2024. O formato é online.
 

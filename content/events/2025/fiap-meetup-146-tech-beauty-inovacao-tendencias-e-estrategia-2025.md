@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup #146: Tech Beauty: Inovação, tendências e estratégia"
+name: "FIAP Meetup #146: Tech Beauty: Inovação, tendências e estratégia (2025)"
 slug: fiap-meetup-146-tech-beauty-inovacao-tendencias-e-estrategia-2025
 status: confirmed
 startDate: "2025-04-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup #146: Tech Beauty: Inovação, tendências e estratégia acontece em 10 de abril de 2025, em São Paulo, SP. O formato é presencial.
 

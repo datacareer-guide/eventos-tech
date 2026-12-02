@@ -1,5 +1,5 @@
 ---
-name: DevParaná Conf
+name: DevParaná Conf (2023)
 slug: devparana-conf-2023
 status: confirmed
 startDate: "2023-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevParaná Conf acontece em 11 de março de 2023, em Maringá, PR. O formato é presencial.
 

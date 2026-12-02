@@ -1,5 +1,5 @@
 ---
-name: "Conheça Seus Dados: Da Modelagem à Visualização Eficaz"
+name: "Conheça Seus Dados: Da Modelagem à Visualização Eficaz (2025)"
 slug: conheca-seus-dados-da-modelagem-a-visualizacao-eficaz-2025
 status: confirmed
 startDate: "2025-05-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Conheça Seus Dados: Da Modelagem à Visualização Eficaz acontece em 5 de maio de 2025. O formato é online.
 

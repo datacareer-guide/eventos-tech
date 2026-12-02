@@ -1,5 +1,5 @@
 ---
-name: "Python: Pylestras de Abril das Pyladies + Grupy @ Núcleo de Tecnologia do MTST"
+name: "Python: Pylestras de Abril das Pyladies + Grupy @ Núcleo de Tecnologia do MTST (2025)"
 slug: python-pylestras-de-abril-das-pyladies-grupy-nucleo-de-tecnologia-do-2025
 status: confirmed
 startDate: "2025-04-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Python: Pylestras de Abril das Pyladies + Grupy @ Núcleo de Tecnologia do MTST acontece em 10 de abril de 2025, em São Paulo, SP. O formato é presencial.
 

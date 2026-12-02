@@ -1,5 +1,5 @@
 ---
-name: JoinCommunity
+name: JoinCommunity (2024)
 slug: joincommunity-2024
 status: confirmed
 startDate: "2024-09-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 JoinCommunity acontece em 20 a 21 de setembro de 2024, em Goiânia, GO. O formato é presencial.
 

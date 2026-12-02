@@ -1,5 +1,5 @@
 ---
-name: Azure Talks - Back-End - APIs, Serverless, dicas, problemas comuns
+name: Azure Talks - Back-End - APIs, Serverless, dicas, problemas comuns (2025)
 slug: azure-talks-back-end-apis-serverless-dicas-problemas-comuns-2025
 status: confirmed
 startDate: "2025-03-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Azure Talks - Back-End - APIs, Serverless, dicas, problemas comuns acontece em 7 de março de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Cria.Edu
+name: Cria.Edu (2026)
 slug: cria-edu-2026
 status: confirmed
 startDate: "2026-11-24"
@@ -30,6 +30,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Cria.Edu acontece em 24 a 25 de novembro de 2026. O formato é online.
 

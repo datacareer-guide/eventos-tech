@@ -1,5 +1,5 @@
 ---
-name: Big Data Brazil Experience
+name: Big Data Brazil Experience (2024)
 slug: big-data-brazil-experience-2024
 status: confirmed
 startDate: "2024-11-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Big Data Brazil Experience acontece em 16 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

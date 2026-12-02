@@ -1,5 +1,5 @@
 ---
-name: SQLTuesday
+name: SQLTuesday (2024)
 slug: sqltuesday-2024
 status: confirmed
 startDate: "2024-12-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 SQLTuesday acontece em 17 de dezembro de 2024. O formato é online.
 

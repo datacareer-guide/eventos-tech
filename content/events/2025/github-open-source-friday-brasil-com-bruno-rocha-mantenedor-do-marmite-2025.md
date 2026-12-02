@@ -1,5 +1,5 @@
 ---
-name: "GitHub: Open Source Friday Brasil, com Bruno Rocha, mantenedor do Marmite"
+name: "GitHub: Open Source Friday Brasil, com Bruno Rocha, mantenedor do Marmite (2025)"
 slug: github-open-source-friday-brasil-com-bruno-rocha-mantenedor-do-marmite-2025
 status: confirmed
 startDate: "2025-04-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitHub: Open Source Friday Brasil, com Bruno Rocha, mantenedor do Marmite acontece em 18 de abril de 2025. O formato é online.
 

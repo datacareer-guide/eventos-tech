@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup - Chief Information Security Officer: desafios e experiências"
+name: "FIAP Meetup - Chief Information Security Officer: desafios e experiências (2024)"
 slug: fiap-meetup-chief-information-security-officer-desafios-e-experiencias-2024
 status: confirmed
 startDate: "2024-11-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup - Chief Information Security Officer: desafios e experiências acontece em 27 de novembro de 2024. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: Jornada de Engenharia de Dados
+name: Jornada de Engenharia de Dados (2025)
 slug: jornada-de-engenharia-de-dados-2025
 status: confirmed
 startDate: "2025-06-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Jornada de Engenharia de Dados acontece em 10 a 11 de junho de 2025. O formato é online.
 

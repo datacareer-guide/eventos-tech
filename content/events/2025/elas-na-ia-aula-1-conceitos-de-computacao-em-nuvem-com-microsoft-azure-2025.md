@@ -1,5 +1,5 @@
 ---
-name: "Elas na IA: Aula 1: Conceitos de Computação em Nuvem com Microsoft Azure"
+name: "Elas na IA: Aula 1: Conceitos de Computação em Nuvem com Microsoft Azure (2025)"
 slug: elas-na-ia-aula-1-conceitos-de-computacao-em-nuvem-com-microsoft-azure-2025
 status: confirmed
 startDate: "2025-05-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Elas na IA: Aula 1: Conceitos de Computação em Nuvem com Microsoft Azure acontece em 21 de maio de 2025. O formato é online.
 

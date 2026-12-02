@@ -1,5 +1,5 @@
 ---
-name: Black in Tech Experience no Insper!
+name: Black in Tech Experience no Insper! (2024)
 slug: black-in-tech-experience-no-insper-2024
 status: confirmed
 startDate: "2024-11-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Black in Tech Experience no Insper! acontece em 6 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

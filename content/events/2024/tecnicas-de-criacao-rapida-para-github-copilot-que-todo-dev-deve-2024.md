@@ -1,5 +1,5 @@
 ---
-name: Técnicas de criação rápida para GitHub Copilot que todo dev deve conhecer
+name: Técnicas de criação rápida para GitHub Copilot que todo dev deve conhecer (2024)
 slug: tecnicas-de-criacao-rapida-para-github-copilot-que-todo-dev-deve-2024
 status: confirmed
 startDate: "2024-12-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Técnicas de criação rápida para GitHub Copilot que todo dev deve conhecer acontece em 3 de dezembro de 2024. O formato é online.
 

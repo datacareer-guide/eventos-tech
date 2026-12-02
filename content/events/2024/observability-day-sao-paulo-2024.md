@@ -1,5 +1,5 @@
 ---
-name: "Observability Day: São Paulo"
+name: "Observability Day: São Paulo (2024)"
 slug: observability-day-sao-paulo-2024
 status: confirmed
 startDate: "2024-03-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Observability Day: São Paulo acontece em 21 de março de 2024, em São Paulo, SP. O formato é presencial.
 

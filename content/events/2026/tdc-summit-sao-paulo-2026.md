@@ -1,5 +1,5 @@
 ---
-name: TDC Summit São Paulo
+name: TDC Summit São Paulo (2026)
 slug: tdc-summit-sao-paulo-2026
 status: confirmed
 startDate: "2026-03-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Summit São Paulo acontece em 26 a 27 de março de 2026, em Pinheiros, SP. O formato é híbrido.
 

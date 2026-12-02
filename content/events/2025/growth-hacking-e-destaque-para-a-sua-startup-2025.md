@@ -1,5 +1,5 @@
 ---
-name: Growth Hacking e Destaque para a sua Startup
+name: Growth Hacking e Destaque para a sua Startup (2025)
 slug: growth-hacking-e-destaque-para-a-sua-startup-2025
 status: confirmed
 startDate: "2025-03-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Growth Hacking e Destaque para a sua Startup acontece em 19 de março de 2025. O formato é online.
 

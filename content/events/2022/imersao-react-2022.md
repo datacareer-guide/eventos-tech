@@ -1,5 +1,5 @@
 ---
-name: Imersão React
+name: Imersão React (2022)
 slug: imersao-react-2022
 status: confirmed
 startDate: "2022-11-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Imersão React acontece em 7 a 14 de novembro de 2022. O formato é online.
 

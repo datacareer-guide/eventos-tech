@@ -1,5 +1,5 @@
 ---
-name: "Meetup: Egde Computing no frontend: Construindo aplicações web ultra rápidas e escaláveis"
+name: "Meetup: Egde Computing no frontend: Construindo aplicações web ultra rápidas e escaláveis (2025)"
 slug: meetup-egde-computing-no-frontend-construindo-aplicacoes-web-ultra-2025
 status: confirmed
 startDate: "2025-07-15"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup: Egde Computing no frontend: Construindo aplicações web ultra rápidas e escaláveis acontece em 15 de julho de 2025, em Porto Alegre, RS. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: GitTogether São Paulo
+name: GitTogether São Paulo (2024)
 slug: gittogether-sao-paulo-2024
 status: confirmed
 startDate: "2024-11-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether São Paulo acontece em 29 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

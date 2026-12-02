@@ -1,5 +1,5 @@
 ---
-name: Meetup - PythOnRio
+name: Meetup - PythOnRio (2025)
 slug: meetup-pythonrio-2025
 status: confirmed
 startDate: "2025-12-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup - PythOnRio acontece em 10 de dezembro de 2025, em Rio De Janeiro, RJ. O formato é presencial.
 

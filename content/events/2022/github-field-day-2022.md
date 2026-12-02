@@ -1,5 +1,5 @@
 ---
-name: GitHub Field day
+name: GitHub Field day (2022)
 slug: github-field-day-2022
 status: confirmed
 startDate: "2022-10-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitHub Field day acontece em 29 de outubro de 2022, em Recife, PE. O formato é presencial.
 

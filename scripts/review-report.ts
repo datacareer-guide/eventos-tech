@@ -12,6 +12,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { isEventUrl } from './duplicate-signals'
+import { isAggregatorUrl, isSocialUrl } from './standardize-events'
 import { parseMarkdownFrontmatter, validateEventFiles } from './events-validate'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -131,28 +132,55 @@ if (dateless.length > 0) {
 }
 
 /**
- * One page claimed by more than one event: either the page is the organiser's
- * home (several editions) or the record carries the wrong link. Both need a
- * human, so they are listed with the facts side by side.
+ * Standardisation, not duplication. Two events sharing an organiser home is
+ * normal when the edition is different, so the report separates what is
+ * mechanical from what is an error: names without the edition year, events whose
+ * only link is a social profile, and links that belong to another event.
  */
 const byUrl = new Map<string, Row[]>()
 for (const row of rows) {
   for (const url of row.links) {
-    byUrl.set(url, [...(byUrl.get(url) ?? []), row])
+    if (isSocialUrl(url)) continue
+    if (isAggregatorUrl(url)) continue
+    const key = url.toLowerCase().replace(/\/+$/, '')
+    byUrl.set(key, [...(byUrl.get(key) ?? []), row])
   }
 }
-const sharedUrls = [...byUrl.entries()]
-  .filter(([, list]) => new Set(list.map(row => row.name)).size > 1)
-  .sort((a, b) => b[1].length - a[1].length)
 
-if (sharedUrls.length > 0) {
-  lines.push('## Mesma página, nomes diferentes', '')
-  lines.push('Cada linha é uma URL usada por mais de um evento. Ou é a home do organizador, e as edições são distintas, ou o registro está com o link errado.', '')
-  for (const [url, list] of sharedUrls) {
+const wrongLinks = [...byUrl.entries()].filter(([, list]) => {
+  const cities = new Set(list.map(row => (row.city ?? '').toLowerCase()))
+  const days = new Set(list.map(row => row.startDate?.slice(0, 10) ?? ''))
+  return cities.size > 1 && days.size > 1
+})
+
+const socialOnly = rows.filter((row) => {
+  const links = row.links
+  if (links.length === 0) return false
+  return links.every(url => isSocialUrl(url))
+})
+
+lines.push(
+  '## Padronização e links',
+  '',
+  `- ${rows.filter(row => !/\b20\d\d\b/.test(row.name)).length} evento(s) sem o ano da edição no nome.`,
+  `- ${socialOnly.length} evento(s) cujo único link é rede social, que não é página oficial.`,
+  `- ${wrongLinks.length} link(s) que apontam para a página de outro evento (cidade e dia diferentes).`,
+  '',
+)
+
+if (socialOnly.length > 0) {
+  lines.push('### Só link social', '')
+  for (const row of socialOnly.slice(0, 40)) {
+    lines.push(`- ${row.name} (${row.startDate ?? 'sem data'}) — ${row.links[0]}`)
+  }
+  lines.push('')
+}
+
+if (wrongLinks.length > 0) {
+  lines.push('### Link de outro evento', '')
+  for (const [url, list] of wrongLinks) {
     lines.push(`- ${url}`)
-    for (const row of list.slice(0, 4)) {
-      lines.push(`  - ${row.name} (${row.startDate ?? 'sem data'}, ${row.city ?? 'sem cidade'})`)
-    }
+    for (const row of list.slice(0, 4)) lines.push(`  - ${row.name} (${row.startDate ?? 'sem data'}, ${row.city ?? 'sem cidade'})`)
   }
   lines.push('')
 }

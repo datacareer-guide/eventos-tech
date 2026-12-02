@@ -1,5 +1,5 @@
 ---
-name: Pyladies SP - Desvendando automações RPA com o poder do Python
+name: Pyladies SP - Desvendando automações RPA com o poder do Python (2024)
 slug: pyladies-sp-desvendando-automacoes-rpa-com-o-poder-do-python-2024
 status: confirmed
 startDate: "2024-06-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Pyladies SP - Desvendando automações RPA com o poder do Python acontece em 27 de junho de 2024. O formato é online.
 

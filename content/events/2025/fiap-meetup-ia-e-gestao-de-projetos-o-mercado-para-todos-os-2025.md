@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup - IA E Gestão de projetos: o mercado para todos os profissionais"
+name: "FIAP Meetup - IA E Gestão de projetos: o mercado para todos os profissionais (2025)"
 slug: fiap-meetup-ia-e-gestao-de-projetos-o-mercado-para-todos-os-2025
 status: confirmed
 startDate: "2025-01-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup - IA E Gestão de projetos: o mercado para todos os profissionais acontece em 22 de janeiro de 2025. O formato é online.
 

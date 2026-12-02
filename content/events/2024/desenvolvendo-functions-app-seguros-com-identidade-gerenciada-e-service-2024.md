@@ -1,5 +1,5 @@
 ---
-name: Desenvolvendo Functions App Seguros com Identidade Gerenciada e Service Connecto
+name: Desenvolvendo Functions App Seguros com Identidade Gerenciada e Service Connecto (2024)
 slug: desenvolvendo-functions-app-seguros-com-identidade-gerenciada-e-service-2024
 status: confirmed
 startDate: "2024-12-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Desenvolvendo Functions App Seguros com Identidade Gerenciada e Service Connecto acontece em 19 de dezembro de 2024. O formato é online.
 

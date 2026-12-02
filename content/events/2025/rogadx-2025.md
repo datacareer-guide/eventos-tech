@@ -1,5 +1,5 @@
 ---
-name: RogaDX
+name: RogaDX (2025)
 slug: rogadx-2025
 status: confirmed
 startDate: "2025-09-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 RogaDX acontece em 12 de setembro de 2025, em Maceió- Alagoas, AL. O formato é presencial.
 

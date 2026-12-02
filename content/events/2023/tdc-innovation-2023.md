@@ -1,5 +1,5 @@
 ---
-name: TDC Innovation
+name: TDC Innovation (2023)
 slug: tdc-innovation-2023
 status: confirmed
 startDate: "2023-06-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Innovation acontece em 14 a 16 de junho de 2023, em Florianópolis, SC. O formato é híbrido.
 

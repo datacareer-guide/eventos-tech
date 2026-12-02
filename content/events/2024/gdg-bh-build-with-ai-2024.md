@@ -1,5 +1,5 @@
 ---
-name: GDG BH Build With AI
+name: GDG BH Build With AI (2024)
 slug: gdg-bh-build-with-ai-2024
 status: confirmed
 startDate: "2024-05-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDG BH Build With AI acontece em 9 de maio de 2024. O formato é online.
 

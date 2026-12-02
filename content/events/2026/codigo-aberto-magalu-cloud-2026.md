@@ -1,5 +1,5 @@
 ---
-name: Código Aberto - Magalu Cloud
+name: Código Aberto - Magalu Cloud (2026)
 slug: codigo-aberto-magalu-cloud-2026
 status: confirmed
 startDate: "2026-04-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Código Aberto - Magalu Cloud acontece em 2 de abril de 2026. O formato é online.
 

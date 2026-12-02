@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Salvador
+name: DevOpsDays Salvador (2024)
 slug: devopsdays-salvador-2024
 status: confirmed
 startDate: "2024-12-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Salvador acontece em 7 de dezembro de 2024, em Salvador, BA. O formato é presencial.
 

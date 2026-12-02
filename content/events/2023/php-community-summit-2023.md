@@ -1,5 +1,5 @@
 ---
-name: PHP Community Summit
+name: PHP Community Summit (2023)
 slug: php-community-summit-2023
 status: confirmed
 startDate: "2023-09-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 PHP Community Summit acontece em 28 a 29 de setembro de 2023, em São Paulo, SP. O formato é híbrido.
 

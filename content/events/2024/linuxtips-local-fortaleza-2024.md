@@ -1,5 +1,5 @@
 ---
-name: LINUXtips.local - Fortaleza
+name: LINUXtips.local - Fortaleza (2024)
 slug: linuxtips-local-fortaleza-2024
 status: confirmed
 startDate: "2024-12-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 LINUXtips.local - Fortaleza acontece em 9 de dezembro de 2024, em Fortaleza, CE. O formato é presencial.
 

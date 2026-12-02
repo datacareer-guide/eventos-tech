@@ -1,5 +1,5 @@
 ---
-name: Meetup Golang Day na Tractian
+name: Meetup Golang Day na Tractian (2024)
 slug: meetup-golang-day-na-tractian-2024
 status: confirmed
 startDate: "2024-10-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Golang Day na Tractian acontece em 19 de outubro de 2024, em São Paulo, SP. O formato é presencial.
 

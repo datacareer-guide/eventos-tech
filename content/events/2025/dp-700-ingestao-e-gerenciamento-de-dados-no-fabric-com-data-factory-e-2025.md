@@ -1,5 +1,5 @@
 ---
-name: "DP-700: Ingestão e gerenciamento de dados no Fabric com Data Factory e Notebooks"
+name: "DP-700: Ingestão e gerenciamento de dados no Fabric com Data Factory e Notebooks (2025)"
 slug: dp-700-ingestao-e-gerenciamento-de-dados-no-fabric-com-data-factory-e-2025
 status: confirmed
 startDate: "2025-04-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DP-700: Ingestão e gerenciamento de dados no Fabric com Data Factory e Notebooks acontece em 8 de abril de 2025. O formato é online.
 

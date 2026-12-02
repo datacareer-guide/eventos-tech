@@ -1,5 +1,5 @@
 ---
-name: TDC Future
+name: TDC Future (2022)
 slug: tdc-future-2022
 status: confirmed
 startDate: "2022-12-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC Future acontece em 6 a 8 de dezembro de 2022, em Porto Alegre, RS. O formato é híbrido.
 

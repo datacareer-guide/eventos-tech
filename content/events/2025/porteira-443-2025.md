@@ -1,5 +1,5 @@
 ---
-name: Porteira 443
+name: Porteira 443 (2025)
 slug: porteira-443-2025
 status: confirmed
 startDate: "2025-05-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Porteira 443 acontece em 17 de maio de 2025, em Goiânia, GO. O formato é presencial.
 

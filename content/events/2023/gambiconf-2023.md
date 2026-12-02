@@ -1,5 +1,5 @@
 ---
-name: Gambiconf
+name: Gambiconf (2023)
 slug: gambiconf-2023
 status: confirmed
 startDate: "2023-11-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Gambiconf acontece em 25 a 26 de novembro de 2023, em São Paulo, SP. O formato é híbrido.
 

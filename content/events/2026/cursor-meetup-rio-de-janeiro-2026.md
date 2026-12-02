@@ -1,5 +1,5 @@
 ---
-name: Cursor Meetup Rio de Janeiro
+name: Cursor Meetup Rio de Janeiro (2026)
 slug: cursor-meetup-rio-de-janeiro-2026
 status: confirmed
 startDate: "2026-08-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Cursor Meetup Rio de Janeiro acontece em 8 de agosto de 2026, em Rio De Janeiro, RJ. O formato é presencial.
 

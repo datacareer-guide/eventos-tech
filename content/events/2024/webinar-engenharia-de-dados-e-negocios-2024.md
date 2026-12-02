@@ -1,5 +1,5 @@
 ---
-name: "Webinar: Engenharia de Dados e Negócios"
+name: "Webinar: Engenharia de Dados e Negócios (2024)"
 slug: webinar-engenharia-de-dados-e-negocios-2024
 status: confirmed
 startDate: "2024-10-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Webinar: Engenharia de Dados e Negócios acontece em 23 de outubro de 2024. O formato é online.
 

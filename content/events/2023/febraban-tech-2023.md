@@ -1,5 +1,5 @@
 ---
-name: FEBRABAN TECH
+name: FEBRABAN TECH (2023)
 slug: febraban-tech-2023
 status: confirmed
 startDate: "2023-06-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FEBRABAN TECH acontece em 27 a 29 de junho de 2023, em São Paulo, SP. O formato é presencial.
 

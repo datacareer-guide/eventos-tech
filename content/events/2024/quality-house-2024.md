@@ -1,5 +1,5 @@
 ---
-name: Quality House
+name: Quality House (2024)
 slug: quality-house-2024
 status: confirmed
 startDate: "2024-09-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Quality House acontece em 9 de setembro de 2024. O formato é online.
 

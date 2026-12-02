@@ -1,5 +1,5 @@
 ---
-name: "DEMO DAY: Web Development & AI - Batch #1850"
+name: "DEMO DAY: Web Development & AI - Batch #1850 (2024)"
 slug: demo-day-web-development-ai-batch-1850-2024
 status: confirmed
 startDate: "2024-12-13"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DEMO DAY: Web Development & AI - Batch #1850 acontece em 13 de dezembro de 2024, em São Paulo, SP. O formato é híbrido.
 

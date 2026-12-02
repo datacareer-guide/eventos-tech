@@ -1,5 +1,5 @@
 ---
-name: Jornada CriaJogos Arapiraca
+name: Jornada CriaJogos Arapiraca (2024)
 slug: jornada-criajogos-arapiraca-2024
 status: confirmed
 startDate: "2024-09-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Jornada CriaJogos Arapiraca acontece em 23 a 27 de setembro de 2024, em Arapiraca, AL. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: codecon<feature>
+name: codecon<feature> (2023)
 slug: codecon-feature-2023
 status: confirmed
 startDate: "2023-10-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 codecon<feature> acontece em 28 de outubro de 2023, em Florianopolis, SC. O formato é presencial.
 

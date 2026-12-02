@@ -1,5 +1,5 @@
 ---
-name: DEVPIRA .NET Wknd
+name: DEVPIRA .NET Wknd (2024)
 slug: devpira-net-wknd-2024
 status: confirmed
 startDate: "2024-03-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DEVPIRA .NET Wknd acontece em 2 de março de 2024, em Piracicaba, SP. O formato é presencial.
 

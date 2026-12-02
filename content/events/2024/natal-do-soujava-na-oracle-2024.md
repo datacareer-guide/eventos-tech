@@ -1,5 +1,5 @@
 ---
-name: Natal do SouJava na Oracle
+name: Natal do SouJava na Oracle (2024)
 slug: natal-do-soujava-na-oracle-2024
 status: confirmed
 startDate: "2024-12-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Natal do SouJava na Oracle acontece em 18 de dezembro de 2024, em São Paulo, SP. O formato é híbrido.
 

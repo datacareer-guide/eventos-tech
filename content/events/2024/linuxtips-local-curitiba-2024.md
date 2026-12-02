@@ -1,5 +1,5 @@
 ---
-name: LINUXtips.local - Curitiba
+name: LINUXtips.local - Curitiba (2024)
 slug: linuxtips-local-curitiba-2024
 status: confirmed
 startDate: "2024-12-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 LINUXtips.local - Curitiba acontece em 12 de dezembro de 2024, em Curitiba, PR. O formato é presencial.
 

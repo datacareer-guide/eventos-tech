@@ -1,5 +1,5 @@
 ---
-name: Vamos Programar Juntos a Web3 com a Confraria.
+name: Vamos Programar Juntos a Web3 com a Confraria. (2025)
 slug: vamos-programar-juntos-a-web3-com-a-confraria-2025
 status: confirmed
 startDate: "2025-01-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Vamos Programar Juntos a Web3 com a Confraria. acontece em 24 de janeiro de 2025. O formato é online.
 

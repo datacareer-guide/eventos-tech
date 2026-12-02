@@ -1,5 +1,5 @@
 ---
-name: The Tech Summit
+name: The Tech Summit (2026)
 slug: the-tech-summit-2026
 status: confirmed
 startDate: "2026-05-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 The Tech Summit acontece em 11 de maio de 2026, em São Paulo, SP. O formato é presencial.
 

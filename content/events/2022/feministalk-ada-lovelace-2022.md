@@ -1,5 +1,5 @@
 ---
-name: Feministalk Ada Lovelace
+name: Feministalk Ada Lovelace (2022)
 slug: feministalk-ada-lovelace-2022
 status: confirmed
 startDate: "2022-10-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Feministalk Ada Lovelace acontece em 18 de outubro de 2022. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays João Pessoa
+name: DevOpsDays João Pessoa (2024)
 slug: devopsdays-joao-pessoa-2024
 status: confirmed
 startDate: "2024-11-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays João Pessoa acontece em 9 de novembro de 2024, em João Pessoa, PB. O formato é presencial.
 

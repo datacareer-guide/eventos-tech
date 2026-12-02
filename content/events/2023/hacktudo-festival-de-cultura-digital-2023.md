@@ -1,5 +1,5 @@
 ---
-name: HACKTUDO - Festival de cultura digital
+name: HACKTUDO - Festival de cultura digital (2023)
 slug: hacktudo-festival-de-cultura-digital-2023
 status: confirmed
 startDate: "2023-10-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 HACKTUDO - Festival de cultura digital acontece em 26 a 29 de outubro de 2023, em Rio de Janeiro, RJ. O formato é presencial.
 

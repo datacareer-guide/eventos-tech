@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Aracaju
+name: DevOpsDays Aracaju (2023)
 slug: devopsdays-aracaju-2023
 status: confirmed
 startDate: "2023-05-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Aracaju acontece em 6 de maio de 2023, em Aracaju, SE. O formato é híbrido.
 

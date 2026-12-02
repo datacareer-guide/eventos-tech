@@ -1,5 +1,5 @@
 ---
-name: CBSOFT'26 - Congresso Brasileiro de Software
+name: CBSOFT'26 - Congresso Brasileiro de Software (2026)
 slug: cbsoft-26-congresso-brasileiro-de-software-2026
 status: confirmed
 startDate: "2026-09-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CBSOFT'26 - Congresso Brasileiro de Software acontece em 8 a 11 de setembro de 2026, em Sao Paulo, SP. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: TDC São Paulo
+name: TDC São Paulo (2026)
 slug: tdc-sao-paulo-2026
 status: confirmed
 startDate: "2026-09-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC São Paulo acontece em 23 a 25 de setembro de 2026, em São Paulo, SP. O formato é híbrido.
 

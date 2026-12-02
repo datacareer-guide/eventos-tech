@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Ivaiporã"
+name: "DevPR na Estrada: Ivaiporã (2025)"
 slug: devpr-na-estrada-ivaipora-2025
 status: confirmed
 startDate: "2025-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Ivaiporã acontece em 11 de março de 2025, em Ivaiporã, PR. O formato é presencial.
 

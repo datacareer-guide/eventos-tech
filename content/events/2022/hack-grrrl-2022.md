@@ -1,5 +1,5 @@
 ---
-name: Hack GRRRL
+name: Hack GRRRL (2022)
 slug: hack-grrrl-2022
 status: confirmed
 startDate: "2022-12-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hack GRRRL acontece em 9 a 11 de dezembro de 2022. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: FeminisTalk
+name: FeminisTalk (2023)
 slug: feministalk-2023
 status: confirmed
 startDate: "2023-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FeminisTalk acontece em 11 de março de 2023, em Rio De Janeiro, RJ. O formato é presencial.
 

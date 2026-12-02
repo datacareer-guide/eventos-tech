@@ -1,5 +1,5 @@
 ---
-name: Construindo uma Aplicação Web de IA com Python e Flask
+name: Construindo uma Aplicação Web de IA com Python e Flask (2025)
 slug: construindo-uma-aplicacao-web-de-ia-com-python-e-flask-2025
 status: confirmed
 startDate: "2025-02-06"
@@ -29,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Construindo uma Aplicação Web de IA com Python e Flask acontece em 6 de fevereiro de 2025. O formato é online.
 

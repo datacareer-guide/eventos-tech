@@ -1,5 +1,5 @@
 ---
-name: "Uber Tech Latam: Ride to Code - Backend: Last Call"
+name: "Uber Tech Latam: Ride to Code - Backend: Last Call (2025)"
 slug: uber-tech-latam-ride-to-code-backend-last-call-2025
 status: confirmed
 startDate: "2025-04-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Uber Tech Latam: Ride to Code - Backend: Last Call acontece em 10 de abril de 2025. O formato é online.
 

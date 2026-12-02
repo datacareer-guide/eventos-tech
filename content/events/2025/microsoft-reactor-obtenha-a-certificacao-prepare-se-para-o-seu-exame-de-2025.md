@@ -1,5 +1,5 @@
 ---
-name: "Microsoft Reactor - Obtenha a certificação: prepare-se para o seu exame de Fabric e Q&A"
+name: "Microsoft Reactor - Obtenha a certificação: prepare-se para o seu exame de Fabric e Q&A (2025)"
 slug: microsoft-reactor-obtenha-a-certificacao-prepare-se-para-o-seu-exame-de-2025
 status: confirmed
 startDate: "2025-05-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Reactor - Obtenha a certificação: prepare-se para o seu exame de Fabric e Q&A acontece em 28 de maio de 2025. O formato é online.
 

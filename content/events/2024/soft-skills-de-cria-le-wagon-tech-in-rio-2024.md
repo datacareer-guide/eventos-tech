@@ -1,5 +1,5 @@
 ---
-name: Soft Skills de Cria | Le Wagon & Tech In Rio
+name: Soft Skills de Cria | Le Wagon & Tech In Rio (2024)
 slug: soft-skills-de-cria-le-wagon-tech-in-rio-2024
 status: confirmed
 startDate: "2024-03-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Soft Skills de Cria | Le Wagon & Tech In Rio acontece em 8 de março de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 

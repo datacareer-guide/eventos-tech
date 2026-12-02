@@ -1,5 +1,5 @@
 ---
-name: "DevPR: Meetup C#"
+name: "DevPR: Meetup C# (2024)"
 slug: devpr-meetup-c-2024
 status: confirmed
 startDate: "2024-09-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR: Meetup C# acontece em 11 de setembro de 2024, em Maringá, PR. O formato é presencial.
 

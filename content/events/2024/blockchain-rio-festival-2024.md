@@ -1,5 +1,5 @@
 ---
-name: Blockchain Rio Festival
+name: Blockchain Rio Festival (2024)
 slug: blockchain-rio-festival-2024
 status: confirmed
 startDate: "2024-07-24"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Blockchain Rio Festival acontece em 24 de julho de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 

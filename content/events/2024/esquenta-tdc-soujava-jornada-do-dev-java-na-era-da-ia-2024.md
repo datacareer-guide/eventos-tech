@@ -1,5 +1,5 @@
 ---
-name: Esquenta TDC & SouJava - Jornada do Dev Java na Era da IA
+name: Esquenta TDC & SouJava - Jornada do Dev Java na Era da IA (2024)
 slug: esquenta-tdc-soujava-jornada-do-dev-java-na-era-da-ia-2024
 status: confirmed
 startDate: "2024-10-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Esquenta TDC & SouJava - Jornada do Dev Java na Era da IA acontece em 22 de outubro de 2024, em Brasília, DF. O formato é presencial.
 

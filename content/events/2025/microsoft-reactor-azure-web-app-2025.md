@@ -1,5 +1,5 @@
 ---
-name: "Microsoft Reactor: Azure Web App"
+name: "Microsoft Reactor: Azure Web App (2025)"
 slug: microsoft-reactor-azure-web-app-2025
 status: confirmed
 startDate: "2025-04-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Reactor: Azure Web App acontece em 1 de abril de 2025. O formato é online.
 

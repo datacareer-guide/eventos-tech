@@ -1,5 +1,5 @@
 ---
-name: Criando aplicações com o Azure AI Agent Service
+name: Criando aplicações com o Azure AI Agent Service (2025)
 slug: criando-aplicacoes-com-o-azure-ai-agent-service-2025
 status: confirmed
 startDate: "2025-06-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Criando aplicações com o Azure AI Agent Service acontece em 9 de junho de 2025. O formato é online.
 

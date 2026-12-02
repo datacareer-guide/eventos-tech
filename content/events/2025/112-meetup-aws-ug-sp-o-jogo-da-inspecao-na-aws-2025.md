@@ -1,5 +1,5 @@
 ---
-name: 112º Meetup AWS UG SP - O Jogo da Inspeção na AWS
+name: 112º Meetup AWS UG SP - O Jogo da Inspeção na AWS (2025)
 slug: 112-meetup-aws-ug-sp-o-jogo-da-inspecao-na-aws-2025
 status: confirmed
 startDate: "2025-01-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 112º Meetup AWS UG SP - O Jogo da Inspeção na AWS acontece em 29 de janeiro de 2025, em São Paulo, SP. O formato é presencial.
 

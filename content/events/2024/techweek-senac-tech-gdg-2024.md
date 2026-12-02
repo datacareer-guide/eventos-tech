@@ -1,5 +1,5 @@
 ---
-name: TechWeek Senac Tech & GDG
+name: TechWeek Senac Tech & GDG (2024)
 slug: techweek-senac-tech-gdg-2024
 status: confirmed
 startDate: "2024-08-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TechWeek Senac Tech & GDG acontece em 8 de agosto de 2024, em Porto Alegre, RS. O formato é presencial.
 

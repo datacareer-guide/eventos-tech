@@ -1,5 +1,5 @@
 ---
-name: Campus Party Brasil
+name: Campus Party Brasil (2022)
 slug: campus-party-brasil-2022
 status: confirmed
 startDate: "2022-11-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Campus Party Brasil acontece em 11 a 15 de novembro de 2022, em São Paulo, SP. O formato é presencial.
 

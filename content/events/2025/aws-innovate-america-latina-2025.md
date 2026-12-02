@@ -1,5 +1,5 @@
 ---
-name: AWS Innovate América Latina
+name: AWS Innovate América Latina (2025)
 slug: aws-innovate-america-latina-2025
 status: confirmed
 startDate: "2025-04-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Innovate América Latina acontece em 8 de abril de 2025. O formato é online.
 

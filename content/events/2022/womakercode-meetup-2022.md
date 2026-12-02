@@ -1,5 +1,5 @@
 ---
-name: WomakerCode Meetup
+name: WomakerCode Meetup (2022)
 slug: womakercode-meetup-2022
 status: confirmed
 startDate: "2022-10-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 WomakerCode Meetup acontece em 13 de outubro de 2022. O formato é online.
 

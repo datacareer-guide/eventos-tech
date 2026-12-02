@@ -1,5 +1,5 @@
 ---
-name: LINUXtips.local - Belém
+name: LINUXtips.local - Belém (2024)
 slug: linuxtips-local-belem-2024
 status: confirmed
 startDate: "2024-12-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 LINUXtips.local - Belém acontece em 10 de dezembro de 2024, em Belém, PA. O formato é presencial.
 

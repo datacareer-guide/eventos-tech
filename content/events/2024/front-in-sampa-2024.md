@@ -1,5 +1,5 @@
 ---
-name: Front in Sampa
+name: Front in Sampa (2024)
 slug: front-in-sampa-2024
 status: confirmed
 startDate: "2024-10-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Front in Sampa acontece em 19 de outubro de 2024, em São Paulo, SP. O formato é híbrido.
 

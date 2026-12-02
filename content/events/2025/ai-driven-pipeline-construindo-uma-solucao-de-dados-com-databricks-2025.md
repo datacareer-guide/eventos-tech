@@ -1,5 +1,5 @@
 ---
-name: "AI-Driven Pipeline: Construindo uma Solução de Dados com Databricks, GenAI e RAG"
+name: "AI-Driven Pipeline: Construindo uma Solução de Dados com Databricks, GenAI e RAG (2025)"
 slug: ai-driven-pipeline-construindo-uma-solucao-de-dados-com-databricks-2025
 status: confirmed
 startDate: "2025-02-06"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AI-Driven Pipeline: Construindo uma Solução de Dados com Databricks, GenAI e RAG acontece em 6 de fevereiro de 2025, em Brasilia, DF. O formato é presencial.
 

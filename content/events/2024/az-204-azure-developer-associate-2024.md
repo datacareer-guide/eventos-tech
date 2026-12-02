@@ -1,5 +1,5 @@
 ---
-name: "AZ-204: Azure Developer Associate"
+name: "AZ-204: Azure Developer Associate (2024)"
 slug: az-204-azure-developer-associate-2024
 status: confirmed
 startDate: "2024-12-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AZ-204: Azure Developer Associate acontece em 12 de dezembro de 2024. O formato é online.
 

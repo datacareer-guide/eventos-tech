@@ -1,5 +1,5 @@
 ---
-name: Microsoft AI Tour
+name: Microsoft AI Tour (2024)
 slug: microsoft-ai-tour-2024
 status: confirmed
 startDate: "2024-03-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft AI Tour acontece em 21 de março de 2024, em São Paulo, SP. O formato é presencial.
 

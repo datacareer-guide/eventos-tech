@@ -1,5 +1,5 @@
 ---
-name: GDG Build with AI SJC - Período da manhã
+name: GDG Build with AI SJC - Período da manhã (2024)
 slug: gdg-build-with-ai-sjc-periodo-da-manha-2024
 status: confirmed
 startDate: "2024-05-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDG Build with AI SJC - Período da manhã acontece em 11 de maio de 2024, em São José dos Campos, SP. O formato é presencial.
 

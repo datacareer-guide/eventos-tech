@@ -1,5 +1,5 @@
 ---
-name: "Agentes Autônomos, Copilot e IA: o que vem de novo e como me preparar?"
+name: "Agentes Autônomos, Copilot e IA: o que vem de novo e como me preparar? (2025)"
 slug: agentes-autonomos-copilot-e-ia-o-que-vem-de-novo-e-como-me-preparar-2025
 status: confirmed
 startDate: "2025-01-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Agentes Autônomos, Copilot e IA: o que vem de novo e como me preparar? acontece em 21 de janeiro de 2025. O formato é online.
 

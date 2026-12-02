@@ -1,5 +1,5 @@
 ---
-name: Colaboração e implantação com o GitHub Copilot
+name: Colaboração e implantação com o GitHub Copilot (2025)
 slug: colaboracao-e-implantacao-com-o-github-copilot-2025
 status: confirmed
 startDate: "2025-02-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Colaboração e implantação com o GitHub Copilot acontece em 13 de fevereiro de 2025. O formato é online.
 

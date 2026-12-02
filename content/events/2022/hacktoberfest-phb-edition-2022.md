@@ -1,5 +1,5 @@
 ---
-name: Hacktoberfest PHB Edition
+name: Hacktoberfest PHB Edition (2022)
 slug: hacktoberfest-phb-edition-2022
 status: confirmed
 startDate: "2022-10-22"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hacktoberfest PHB Edition acontece em 22 de outubro de 2022, em Parnaíba, PI. O formato é presencial.
 

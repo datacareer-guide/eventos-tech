@@ -1,5 +1,5 @@
 ---
-name: TDC SP
+name: TDC SP (2025)
 slug: tdc-sp-2025
 status: confirmed
 startDate: "2025-09-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 TDC SP acontece em 17 a 19 de setembro de 2025, em São Paulo, SP. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: GDGirls talks de fim de ano [presencial]
+name: GDGirls talks de fim de ano [presencial] (2026)
 slug: gdgirls-talks-de-fim-de-ano-presencial-2026
 status: confirmed
 startDate: "2026-11-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDGirls talks de fim de ano [presencial] acontece em 28 de novembro de 2026, em Porto Alegre, RS. O formato é presencial.
 

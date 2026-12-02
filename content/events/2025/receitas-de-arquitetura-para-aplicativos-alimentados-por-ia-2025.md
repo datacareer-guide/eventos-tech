@@ -1,5 +1,5 @@
 ---
-name: Receitas de arquitetura para aplicativos alimentados por IA
+name: Receitas de arquitetura para aplicativos alimentados por IA (2025)
 slug: receitas-de-arquitetura-para-aplicativos-alimentados-por-ia-2025
 status: confirmed
 startDate: "2025-03-17"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Receitas de arquitetura para aplicativos alimentados por IA acontece em 17 de março de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "Construindo IA em Escala: da Engenharia ao Impacto no Cliente"
+name: "Construindo IA em Escala: da Engenharia ao Impacto no Cliente (2026)"
 slug: construindo-ia-em-escala-da-engenharia-ao-impacto-no-cliente-2026
 status: confirmed
 startDate: "2026-12-03T11:30:00Z"
@@ -16,12 +16,12 @@ price: null
 links:
   - title: Página do evento
     url: https://lu.ma/gb0prlff
-  - title: "Instagram"
-    url: "https://instagram.com/womakersgram"
-  - title: "LinkedIn"
-    url: "https://linkedin.com/company/womakerscode"
-  - title: "YouTube"
-    url: "https://youtube.com/@womakerscode"
+  - title: Instagram
+    url: https://instagram.com/womakersgram
+  - title: LinkedIn
+    url: https://linkedin.com/company/womakerscode
+  - title: YouTube
+    url: https://youtube.com/@womakerscode
 tickets:
   url: https://lu.ma/gb0prlff
   available: false
@@ -29,14 +29,15 @@ c4p: null
 categories:
   - ai
 image:
-  src: "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=640,height=320/event-social/eb/81d65f3e-cc72-419d-aba8-e47b179d38cb.png"
-  alt: "Capa do evento Construindo IA em Escala"
+  src: https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=640,height=320/event-social/eb/81d65f3e-cc72-419d-aba8-e47b179d38cb.png
+  alt: Capa do evento Construindo IA em Escala
 sources:
   - provider: lu.ma
     url: https://lu.ma/gb0prlff
     fetchedAt: "2026-12-02T01:24:42.577Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Construindo IA em Escala: da Engenharia ao Impacto no Cliente acontece em 3 de dezembro de 2026, em São Paulo, SP, no Cubo Itaú. O formato é presencial.
 

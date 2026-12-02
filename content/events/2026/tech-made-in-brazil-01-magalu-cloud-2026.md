@@ -1,5 +1,5 @@
 ---
-name: "Tech Made in Brazil #01 - Magalu Cloud"
+name: "Tech Made in Brazil #01 - Magalu Cloud (2026)"
 slug: tech-made-in-brazil-01-magalu-cloud-2026
 status: confirmed
 startDate: "2026-04-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Tech Made in Brazil #01 - Magalu Cloud acontece em 29 de abril de 2026, em São Paulo, SP. O formato é presencial.
 

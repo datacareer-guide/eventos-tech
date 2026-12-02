@@ -1,5 +1,5 @@
 ---
-name: GTS e GTER
+name: GTS e GTER (2025)
 slug: gts-e-gter-2025
 status: confirmed
 startDate: "2025-12-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GTS e GTER acontece em 15 a 16 de dezembro de 2025, em São Paulo, SP. O formato é presencial.
 

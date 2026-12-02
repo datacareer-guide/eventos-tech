@@ -1,5 +1,5 @@
 ---
-name: Como conquistar minha independência financeira como Analista de Dados?
+name: Como conquistar minha independência financeira como Analista de Dados? (2025)
 slug: como-conquistar-minha-independencia-financeira-como-analista-de-dados-2025
 status: confirmed
 startDate: "2025-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Como conquistar minha independência financeira como Analista de Dados? acontece em 11 de março de 2025. O formato é online.
 

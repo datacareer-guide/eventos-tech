@@ -1,5 +1,5 @@
 ---
-name: Segurança em Ambientes Híbridos com Azure Arc e Copilot for Security
+name: Segurança em Ambientes Híbridos com Azure Arc e Copilot for Security (2025)
 slug: seguranca-em-ambientes-hibridos-com-azure-arc-e-copilot-for-security-2025
 status: confirmed
 startDate: "2025-02-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Segurança em Ambientes Híbridos com Azure Arc e Copilot for Security acontece em 21 de fevereiro de 2025. O formato é online.
 

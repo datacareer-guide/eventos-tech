@@ -1,5 +1,5 @@
 ---
-name: Introdução ao Azure IoT Operations
+name: Introdução ao Azure IoT Operations (2025)
 slug: introducao-ao-azure-iot-operations-2025
 status: confirmed
 startDate: "2025-01-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Introdução ao Azure IoT Operations acontece em 29 de janeiro de 2025. O formato é online.
 

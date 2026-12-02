@@ -1,5 +1,5 @@
 ---
-name: "Beer for Devs: Agro é TECH"
+name: "Beer for Devs: Agro é TECH (2024)"
 slug: beer-for-devs-agro-e-tech-2024
 status: confirmed
 startDate: "2024-11-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Beer for Devs: Agro é TECH acontece em 12 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

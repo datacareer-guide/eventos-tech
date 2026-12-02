@@ -1,5 +1,5 @@
 ---
-name: Guia Anonima Conference
+name: Guia Anonima Conference (2024)
 slug: guia-anonima-conference-2024
 status: confirmed
 startDate: "2024-07-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Guia Anonima Conference acontece em 27 de julho de 2024. O formato é online.
 

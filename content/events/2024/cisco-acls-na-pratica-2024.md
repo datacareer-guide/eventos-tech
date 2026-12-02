@@ -1,5 +1,5 @@
 ---
-name: Cisco ACLs na prática
+name: Cisco ACLs na prática (2024)
 slug: cisco-acls-na-pratica-2024
 status: confirmed
 startDate: "2024-06-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Cisco ACLs na prática acontece em 9 de junho de 2024. O formato é online.
 

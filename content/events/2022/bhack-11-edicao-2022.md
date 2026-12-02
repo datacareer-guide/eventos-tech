@@ -1,5 +1,5 @@
 ---
-name: BHack - 11ª Edição
+name: BHack - 11ª Edição (2022)
 slug: bhack-11-edicao-2022
 status: confirmed
 startDate: "2022-11-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 BHack - 11ª Edição acontece em 26 a 27 de novembro de 2022, em Belo Horizonte, MG. O formato é presencial.
 

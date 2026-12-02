@@ -1,5 +1,5 @@
 ---
-name: DevOps Days Recife
+name: DevOps Days Recife (2022)
 slug: devops-days-recife-2022
 status: confirmed
 startDate: "2022-12-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOps Days Recife acontece em 10 de dezembro de 2022, em Recife, PE. O formato é presencial.
 

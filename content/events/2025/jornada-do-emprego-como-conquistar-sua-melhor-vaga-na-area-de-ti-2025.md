@@ -1,5 +1,5 @@
 ---
-name: "Jornada do Emprego: como conquistar sua melhor vaga na área de TI"
+name: "Jornada do Emprego: como conquistar sua melhor vaga na área de TI (2025)"
 slug: jornada-do-emprego-como-conquistar-sua-melhor-vaga-na-area-de-ti-2025
 status: confirmed
 startDate: "2025-10-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Jornada do Emprego: como conquistar sua melhor vaga na área de TI acontece em 4 de outubro de 2025. O formato é online.
 

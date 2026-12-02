@@ -1,5 +1,5 @@
 ---
-name: Bits&Bytes Unicarioca - Estrutura de Controle - Tipos de Dados - Operadores - Técnicas de Programação
+name: Bits&Bytes Unicarioca - Estrutura de Controle - Tipos de Dados - Operadores - Técnicas de Programação (2024)
 slug: bits-bytes-unicarioca-estrutura-de-controle-tipos-de-dados-operadores-2024
 status: confirmed
 startDate: "2024-05-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 Bits&Bytes Unicarioca - Estrutura de Controle - Tipos de Dados - Operadores - Técnicas de Programação acontece em 4 a 18 de maio de 2024. O formato é online.

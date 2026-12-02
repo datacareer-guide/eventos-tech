@@ -1,5 +1,5 @@
 ---
-name: "Microsoft Reactor - Escola Livre de IA: Machine Learning na era da IA"
+name: "Microsoft Reactor - Escola Livre de IA: Machine Learning na era da IA (2025)"
 slug: microsoft-reactor-escola-livre-de-ia-machine-learning-na-era-da-ia-2025
 status: confirmed
 startDate: "2025-08-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Reactor - Escola Livre de IA: Machine Learning na era da IA acontece em 27 de agosto de 2025. O formato é online.
 

@@ -1,5 +1,5 @@
 ---
-name: "Roda de Conversa Online: Nuvem, Carreira e Certificações AWS"
+name: "Roda de Conversa Online: Nuvem, Carreira e Certificações AWS (2026)"
 slug: roda-de-conversa-online-nuvem-carreira-e-certificacoes-aws-2026
 status: confirmed
 startDate: "2026-12-12"
@@ -30,6 +30,7 @@ sources:
     fetchedAt: "2026-12-02T04:37:10.354Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Roda de Conversa Online: Nuvem, Carreira e Certificações AWS acontece em 12 de dezembro de 2026. O formato é online.
 

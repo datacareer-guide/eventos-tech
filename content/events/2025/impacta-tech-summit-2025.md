@@ -1,5 +1,5 @@
 ---
-name: Impacta Tech Summit
+name: Impacta Tech Summit (2025)
 slug: impacta-tech-summit-2025
 status: confirmed
 startDate: "2025-05-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Impacta Tech Summit acontece em 14 a 19 de maio de 2025. O formato é online.
 

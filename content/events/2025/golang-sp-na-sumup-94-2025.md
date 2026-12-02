@@ -1,5 +1,5 @@
 ---
-name: "Golang SP na SumUp - #94"
+name: "Golang SP na SumUp - #94 (2025)"
 slug: golang-sp-na-sumup-94-2025
 status: confirmed
 startDate: "2025-03-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Golang SP na SumUp - #94 acontece em 26 de março de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Direito Digital, Tecnologia e Proteção de Dados
+name: Direito Digital, Tecnologia e Proteção de Dados (2023)
 slug: direito-digital-tecnologia-e-protecao-de-dados-2023
 status: confirmed
 startDate: "2023-06-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Direito Digital, Tecnologia e Proteção de Dados acontece em 15 a 16 de junho de 2023, em São Paulo, SP. O formato é presencial.
 

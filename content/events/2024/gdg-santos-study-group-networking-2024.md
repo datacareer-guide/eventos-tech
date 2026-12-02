@@ -1,5 +1,5 @@
 ---
-name: GDG SANTOS - Study Group & Networking
+name: GDG SANTOS - Study Group & Networking (2024)
 slug: gdg-santos-study-group-networking-2024
 status: confirmed
 startDate: "2024-05-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GDG SANTOS - Study Group & Networking acontece em 7 de maio de 2024. O formato é online.
 

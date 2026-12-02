@@ -1,5 +1,5 @@
 ---
-name: "Microsoft Reactor: AI Agents Hackathon Kickoff"
+name: "Microsoft Reactor: AI Agents Hackathon Kickoff (2025)"
 slug: microsoft-reactor-ai-agents-hackathon-kickoff-2025
 status: confirmed
 startDate: "2025-04-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft Reactor: AI Agents Hackathon Kickoff acontece em 8 de abril de 2025. O formato é online.
 

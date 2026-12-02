@@ -1,5 +1,5 @@
 ---
-name: "Ciência de Dados Aplicada à Múltiplos Setores | Nubank DS & ML Meetup #93"
+name: "Ciência de Dados Aplicada à Múltiplos Setores | Nubank DS & ML Meetup #93 (2024)"
 slug: ciencia-de-dados-aplicada-a-multiplos-setores-nubank-ds-ml-meetup-93-2024
 status: confirmed
 startDate: "2024-10-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Ciência de Dados Aplicada à Múltiplos Setores | Nubank DS & ML Meetup #93 acontece em 29 de outubro de 2024. O formato é online.
 

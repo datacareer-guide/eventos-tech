@@ -1,5 +1,5 @@
 ---
-name: DevPR Conf - Especial 10 anos
+name: DevPR Conf - Especial 10 anos (2025)
 slug: devpr-conf-especial-10-anos-2025
 status: confirmed
 startDate: "2025-09-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR Conf - Especial 10 anos acontece em 13 de setembro de 2025, em Maringá, PR. O formato é presencial.
 

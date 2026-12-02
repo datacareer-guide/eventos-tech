@@ -1,5 +1,5 @@
 ---
-name: HackTown
+name: HackTown (2025)
 slug: hacktown-2025
 status: confirmed
 startDate: "2025-07-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 HackTown acontece em 31 de julho de 2025, em Santa Rita Do Sapucaí, MG. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: "Platform Talks #01 - Mercado Livre"
+name: "Platform Talks #01 - Mercado Livre (2024)"
 slug: platform-talks-01-mercado-livre-2024
 status: confirmed
 startDate: "2024-12-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Platform Talks #01 - Mercado Livre acontece em 5 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

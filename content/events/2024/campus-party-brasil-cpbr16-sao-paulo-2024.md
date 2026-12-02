@@ -1,5 +1,5 @@
 ---
-name: Campus Party Brasil - CPBR16 - São Paulo
+name: Campus Party Brasil - CPBR16 - São Paulo (2024)
 slug: campus-party-brasil-cpbr16-sao-paulo-2024
 status: confirmed
 startDate: "2024-07-09"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Campus Party Brasil - CPBR16 - São Paulo acontece em 9 a 14 de julho de 2024, em São Paulo, SP. O formato é híbrido.
 

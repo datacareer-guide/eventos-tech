@@ -1,5 +1,5 @@
 ---
-name: "Thasfin #11 | ALURA + FIAP"
+name: "Thasfin #11 | ALURA + FIAP (2023)"
 slug: thasfin-11-alura-fiap-2023
 status: confirmed
 startDate: "2023-10-31"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Thasfin #11 | ALURA + FIAP acontece em 31 de outubro de 2023, em São Paulo, SP. O formato é presencial.
 

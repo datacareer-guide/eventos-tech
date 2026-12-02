@@ -1,5 +1,5 @@
 ---
-name: Oracle Kube Connect
+name: Oracle Kube Connect (2024)
 slug: oracle-kube-connect-2024
 status: confirmed
 startDate: "2024-11-21"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Oracle Kube Connect acontece em 21 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 

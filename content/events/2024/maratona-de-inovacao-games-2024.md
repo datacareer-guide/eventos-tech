@@ -1,5 +1,5 @@
 ---
-name: Maratona de Inovação - Games
+name: Maratona de Inovação - Games (2024)
 slug: maratona-de-inovacao-games-2024
 status: confirmed
 startDate: "2024-08-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Maratona de Inovação - Games acontece em 1 a 3 de agosto de 2024, em Maceió, AL. O formato é presencial.
 

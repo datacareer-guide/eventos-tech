@@ -1,5 +1,5 @@
 ---
-name: Staff+ Conference_BR
+name: Staff+ Conference_BR (2024)
 slug: staff-conference-br-2024
 status: confirmed
 startDate: "2024-10-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Staff+ Conference_BR acontece em 3 a 4 de outubro de 2024. O formato é online.
 

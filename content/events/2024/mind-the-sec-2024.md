@@ -1,5 +1,5 @@
 ---
-name: Mind The Sec
+name: Mind The Sec (2024)
 slug: mind-the-sec-2024
 status: confirmed
 startDate: "2024-09-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mind The Sec acontece em 17 a 19 de setembro de 2024, em São Paulo, SP. O formato é presencial.
 

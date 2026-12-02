@@ -1,5 +1,5 @@
 ---
-name: Construindo produtos com IA Generativa
+name: Construindo produtos com IA Generativa (2025)
 slug: construindo-produtos-com-ia-generativa-2025
 status: confirmed
 startDate: "2025-08-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Construindo produtos com IA Generativa acontece em 6 de agosto de 2025, em Brasília, DF. O formato é presencial.
 

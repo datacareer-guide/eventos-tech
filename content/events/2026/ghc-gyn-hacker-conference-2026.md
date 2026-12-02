@@ -1,5 +1,5 @@
 ---
-name: GHC - GYN Hacker Conference
+name: GHC - GYN Hacker Conference (2026)
 slug: ghc-gyn-hacker-conference-2026
 status: confirmed
 startDate: "2026-04-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GHC - GYN Hacker Conference acontece em 18 de abril de 2026, em Goiânia, GO. O formato é presencial.
 

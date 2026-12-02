@@ -1,5 +1,5 @@
 ---
-name: Snowflake World Tour São Paulo
+name: Snowflake World Tour São Paulo (2026)
 slug: snowflake-world-tour-sao-paulo-2026
 status: confirmed
 startDate: "2026-10-07"
@@ -28,6 +28,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Snowflake World Tour São Paulo acontece em 7 de outubro de 2026, em São Paulo, SP. O formato é presencial.
 

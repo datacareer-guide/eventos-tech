@@ -1,5 +1,5 @@
 ---
-name: "Leading Tech Sessions: Como Criar e Gerir uma Estratégia de Produto na Prática"
+name: "Leading Tech Sessions: Como Criar e Gerir uma Estratégia de Produto na Prática (2025)"
 slug: leading-tech-sessions-como-criar-e-gerir-uma-estrategia-de-produto-na-2025
 status: confirmed
 startDate: "2025-08-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Leading Tech Sessions: Como Criar e Gerir uma Estratégia de Produto na Prática acontece em 1 de agosto de 2025. O formato é online.
 

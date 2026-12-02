@@ -1,5 +1,5 @@
 ---
-name: Expoinovação
+name: Expoinovação (2025)
 slug: expoinovacao-2025
 status: confirmed
 startDate: "2025-09-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Expoinovação acontece em 17 a 18 de setembro de 2025, em Joinville, SC. O formato é presencial.
 

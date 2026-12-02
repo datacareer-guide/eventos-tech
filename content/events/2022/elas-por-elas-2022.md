@@ -1,5 +1,5 @@
 ---
-name: Elas por Elas
+name: Elas por Elas (2022)
 slug: elas-por-elas-2022
 status: confirmed
 startDate: "2022-10-08"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Elas por Elas acontece em 8 de outubro de 2022, em Santos, SP. O formato é presencial.
 

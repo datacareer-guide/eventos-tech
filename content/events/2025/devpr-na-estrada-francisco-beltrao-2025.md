@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Francisco Beltrão"
+name: "DevPR na Estrada: Francisco Beltrão (2025)"
 slug: devpr-na-estrada-francisco-beltrao-2025
 status: confirmed
 startDate: "2025-03-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Francisco Beltrão acontece em 12 de março de 2025, em Francisco Beltrão, PR. O formato é presencial.
 

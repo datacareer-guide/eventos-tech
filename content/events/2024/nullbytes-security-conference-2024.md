@@ -1,5 +1,5 @@
 ---
-name: NullBytes Security Conference
+name: NullBytes Security Conference (2024)
 slug: nullbytes-security-conference-2024
 status: confirmed
 startDate: "2024-11-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 NullBytes Security Conference acontece em 30 de novembro de 2024, em Salvador, BA. O formato é presencial.
 

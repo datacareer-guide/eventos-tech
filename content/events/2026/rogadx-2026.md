@@ -1,5 +1,5 @@
 ---
-name: RogaDX
+name: RogaDX (2026)
 slug: rogadx-2026
 status: confirmed
 startDate: "2026-08-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 RogaDX acontece em 14 a 15 de agosto de 2026, em Maceió, AL. O formato é presencial.
 

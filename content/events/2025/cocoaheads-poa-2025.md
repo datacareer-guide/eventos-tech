@@ -1,5 +1,5 @@
 ---
-name: CocoaHeads POA
+name: CocoaHeads POA (2025)
 slug: cocoaheads-poa-2025
 status: confirmed
 startDate: "2025-12-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 CocoaHeads POA acontece em 18 de dezembro de 2025, em Porto Alegre, RS. O formato é presencial.
 

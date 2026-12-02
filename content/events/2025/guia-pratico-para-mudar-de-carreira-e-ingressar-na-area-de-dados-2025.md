@@ -1,5 +1,5 @@
 ---
-name: Guia prático para mudar de carreira e ingressar na área de dados
+name: Guia prático para mudar de carreira e ingressar na área de dados (2025)
 slug: guia-pratico-para-mudar-de-carreira-e-ingressar-na-area-de-dados-2025
 status: confirmed
 startDate: "2025-02-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Guia prático para mudar de carreira e ingressar na área de dados acontece em 19 de fevereiro de 2025, em São Paulo, SP. O formato é presencial.
 

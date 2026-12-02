@@ -1,5 +1,5 @@
 ---
-name: AWS Summit São Paulo
+name: AWS Summit São Paulo (2025)
 slug: aws-summit-sao-paulo-2025
 status: confirmed
 startDate: "2025-08-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Summit São Paulo acontece em 13 de agosto de 2025, em São Paulo, SP. O formato é presencial.
 

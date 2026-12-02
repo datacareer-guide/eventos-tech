@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Natal
+name: DevOpsDays Natal (2024)
 slug: devopsdays-natal-2024
 status: confirmed
 startDate: "2024-11-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Natal acontece em 23 de novembro de 2024, em Natal, RN. O formato é presencial.
 

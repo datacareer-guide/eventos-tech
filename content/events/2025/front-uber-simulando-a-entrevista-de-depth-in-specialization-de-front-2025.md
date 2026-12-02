@@ -1,5 +1,5 @@
 ---
-name: "[Front @ Uber] Simulando a entrevista de Depth in Specialization de front-end"
+name: "[Front @ Uber] Simulando a entrevista de Depth in Specialization de front-end (2025)"
 slug: front-uber-simulando-a-entrevista-de-depth-in-specialization-de-front-2025
 status: confirmed
 startDate: "2025-02-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 [Front @ Uber] Simulando a entrevista de Depth in Specialization de front-end acontece em 4 de fevereiro de 2025. O formato é online.
 

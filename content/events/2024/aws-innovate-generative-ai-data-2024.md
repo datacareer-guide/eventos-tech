@@ -1,5 +1,5 @@
 ---
-name: AWS Innovate Generative AI + Data
+name: AWS Innovate Generative AI + Data (2024)
 slug: aws-innovate-generative-ai-data-2024
 status: confirmed
 startDate: "2024-04-23"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Innovate Generative AI + Data acontece em 23 a 24 de abril de 2024. O formato é online.
 

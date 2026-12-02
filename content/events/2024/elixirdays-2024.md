@@ -1,5 +1,5 @@
 ---
-name: ElixirDays
+name: ElixirDays (2024)
 slug: elixirdays-2024
 status: confirmed
 startDate: "2024-05-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 ElixirDays acontece em 25 a 26 de maio de 2024, em São Paulo, SP. O formato é presencial.
 

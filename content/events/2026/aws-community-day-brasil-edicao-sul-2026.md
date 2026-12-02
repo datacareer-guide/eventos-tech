@@ -1,5 +1,5 @@
 ---
-name: AWS Community Day Brasil — Edição Sul
+name: AWS Community Day Brasil — Edição Sul (2026)
 slug: aws-community-day-brasil-edicao-sul-2026
 status: confirmed
 startDate: "2026-09-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 AWS Community Day Brasil — Edição Sul acontece em 19 de setembro de 2026, em Curitiba, PR. O formato é presencial.
 

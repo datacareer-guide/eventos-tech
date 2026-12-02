@@ -1,5 +1,5 @@
 ---
-name: Mulher Tech Sim Senhor
+name: Mulher Tech Sim Senhor (2026)
 slug: mulher-tech-sim-senhor-2026
 status: confirmed
 startDate: "2026-08-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mulher Tech Sim Senhor acontece em 1 de agosto de 2026, em João Pessoa, PB. O formato é presencial.
 

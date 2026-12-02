@@ -1,5 +1,5 @@
 ---
-name: SecOps Summit
+name: SecOps Summit (2024)
 slug: secops-summit-2024
 status: confirmed
 startDate: "2024-03-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 SecOps Summit acontece em 7 a 9 de março de 2024, em Porto Alegre, RS. O formato é presencial.
 

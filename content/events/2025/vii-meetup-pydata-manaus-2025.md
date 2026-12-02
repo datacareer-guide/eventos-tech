@@ -1,5 +1,5 @@
 ---
-name: VII Meetup PyData Manaus
+name: VII Meetup PyData Manaus (2025)
 slug: vii-meetup-pydata-manaus-2025
 status: confirmed
 startDate: "2025-02-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 VII Meetup PyData Manaus acontece em 1 de fevereiro de 2025, em Manaus, AM. O formato é presencial.
 

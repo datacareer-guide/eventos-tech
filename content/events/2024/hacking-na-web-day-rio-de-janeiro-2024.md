@@ -1,5 +1,5 @@
 ---
-name: Hacking na Web Day Rio de Janeiro
+name: Hacking na Web Day Rio de Janeiro (2024)
 slug: hacking-na-web-day-rio-de-janeiro-2024
 status: confirmed
 startDate: "2024-06-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Hacking na Web Day Rio de Janeiro acontece em 15 de junho de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Platform Days v2025.1
+name: Platform Days v2025.1 (2025)
 slug: platform-days-v2025-1-2025
 status: confirmed
 startDate: "2025-04-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Platform Days v2025.1 acontece em 16 de abril de 2025, em São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: RecrutaTech 9ª edição
+name: RecrutaTech 9ª edição (2026)
 slug: recrutatech-9-edicao-2026
 status: confirmed
 startDate: "2026-09-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 RecrutaTech 9ª edição acontece em 20 de setembro de 2026, em Curitiba, PR. O formato é presencial.
 

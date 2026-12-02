@@ -1,5 +1,5 @@
 ---
-name: Meetup Automação RPA - BotCity
+name: Meetup Automação RPA - BotCity (2024)
 slug: meetup-automacao-rpa-botcity-2024
 status: confirmed
 startDate: "2024-07-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Automação RPA - BotCity acontece em 18 de julho de 2024, em São Paulo, SP. O formato é presencial.
 

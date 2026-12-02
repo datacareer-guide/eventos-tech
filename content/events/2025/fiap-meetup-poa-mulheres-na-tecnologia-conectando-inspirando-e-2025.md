@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup POA - Mulheres na Tecnologia: Conectando, Inspirando e Transformando"
+name: "FIAP Meetup POA - Mulheres na Tecnologia: Conectando, Inspirando e Transformando (2025)"
 slug: fiap-meetup-poa-mulheres-na-tecnologia-conectando-inspirando-e-2025
 status: confirmed
 startDate: "2025-04-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup POA - Mulheres na Tecnologia: Conectando, Inspirando e Transformando acontece em 10 de abril de 2025, em Porto Alegre, RS. O formato é presencial.
 

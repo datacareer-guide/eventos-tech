@@ -1,5 +1,5 @@
 ---
-name: GitTogether Fortaleza
+name: GitTogether Fortaleza (2025)
 slug: gittogether-fortaleza-2025
 status: confirmed
 startDate: "2025-05-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitTogether Fortaleza acontece em 17 de maio de 2025, em Fortaleza, CE. O formato é presencial.
 

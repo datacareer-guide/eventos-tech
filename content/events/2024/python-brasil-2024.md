@@ -1,5 +1,5 @@
 ---
-name: Python Brasil
+name: Python Brasil (2024)
 slug: python-brasil-2024
 status: confirmed
 startDate: "2024-10-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Python Brasil acontece em 16 a 21 de outubro de 2024, em Rio de Janeiro, RJ. O formato é híbrido.
 

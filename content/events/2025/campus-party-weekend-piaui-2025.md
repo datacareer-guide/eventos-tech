@@ -1,5 +1,5 @@
 ---
-name: Campus Party Weekend Piauí
+name: Campus Party Weekend Piauí (2025)
 slug: campus-party-weekend-piaui-2025
 status: confirmed
 startDate: "2025-10-10"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Campus Party Weekend Piauí acontece em 10 a 12 de outubro de 2025, em Teresina, PI. O formato é presencial.
 

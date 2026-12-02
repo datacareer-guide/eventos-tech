@@ -1,5 +1,5 @@
 ---
-name: 17.º Bitdevs
+name: 17.º Bitdevs (2026)
 slug: 17-bitdevs-2026
 status: confirmed
 startDate: "2026-09-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 17.º Bitdevs acontece em 16 de setembro de 2026, em Porto Alegre, RS. O formato é presencial.
 

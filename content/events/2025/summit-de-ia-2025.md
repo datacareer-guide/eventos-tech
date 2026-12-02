@@ -1,5 +1,5 @@
 ---
-name: Summit de IA
+name: Summit de IA (2025)
 slug: summit-de-ia-2025
 status: confirmed
 startDate: "2025-06-05"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Summit de IA acontece em 5 de junho de 2025, em Joinvile, SC. O formato é presencial.
 

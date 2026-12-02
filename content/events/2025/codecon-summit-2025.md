@@ -1,5 +1,5 @@
 ---
-name: Codecon Summit
+name: Codecon Summit (2025)
 slug: codecon-summit-2025
 status: confirmed
 startDate: "2025-07-18"
@@ -29,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 
 Codecon Summit acontece em 18 a 19 de julho de 2025, em Curitiba, PR. O formato é presencial.

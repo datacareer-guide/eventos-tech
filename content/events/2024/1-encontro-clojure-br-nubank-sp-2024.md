@@ -1,5 +1,5 @@
 ---
-name: "#1 Encontro Clojure BR - Nubank/SP"
+name: "#1 Encontro Clojure BR - Nubank/SP (2024)"
 slug: 1-encontro-clojure-br-nubank-sp-2024
 status: confirmed
 startDate: "2024-12-13"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 #1 Encontro Clojure BR - Nubank/SP acontece em 13 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 

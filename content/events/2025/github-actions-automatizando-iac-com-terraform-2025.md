@@ -1,5 +1,5 @@
 ---
-name: "GitHub Actions: Automatizando IaC com Terraform"
+name: "GitHub Actions: Automatizando IaC com Terraform (2025)"
 slug: github-actions-automatizando-iac-com-terraform-2025
 status: confirmed
 startDate: "2025-06-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 GitHub Actions: Automatizando IaC com Terraform acontece em 3 de junho de 2025. O formato é online.
 

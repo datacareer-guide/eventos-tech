@@ -1,5 +1,5 @@
 ---
-name: "FIAP Meetup - IA na Hiperautomação: fundamentos, estratégias e aplicações"
+name: "FIAP Meetup - IA na Hiperautomação: fundamentos, estratégias e aplicações (2025)"
 slug: fiap-meetup-ia-na-hiperautomacao-fundamentos-estrategias-e-aplicacoes-2025
 status: confirmed
 startDate: "2025-02-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 FIAP Meetup - IA na Hiperautomação: fundamentos, estratégias e aplicações acontece em 3 de fevereiro de 2025. O formato é online.
 

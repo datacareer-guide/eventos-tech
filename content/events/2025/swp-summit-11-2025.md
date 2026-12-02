@@ -1,5 +1,5 @@
 ---
-name: "SWP Summit #11"
+name: "SWP Summit #11 (2025)"
 slug: swp-summit-11-2025
 status: confirmed
 startDate: "2025-11-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 SWP Summit #11 acontece em 28 de novembro de 2025, em Pelotas, RS. O formato é presencial.
 

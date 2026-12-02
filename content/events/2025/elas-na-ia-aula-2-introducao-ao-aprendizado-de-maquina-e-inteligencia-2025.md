@@ -1,5 +1,5 @@
 ---
-name: "Elas na IA: Aula 2: Introdução ao Aprendizado de Máquina e Inteligência Artificial"
+name: "Elas na IA: Aula 2: Introdução ao Aprendizado de Máquina e Inteligência Artificial (2025)"
 slug: elas-na-ia-aula-2-introducao-ao-aprendizado-de-maquina-e-inteligencia-2025
 status: confirmed
 startDate: "2025-05-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Elas na IA: Aula 2: Introdução ao Aprendizado de Máquina e Inteligência Artificial acontece em 26 de maio de 2025. O formato é online.
 

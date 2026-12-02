@@ -1,5 +1,5 @@
 ---
-name: Meetup SouJava de Junho
+name: Meetup SouJava de Junho (2025)
 slug: meetup-soujava-de-junho-2025
 status: confirmed
 startDate: "2025-06-16"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup SouJava de Junho acontece em 16 de junho de 2025, em São Paulo, SP. O formato é híbrido.
 

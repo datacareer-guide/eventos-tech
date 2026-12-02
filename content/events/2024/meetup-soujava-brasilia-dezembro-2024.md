@@ -1,5 +1,5 @@
 ---
-name: Meetup SouJava Brasília Dezembro
+name: Meetup SouJava Brasília Dezembro (2024)
 slug: meetup-soujava-brasilia-dezembro-2024
 status: confirmed
 startDate: "2024-12-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup SouJava Brasília Dezembro acontece em 3 de dezembro de 2024, em Brasília, DF. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: Kubernetes Birthday Brazil - 10 anos
+name: Kubernetes Birthday Brazil - 10 anos (2024)
 slug: kubernetes-birthday-brazil-10-anos-2024
 status: confirmed
 startDate: "2024-06-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Kubernetes Birthday Brazil - 10 anos acontece em 7 de junho de 2024. O formato é online.
 

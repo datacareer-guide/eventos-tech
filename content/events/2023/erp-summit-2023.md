@@ -1,5 +1,5 @@
 ---
-name: ERP Summit
+name: ERP Summit (2023)
 slug: erp-summit-2023
 status: confirmed
 startDate: "2023-04-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 ERP Summit acontece em 25 a 26 de abril de 2023, em São Paulo, SP. O formato é presencial.
 

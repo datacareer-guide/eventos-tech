@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Goiânia
+name: DevOpsDays Goiânia (2023)
 slug: devopsdays-goiania-2023
 status: confirmed
 startDate: "2023-03-03"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Goiânia acontece em 3 a 4 de março de 2023, em Goiânia, GO. O formato é híbrido.
 

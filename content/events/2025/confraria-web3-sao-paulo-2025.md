@@ -1,5 +1,5 @@
 ---
-name: Confraria Web3 - São Paulo
+name: Confraria Web3 - São Paulo (2025)
 slug: confraria-web3-sao-paulo-2025
 status: confirmed
 startDate: "2025-01-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Confraria Web3 - São Paulo acontece em 7 de janeiro de 2025, em São Paulo, SP. O formato é presencial.
 

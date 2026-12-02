@@ -1,5 +1,5 @@
 ---
-name: Futurecom Digital Week
+name: Futurecom Digital Week (2022)
 slug: futurecom-digital-week-2022
 status: confirmed
 startDate: "2022-10-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Futurecom Digital Week acontece em 18 a 20 de outubro de 2022, em São Paulo, SP. O formato é presencial.
 

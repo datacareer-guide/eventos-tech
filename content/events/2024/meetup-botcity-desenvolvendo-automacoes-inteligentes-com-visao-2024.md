@@ -1,5 +1,5 @@
 ---
-name: Meetup BotCity | Desenvolvendo automações inteligentes com visão computacional
+name: Meetup BotCity | Desenvolvendo automações inteligentes com visão computacional (2024)
 slug: meetup-botcity-desenvolvendo-automacoes-inteligentes-com-visao-2024
 status: confirmed
 startDate: "2024-10-29"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup BotCity | Desenvolvendo automações inteligentes com visão computacional acontece em 29 de outubro de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 

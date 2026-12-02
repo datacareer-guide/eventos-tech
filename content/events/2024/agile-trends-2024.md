@@ -1,5 +1,5 @@
 ---
-name: Agile Trends
+name: Agile Trends (2024)
 slug: agile-trends-2024
 status: confirmed
 startDate: "2024-03-04"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Agile Trends acontece em 4 a 7 de março de 2024, em São Paulo, SP. O formato é presencial.
 

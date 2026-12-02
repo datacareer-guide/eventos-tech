@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Porto Alegre
+name: DevOpsDays Porto Alegre (2024)
 slug: devopsdays-porto-alegre-2024
 status: confirmed
 startDate: "2024-11-30"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Porto Alegre acontece em 30 de novembro de 2024, em Porto Alegre, RS. O formato é presencial.
 

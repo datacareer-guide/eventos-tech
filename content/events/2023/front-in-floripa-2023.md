@@ -1,5 +1,5 @@
 ---
-name: Front in Floripa
+name: Front in Floripa (2023)
 slug: front-in-floripa-2023
 status: confirmed
 startDate: "2023-11-25"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Front in Floripa acontece em 25 de novembro de 2023, em Florianopolis, SC. O formato é presencial.
 

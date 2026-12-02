@@ -1,5 +1,5 @@
 ---
-name: DevOpsDays Fortaleza
+name: DevOpsDays Fortaleza (2023)
 slug: devopsdays-fortaleza-2023
 status: confirmed
 startDate: "2023-09-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevOpsDays Fortaleza acontece em 2 de setembro de 2023, em Fortaleza, CE. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Django Girls Parnaíba
+name: Django Girls Parnaíba (2022)
 slug: django-girls-parnaiba-2022
 status: confirmed
 startDate: "2022-11-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Django Girls Parnaíba acontece em 19 de novembro de 2022, em Parnaíba, PI. O formato é presencial.
 

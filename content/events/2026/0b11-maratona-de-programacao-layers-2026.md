@@ -1,5 +1,5 @@
 ---
-name: 0b11 Maratona de Programação Layers
+name: 0b11 Maratona de Programação Layers (2026)
 slug: 0b11-maratona-de-programacao-layers-2026
 status: confirmed
 startDate: "2026-01-17"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 0b11 Maratona de Programação Layers acontece em 17 de janeiro de 2026, em Grande São Paulo, SP. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: 1º Desafio de Inovação – Unimed Metropolitana do Agreste
+name: 1º Desafio de Inovação – Unimed Metropolitana do Agreste (2024)
 slug: 1-desafio-de-inovacao-unimed-metropolitana-do-agreste-2024
 status: confirmed
 startDate: "2024-09-20"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 1º Desafio de Inovação – Unimed Metropolitana do Agreste acontece em 20 a 22 de setembro de 2024, em Arapiraca, AL. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Agile Trends Nordeste
+name: Agile Trends Nordeste (2026)
 slug: agile-trends-nordeste-2026
 status: confirmed
 startDate: "2026-06-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Agile Trends Nordeste acontece em 2 de junho de 2026, em Recife, PE. O formato é presencial.
 

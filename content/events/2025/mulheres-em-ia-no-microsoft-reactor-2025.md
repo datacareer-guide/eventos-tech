@@ -1,5 +1,5 @@
 ---
-name: Mulheres em IA no Microsoft Reactor
+name: Mulheres em IA no Microsoft Reactor (2025)
 slug: mulheres-em-ia-no-microsoft-reactor-2025
 status: confirmed
 startDate: "2025-02-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Mulheres em IA no Microsoft Reactor acontece em 27 de fevereiro de 2025. O formato é online.
 

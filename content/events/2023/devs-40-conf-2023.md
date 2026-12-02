@@ -1,5 +1,5 @@
 ---
-name: Devs 40+ Conf
+name: Devs 40+ Conf (2023)
 slug: devs-40-conf-2023
 status: confirmed
 startDate: "2023-10-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Devs 40+ Conf acontece em 28 de outubro de 2023, em São Paulo, SP. O formato é híbrido.
 

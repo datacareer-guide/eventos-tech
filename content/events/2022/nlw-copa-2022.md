@@ -1,5 +1,5 @@
 ---
-name: NLW - Copa
+name: NLW - Copa (2022)
 slug: nlw-copa-2022
 status: confirmed
 startDate: "2022-11-01"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 NLW - Copa acontece em 1 a 4 de novembro de 2022. O formato é online.
 

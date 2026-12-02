@@ -1,5 +1,5 @@
 ---
-name: "Microsoft 365 Para Elas: próximos passos em seu plano de estudos!"
+name: "Microsoft 365 Para Elas: próximos passos em seu plano de estudos! (2025)"
 slug: microsoft-365-para-elas-proximos-passos-em-seu-plano-de-estudos-2025
 status: confirmed
 startDate: "2025-01-27"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Microsoft 365 Para Elas: próximos passos em seu plano de estudos! acontece em 27 de janeiro de 2025. O formato é online.
 

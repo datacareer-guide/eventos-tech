@@ -1,5 +1,5 @@
 ---
-name: Crie Testes Unitários e Documentação com GitHub Copilot
+name: Crie Testes Unitários e Documentação com GitHub Copilot (2025)
 slug: crie-testes-unitarios-e-documentacao-com-github-copilot-2025
 status: confirmed
 startDate: "2025-02-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Crie Testes Unitários e Documentação com GitHub Copilot acontece em 11 de fevereiro de 2025. O formato é online.
 

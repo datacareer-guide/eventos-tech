@@ -1,5 +1,5 @@
 ---
-name: Bahia Tech Experience - BTX25
+name: Bahia Tech Experience - BTX25 (2025)
 slug: bahia-tech-experience-btx25-2025
 status: confirmed
 startDate: "2025-10-02"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Bahia Tech Experience - BTX25 acontece em 2 a 4 de outubro de 2025, em Salvador, BA. O formato é presencial.
 

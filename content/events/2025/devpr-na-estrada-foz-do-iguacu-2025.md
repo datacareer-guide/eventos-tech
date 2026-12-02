@@ -1,5 +1,5 @@
 ---
-name: "DevPR na Estrada: Foz do Iguaçu"
+name: "DevPR na Estrada: Foz do Iguaçu (2025)"
 slug: devpr-na-estrada-foz-do-iguacu-2025
 status: confirmed
 startDate: "2025-03-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevPR na Estrada: Foz do Iguaçu acontece em 11 de março de 2025, em Foz Do Iguaçu, PR. O formato é presencial.
 

@@ -1,5 +1,5 @@
 ---
-name: Tosconf[6]
+name: Tosconf[6] (2026)
 slug: tosconf-6-2026
 status: confirmed
 startDate: "2026-03-28"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Tosconf[6] acontece em 28 de março de 2026, em Campinas, SP. O formato é presencial.
 

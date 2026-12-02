@@ -1,5 +1,5 @@
 ---
-name: Semana de Dados
+name: Semana de Dados (2025)
 slug: semana-de-dados-2025
 status: confirmed
 startDate: "2025-08-11"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Semana de Dados acontece em 11 a 17 de agosto de 2025. O formato é online.
 

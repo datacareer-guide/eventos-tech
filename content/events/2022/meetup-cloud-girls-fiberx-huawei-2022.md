@@ -1,5 +1,5 @@
 ---
-name: Meetup Cloud Girls - FiberX - Huawei
+name: Meetup Cloud Girls - FiberX - Huawei (2022)
 slug: meetup-cloud-girls-fiberx-huawei-2022
 status: confirmed
 startDate: "2022-10-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Meetup Cloud Girls - FiberX - Huawei acontece em 18 de outubro de 2022, em São Paulo, SP. O formato é presencial.
 

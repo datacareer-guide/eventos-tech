@@ -1,5 +1,5 @@
 ---
-name: "Live: Rails Girls"
+name: "Live: Rails Girls (2024)"
 slug: live-rails-girls-2024
 status: confirmed
 startDate: "2024-03-07"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Live: Rails Girls acontece em 7 de março de 2024. O formato é online.
 

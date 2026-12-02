@@ -1,5 +1,5 @@
 ---
-name: DevFest Nordeste
+name: DevFest Nordeste (2024)
 slug: devfest-nordeste-2024
 status: confirmed
 startDate: "2024-12-14"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 DevFest Nordeste acontece em 14 de dezembro de 2024, em Arapiraca, AL. O formato é híbrido.
 

@@ -1,5 +1,5 @@
 ---
-name: Trinca & GDG
+name: Trinca & GDG (2025)
 slug: trinca-gdg-2025
 status: confirmed
 startDate: "2025-03-19"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Trinca & GDG acontece em 19 de março de 2025, em Porto Alegre, RS. O formato é presencial.
 

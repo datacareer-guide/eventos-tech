@@ -1,5 +1,5 @@
 ---
-name: "QA Solidário: 4ª edição"
+name: "QA Solidário: 4ª edição (2025)"
 slug: qa-solidario-4-edicao-2025
 status: confirmed
 startDate: "2025-05-12"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 QA Solidário: 4ª edição acontece em 12 a 16 de maio de 2025. O formato é online.
 

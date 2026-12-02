@@ -1,5 +1,5 @@
 ---
-name: Django Girls Teresina
+name: Django Girls Teresina (2022)
 slug: django-girls-teresina-2022
 status: confirmed
 startDate: "2022-10-15"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Django Girls Teresina acontece em 15 de outubro de 2022, em Teresina, PI. O formato é presencial.
 

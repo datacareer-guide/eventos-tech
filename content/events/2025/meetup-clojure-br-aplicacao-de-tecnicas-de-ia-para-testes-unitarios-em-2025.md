@@ -1,5 +1,5 @@
 ---
-name: "[Meetup Clojure BR] Aplicação de Técnicas de IA para Testes Unitários em Clojure"
+name: "[Meetup Clojure BR] Aplicação de Técnicas de IA para Testes Unitários em Clojure (2025)"
 slug: meetup-clojure-br-aplicacao-de-tecnicas-de-ia-para-testes-unitarios-em-2025
 status: confirmed
 startDate: "2025-06-26"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 [Meetup Clojure BR] Aplicação de Técnicas de IA para Testes Unitários em Clojure acontece em 26 de junho de 2025. O formato é online.
 

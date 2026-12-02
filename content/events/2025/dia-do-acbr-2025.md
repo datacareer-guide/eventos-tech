@@ -1,5 +1,5 @@
 ---
-name: Dia do ACBr
+name: Dia do ACBr (2025)
 slug: dia-do-acbr-2025
 status: confirmed
 startDate: "2025-11-06"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Dia do ACBr acontece em 6 a 7 de novembro de 2025, em São Paulo, SP. O formato é presencial.
 

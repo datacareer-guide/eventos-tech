@@ -1,5 +1,5 @@
 ---
-name: Tosconf
+name: Tosconf (2023)
 slug: tosconf-2023
 status: confirmed
 startDate: "2023-03-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Tosconf acontece em 18 de março de 2023, em Campinas, SP. O formato é presencial.
 

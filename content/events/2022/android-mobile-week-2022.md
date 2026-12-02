@@ -1,5 +1,5 @@
 ---
-name: Android Mobile Week
+name: Android Mobile Week (2022)
 slug: android-mobile-week-2022
 status: confirmed
 startDate: "2022-10-18"
@@ -27,6 +27,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 Android Mobile Week acontece em 18 a 19 de outubro de 2022. O formato é online.
 
