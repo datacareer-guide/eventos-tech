@@ -1,0 +1,194 @@
+name: Apply event edit
+
+# Issue #15: "this event's date changed" becomes a pull request that changes
+# exactly that frontmatter field, and a human merges it (ADR 003: the merge is
+# the curation decision).
+#
+# Security model, in full:
+#
+# - The trigger is `issues`, never `pull_request_target`. Nothing checks out
+#   code proposed by the issue; the checkout is `main`, the trusted branch, so
+#   an issue author cannot run a script of their own in this job.
+# - The issue body is untrusted input. It reaches the script only through
+#   `env:` — never inside a `run:` block as `${{ }}`, which is how Actions
+#   script injection happens.
+# - Anyone can open an issue, so the job refuses to act unless GitHub reports
+#   `write` (or stronger) permission for the author. That check runs first and
+#   is the only gate: a stranger gets a comment, no branch, no PR.
+# - The token is scoped per job (`contents`, `issues`, `pull-requests`) and
+#   never leaves the runner; no other secret is used.
+# - The edit itself is bounded by `scripts/apply-issue-edit.ts`: a closed field
+#   list, the corpus schema, and a source URL the form requires. The PR is
+#   never auto-merged and the content gate (`validate:events`) still runs.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apply-issue-edit-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    name: Edit the event file and open a pull request
+    if: |
+      contains(github.event.issue.labels.*.name, 'event-edit') &&
+      github.repository == 'datacareer-guide/eventos-tech'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      WORK: ${{ runner.temp }}
+    steps:
+      # Read-only, and deliberately first: no checkout, no install, nothing
+      # write-capable happens before the author is known to be a collaborator
+      # with write access.
+      - name: Check the issue author has write access
+        id: permission
+        env:
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          permission=$(gh api "repos/${GITHUB_REPOSITORY}/collaborators/${AUTHOR}/permission" --jq '.permission' 2>/dev/null || echo none)
+          case "$permission" in
+            admin|maintain|write) allowed=true ;;
+            *) allowed=false ;;
+          esac
+          echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
+          echo "Autor ${AUTHOR}: permissão '${permission}' (allowed=${allowed})"
+
+      - name: Comment and stop when the author cannot write
+        if: steps.permission.outputs.allowed != 'true'
+        run: |
+          cat > "$WORK/denied.md" <<'EOF'
+          Obrigado pela sugestão. Este fluxo só aplica edições pedidas por quem tem permissão de
+          escrita no repositório, então nenhum pull request foi aberto.
+
+          A issue fica aberta para a curadoria aplicar a mudança manualmente.
+          EOF
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$WORK/denied.md"
+          echo "::notice::Issue #${ISSUE_NUMBER} não aplicada: o autor não tem permissão de escrita."
+
+      - name: Checkout main
+        if: steps.permission.outputs.allowed == 'true'
+        uses: actions/checkout@v4
+        with:
+          # The trusted branch, never the issue's content.
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        if: steps.permission.outputs.allowed == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.permission.outputs.allowed == 'true'
+        run: npm ci
+
+      # The script reads the issue body from the environment, validates the
+      # field against the schema, and rewrites only that field. Exit status is
+      # captured instead of failing the step so the issue gets a comment.
+      - name: Apply the edit
+        id: apply
+        if: steps.permission.outputs.allowed == 'true'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          npx --no-install jiti scripts/apply-issue-edit.ts \
+            --pr-body "$WORK/pr-body.md" \
+            --comment "$WORK/comment.md" \
+            --issue-number "$ISSUE_NUMBER" > "$WORK/result.json"
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          cat "$WORK/result.json" || true
+          if [ "$status" -eq 0 ]; then
+            node -e 'const fs=require("node:fs");const r=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));for(const k of ["slug","file","field"]){process.stdout.write(k+"="+r[k]+"\n")}' "$WORK/result.json" >> "$GITHUB_OUTPUT"
+          fi
+          exit 0
+
+      - name: Comment the edit error on the issue
+        if: steps.apply.outputs.status != '' && steps.apply.outputs.status != '0'
+        run: |
+          if [ -s "$WORK/comment.md" ]; then
+            gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$WORK/comment.md"
+          else
+            gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "Não foi possível aplicar a edição. Log: ${RUN_URL}"
+          fi
+          echo "::error::Edição recusada; veja o comentário na issue #${ISSUE_NUMBER}."
+          exit 1
+
+      - name: Validate events
+        id: validate
+        if: steps.apply.outputs.status == '0'
+        run: |
+          set +e
+          npm run validate:events > "$WORK/validate.log" 2>&1
+          status=$?
+          set -e
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          tail -n 40 "$WORK/validate.log"
+          exit 0
+
+      - name: Comment the validation failure on the issue
+        if: steps.validate.outputs.status != '' && steps.validate.outputs.status != '0'
+        env:
+          FILE: ${{ steps.apply.outputs.file }}
+        run: |
+          {
+            echo 'A edição deixou `npm run validate:events` em falha, então nenhum pull request foi aberto.'
+            echo
+            echo "Arquivo: \`${FILE}\`"
+            echo
+            echo '```'
+            tail -n 40 "$WORK/validate.log"
+            echo '```'
+          } > "$WORK/validate-comment.md"
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$WORK/validate-comment.md"
+          echo "::error::validate:events falhou; veja o comentário na issue #${ISSUE_NUMBER}."
+          exit 1
+
+      - name: Commit the change on a branch
+        id: push
+        if: steps.validate.outputs.status == '0'
+        env:
+          SLUG: ${{ steps.apply.outputs.slug }}
+          FILE: ${{ steps.apply.outputs.file }}
+          FIELD: ${{ steps.apply.outputs.field }}
+        run: |
+          branch="edit/${SLUG}-${ISSUE_NUMBER}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          # One file, the one the script validated: no other path can be staged.
+          git add -- "$FILE"
+          git commit -m "content: ${FIELD} de ${SLUG} (#${ISSUE_NUMBER})"
+          git push --set-upstream origin "$branch"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Open the pull request
+        if: steps.push.outputs.branch != ''
+        env:
+          BRANCH: ${{ steps.push.outputs.branch }}
+          SLUG: ${{ steps.apply.outputs.slug }}
+          FIELD: ${{ steps.apply.outputs.field }}
+        run: |
+          url=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "content: atualiza ${FIELD} de ${SLUG}" \
+            --body-file "$WORK/pr-body.md")
+          echo "Pull request: ${url}" >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::PR aberto: ${url}"

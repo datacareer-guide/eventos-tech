@@ -17,7 +17,7 @@ body:
     id: startDate
     attributes:
       label: Data de início
-      description: "Format: YYYY-MM-DDTHH:mm:ss"
+      description: "Formato ISO 8601 com fuso horário, por exemplo: 2026-11-28T09:00:00-03:00"
     validations:
       required: true
 
@@ -25,7 +25,7 @@ body:
     id: endDate
     attributes:
       label: Data de término
-      description: "Format: YYYY-MM-DDTHH:mm:ss"
+      description: "Formato ISO 8601 com fuso horário, por exemplo: 2026-11-28T18:00:00-03:00"
     validations:
       required: true
 
@@ -43,12 +43,15 @@ body:
     validations:
       required: true
 
-  - type: checkboxes
+  - type: dropdown
     id: isFree
     attributes:
       label: Esse evento é grátis?
       options:
-        - label: Yes
+        - Sim
+        - Não
+    validations:
+      required: true
 
   - type: input
     id: image
@@ -62,18 +65,20 @@ body:
       label: Categorias
       multiple: true
       options:
-        - frontend
-        - backend
-        - mobile
-        - devops
-        - cloud
-        - data
-        - ai
-        - security
-        - ux
-        - vue
-        - react
-        - angular
+        - Inteligência Artificial
+        - Dados
+        - Cloud Native
+        - DevOps
+        - Python
+        - Backend
+        - Frontend
+        - Mobile
+        - Segurança
+        - UX
+        - Arquitetura
+        - Open Source
+        - Web
+        - Comunidade
     validations:
       required: true
 
@@ -96,13 +101,13 @@ body:
     id: tickets_startDate
     attributes:
       label: Data de início da venda de ingressos
-      description: "Format: YYYY-MM-DDTHH:mm:ss"
+      description: "Formato ISO 8601 com fuso horário, por exemplo: 2026-11-28T09:00:00-03:00"
 
   - type: input
     id: tickets_endDate
     attributes:
       label: Data de término da venda de ingressos
-      description: "Format: YYYY-MM-DDTHH:mm:ss"
+      description: "Formato ISO 8601 com fuso horário, por exemplo: 2026-11-28T18:00:00-03:00"
 
   - type: input
     id: tickets_price
@@ -142,18 +147,26 @@ body:
     id: c4p_startDate
     attributes:
       label: Data de início do CFP
-      description: "Format: YYYY-MM-DDTHH:mm:ss"
+      description: "Formato ISO 8601 com fuso horário, por exemplo: 2026-11-28T09:00:00-03:00"
 
   - type: input
     id: c4p_endDate
     attributes:
       label: Data de término do CFP
-      description: "Format: YYYY-MM-DDTHH:mm:ss"
+      description: "Formato ISO 8601 com fuso horário, por exemplo: 2026-11-28T18:00:00-03:00"
 
   - type: input
     id: submitter
     attributes:
       label: Seu usuário do GitHub
+
+  - type: input
+    id: source
+    attributes:
+      label: Fonte oficial do evento
+      description: "URL http(s) que comprove os dados do evento"
+    validations:
+      required: true
 
   - type: textarea
     id: description
