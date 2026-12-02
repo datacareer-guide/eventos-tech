@@ -79,6 +79,7 @@ export const eventTicketsSchema = z
     endDate: isoDateSchema.nullable().optional(),
     available: z.boolean().optional(),
     couponCodes: z.array(z.string().min(1)).optional(),
+    price: eventPriceSchema,
   })
   .nullable()
   .optional()

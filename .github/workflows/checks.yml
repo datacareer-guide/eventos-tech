@@ -41,10 +41,10 @@ jobs:
       - name: Test
         run: npm run test
 
-      # Until the Phase 1B content schema lands there is no validate:events script;
-      # `--if-present` keeps this step green while lint, test and typecheck fail closed.
+      # The content gate: fails closed on schema, taxonomy, year-folder or
+      # duplicate problems, so bad frontmatter never reaches the build.
       - name: Validate events
-        run: npm run validate:events --if-present
+        run: npm run validate:events
 
       - name: Generate static site
         run: npm run generate

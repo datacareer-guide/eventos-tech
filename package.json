@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "validate:events": "jiti scripts/events-validate.ts"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
