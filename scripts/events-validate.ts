@@ -270,6 +270,7 @@ function categoryDiagnostics(
 }
 
 export function validateEventFiles(options: ValidateOptions = {}): ValidateReport {
+  const sameDayAndCity = new Map<string, string>()
   const root = resolve(options.root ?? REPO_ROOT)
   const eventsRoot = join(root, EVENTS_DIR)
   const report: ValidateReport = {
@@ -358,6 +359,24 @@ export function validateEventFiles(options: ValidateOptions = {}): ValidateRepor
           field: 'startDate',
           message: `a ${status} event needs a startDate to be placed in ${dirYear}`,
         })
+      }
+    }
+
+    // The same edition can be listed twice under different names ("TDCX Porto
+    // Alegre" against "TDC Experience Porto Alegre 2026"), which the slug and
+    // title checks cannot see. Same day and city is worth a look, not a block.
+    const key = `${startDate ?? ''}|${normalizeLocation(typeof data.city === 'string' ? data.city : null)}`
+    if (startDate) {
+      const previous = sameDayAndCity.get(key)
+      if (previous) {
+        report.warnings.push({
+          file,
+          field: 'startDate',
+          message: `same day and city as ${previous}; possible duplicate under another name`,
+        })
+      }
+      else {
+        sameDayAndCity.set(key, file)
       }
     }
 

@@ -1,0 +1,41 @@
+name: Weekly verification
+
+on:
+  schedule:
+    # Mondays, 09:10 UTC: after the weekly curation window, before the week starts.
+    - cron: '10 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Re-check every future event against its organiser page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # One request per second per host, so ~200 future events take minutes.
+      # `--strict` fails the job when a page disagrees, which is how the weekly
+      # email happens; the report is the artifact either way.
+      - name: Verify
+        run: npm run verify:content -- --strict
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-report
+          path: reports/
+          if-no-files-found: warn

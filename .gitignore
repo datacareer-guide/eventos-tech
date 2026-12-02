@@ -25,3 +25,6 @@ logs
 
 # Local planning notes
 .agents/plans/
+
+# Verification reports (CI uploads them as artifacts)
+reports/

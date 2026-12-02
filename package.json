@@ -14,7 +14,8 @@
     "validate:events": "jiti scripts/events-validate.ts",
     "prebuild": "jiti scripts/build-meta.ts",
     "pregenerate": "jiti scripts/build-meta.ts",
-    "meta": "jiti scripts/build-meta.ts"
+    "meta": "jiti scripts/build-meta.ts",
+    "verify:content": "jiti scripts/verify-content.ts"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
