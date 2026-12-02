@@ -1,21 +1,18 @@
 /**
- * Luma (lu.ma / luma.com) calendars, read from the public page payload.
+ * Luma discovery adapter.
  *
- * What works publicly, verified against live pages:
+ * Reads the public JSON endpoint behind lu.ma's Discover pages:
  *
- * - `https://lu.ma/<place>` (a Luma "discover place", e.g. `saopaulo`) and
- *   `https://lu.ma/<calendar>` both ship their whole visible listing as
- *   `__NEXT_DATA__` JSON: name, UTC instants, the event timezone, the calendar
- *   it belongs to and the geocoded address. No login, no scraping of rendered
- *   HTML.
- * - The documented JSON API (`api.lu.ma/calendar/get-items`) answers **429 rate
- *   limited** to unauthenticated clients, so it is not a reliable public feed
- *   and this adapter does not depend on it.
+ *   GET https://api.lu.ma/discover/get-paginated-events
+ *       ?place_slug=saopaulo&category_slug=tech&pagination_limit=20&pagination_cursor=…
  *
- * What it cannot do: discover a calendar whose slug nobody wrote down. `PLACES`
- * and `CALENDARS` are the curated entry points (CURATION.md); a place page also
- * mixes music and museum nights into a city listing, so non-tech entries are
- * dropped with a recorded reason instead of being silently published.
+ * The endpoint answers 200 without auth (re-verified 2026-12-02), which is why
+ * this adapter no longer scrapes `__NEXT_DATA__` from the HTML page: those
+ * payloads change shape per route and one route silently returns nothing.
+ *
+ * Facts come from the API; the cover image is hotlinked from Luma's CDN and the
+ * event page is kept in `credit` so a curator can re-derive it. Price and
+ * currency are deliberately not taken: the API reports `usd` for BRL events.
  */
 
 import {
@@ -29,309 +26,316 @@ import {
 } from '../types'
 
 const PROVIDER = 'lu.ma'
-const ORIGIN = 'https://lu.ma'
+const API_ROOT = 'https://api.lu.ma/discover/get-paginated-events'
+const PAGE_SIZE = 20
 const MAX_CANDIDATES = 40
+/** Places queried, in order. Adding a city is one entry here. */
+export const LUMA_PLACES = ['saopaulo', 'rio'] as const
 
-/** Curated entry points. Add a Brazilian tech calendar or city here. */
-export const DEFAULT_LUMA_PLACES: readonly string[] = ['saopaulo']
-export const DEFAULT_LUMA_CALENDARS: readonly string[] = ['womakerscode', 'spacexai-sao-paulo']
+const UF_BY_REGION: Record<string, string> = {
+  acre: 'AC',
+  alagoas: 'AL',
+  amapa: 'AP',
+  amazonas: 'AM',
+  bahia: 'BA',
+  ceara: 'CE',
+  'distrito federal': 'DF',
+  'espirito santo': 'ES',
+  goias: 'GO',
+  maranhao: 'MA',
+  'mato grosso': 'MT',
+  'mato grosso do sul': 'MS',
+  'minas gerais': 'MG',
+  para: 'PA',
+  paraiba: 'PB',
+  parana: 'PR',
+  pernambuco: 'PE',
+  piaui: 'PI',
+  'rio de janeiro': 'RJ',
+  'rio grande do norte': 'RN',
+  'rio grande do sul': 'RS',
+  rondonia: 'RO',
+  roraima: 'RR',
+  'santa catarina': 'SC',
+  'sao paulo': 'SP',
+  sergipe: 'SE',
+  tocantins: 'TO',
+}
 
 /**
- * A place page is not a tech feed. A candidate from a place has to look like a
- * tech event; candidates from a named calendar skip this check, because naming
- * the calendar is the curation decision.
+ * Luma's `category_slug=tech` is applied to a place, and a place is often a
+ * venue calendar (Cubo Itaú, AI House): happy hours, brunches and clinic
+ * workshops come back tagged as tech. Discovery therefore needs a positive
+ * signal in the event name before a row is kept.
  */
-const TECH_SIGNAL =
-  /\b(ia|i\.a\.|ai|llm|genai|gpt|machine learning|dados|data|engenharia|cloud|kubernetes|k8s|devops|dev|developer|software|python|javascript|typescript|react|vue|node|api|backend|frontend|c[óo]digo|code|hackathon|workshop|tech|tecnologia|startup|produto|seguran[çc]a|security|observabilidade|arquitetura|open source|opensource|web3|blockchain|design|ux|mobile|android|ios|infra|sre|platform)\b/i
+const TECH_PATTERNS: RegExp[] = [
+  /\bdevops\w*/, /\bdevrel\b/, /\bkubernetes\b/, /\bk8s\b/, /\bdocker\b/, /\bcloud\b/,
+  /\baws\b/, /\bazure\b/, /\bgcp\b/, /\bpython\b/, /\bjavascript\b/, /\btypescript\b/,
+  /\breact\b/, /\bvue\b/, /\bangular\b/, /\bnode(j|\.js)?\b/, /\bgolang\b/, /\brust\b/,
+  /\bjava\b/, /\bkotlin\b/, /\bphp\b/, /\bruby\b/, /\belixir\b/, /\bdados\b/,
+  /\bdata\b/, /\banalytics\b/, /\bmachine learning\b/, /\bgen ?ai\b/, /\bllm\b/,
+  /\binteligencia artificial\b/, /\bia\b/, /\bai\b/, /\bseguranca\b/, /\bsecurity\b/,
+  /\bcyber\w*/, /\bhackathon\b/, /\bsre\b/, /\bplatform\b/, /\bfrontend\b/, /\bbackend\b/,
+  /\bmobile\b/, /\bandroid\b/, /\bios\b/, /\bqa\b/, /\bapi\b/, /\bopen ?source\b/,
+  /\btech\b/, /\bcodigo\b/, /\bprogramacao\b/, /\bsoftware\b/, /\bstartups?\b/, /\bdev\b/,
+  /\blinux\b/, /\bgit\b/, /\bobservabilidade\b/, /\bmicrosservic\w*/,
+]
 
-const NON_TECH_SIGNAL =
-  /\b(audi[çc][ãa]o|festa|show|baile|samba|pagode|forr[óo]|sertanejo|gospel|karaok[êe]|dj)\b/i
-
-export interface LumaGeoInfo {
-  city: string | null
-  state: string | null
-  country: string | null
-  venue: string | null
+/**
+ * Word-bounded on purpose: a substring test lets `ia` match "oficina" and turns
+ * every clinic workshop into a tech event.
+ */
+export function hasTechSignal(name: string): boolean {
+  const text = deaccent(name)
+  return TECH_PATTERNS.some(pattern => pattern.test(text))
 }
 
-export interface LumaEntry {
+function deaccent(value: string): string {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().trim()
+}
+
+/** `São Paulo` -> `SP`; an unknown region stays null rather than guess. */
+export function toUf(region: string | null | undefined): string | null {
+  if (!region) return null
+  const direct = region.trim().toUpperCase()
+  if (/^[A-Z]{2}$/.test(direct)) return direct
+  return UF_BY_REGION[deaccent(region)] ?? null
+}
+
+export interface LumaEventRecord {
   name: string
-  slug: string | null
-  startAt: string | null
+  url: string
+  startAt: string
   endAt: string | null
-  timezone: string
-  calendarName: string | null
-  calendarSlug: string | null
-  geo: LumaGeoInfo
-  isFree: boolean | null
-  soldOut: boolean | null
-}
-
-export type LumaPageKind = 'place' | 'calendar'
-
-export interface LumaPage {
-  kind: LumaPageKind
-  title: string | null
-  entries: LumaEntry[]
+  timezone: string | null
+  city: string | null
+  region: string | null
+  address: string | null
+  locationType: string | null
+  coverUrl: string | null
+  rsvpHidden: boolean
+  waitlistStatus: string | null
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-    ? (value as Record<string, unknown>)
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? value as Record<string, unknown>
     : null
 }
 
-/** `__NEXT_DATA__` -> parsed JSON, or `null` when the page shape changed. */
-export function extractNextData(html: string): Record<string, unknown> | null {
-  const match = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html)
-  if (!match?.[1]) return null
-  try {
-    return asRecord(JSON.parse(match[1]))
-  } catch {
-    return null
-  }
+function str(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() ? value.trim() : null
 }
 
-function pickGeo(raw: unknown): LumaGeoInfo {
-  const geo = asRecord(raw) ?? {}
-  const localized = asRecord(geo.localized) ?? {}
-  // Luma keys locales by tag; pt-BR is the one that names Brazilian cities.
-  const ptBr = asRecord(localized['pt-BR']) ?? Object.values(localized).map(asRecord).find(Boolean) ?? {}
-
-  const text = (value: unknown): string | null =>
-    typeof value === 'string' && value.trim() ? value.trim() : null
-
-  return {
-    city: text(ptBr.city) ?? text(geo.city),
-    state:
-      text(ptBr.region_short) ??
-      text(geo.region_short) ??
-      (text(geo.city_state)?.includes(',') ? text(geo.city_state)!.split(',').pop()!.trim() : null),
-    country: text(ptBr.country) ?? text(geo.country),
-    venue: text(ptBr.place ?? ptBr.address) ?? text(geo.address),
-  }
-}
-
-function toEntry(raw: unknown): LumaEntry | null {
-  const entry = asRecord(raw)
-  if (!entry) return null
-  const event = asRecord(entry.event)
+/** One `entries[]` element -> the facts we keep. Unknown fields stay null. */
+export function toLumaRecord(entry: unknown): LumaEventRecord | null {
+  const event = asRecord(asRecord(entry)?.event)
   if (!event) return null
-  const name = typeof event.name === 'string' ? event.name.trim() : ''
-  if (!name) return null
-  const calendar = asRecord(entry.calendar) ?? asRecord(event.calendar) ?? {}
-  const ticketInfo = asRecord(entry.ticket_info)
+
+  const name = str(event.name)
+  const startAt = str(event.start_at)
+  const slug = str(event.url)
+  if (!name || !startAt || !slug) return null
+
+  const geo = asRecord(event.geo_address_info)
+  const localized = asRecord(asRecord(geo?.localized)?.['pt-BR'])
 
   return {
     name,
-    slug: typeof event.url === 'string' ? event.url : null,
-    startAt: typeof entry.start_at === 'string' ? entry.start_at : null,
-    endAt: typeof entry.end_at === 'string' ? entry.end_at : null,
-    timezone:
-      typeof event.timezone === 'string' && event.timezone.trim()
-        ? event.timezone.trim()
-        : 'America/Sao_Paulo',
-    calendarName: typeof calendar.name === 'string' ? calendar.name : null,
-    calendarSlug: typeof calendar.slug === 'string' ? calendar.slug : null,
-    geo: pickGeo(event.geo_address_info),
-    isFree: typeof ticketInfo?.is_free === 'boolean' ? ticketInfo.is_free : null,
-    soldOut: typeof ticketInfo?.is_sold_out === 'boolean' ? ticketInfo.is_sold_out : null,
+    url: `https://lu.ma/${slug}`,
+    startAt,
+    endAt: str(event.end_at),
+    timezone: str(event.timezone),
+    city: str(geo?.city) ?? str(localized?.city),
+    region: str(geo?.region_short) ?? str(geo?.region) ?? str(localized?.region_short),
+    address: str(geo?.address) ?? str(localized?.place),
+    locationType: str(event.location_type),
+    coverUrl: str(event.cover_url) ?? str(event.social_image_url),
+    rsvpHidden: event.hide_rsvp === true,
+    waitlistStatus: str(event.waitlist_status),
   }
 }
 
-/**
- * A Luma page -> its entries. Handles both shapes Luma serves: a `discover-place`
- * page (`data.events`) and a `calendar` page (`data.upcoming.entries`).
- */
-export function parseLumaPage(html: string): LumaPage | null {
-  const next = extractNextData(html)
-  const pageProps = asRecord(next?.props)?.['pageProps']
-  const initial = asRecord(asRecord(pageProps)?.initialData)
-  if (!initial) return null
-
-  const data = asRecord(initial.data)
-  if (!data) return null
-
-  const kind = initial.kind
-  if (kind === 'discover-place') {
-    // A place page has no title of its own; the place is the URL slug.
-    const rawEntries = Array.isArray(data.events) ? data.events : []
-    return {
-      kind: 'place',
-      title: null,
-      entries: rawEntries.map(toEntry).filter((entry): entry is LumaEntry => entry !== null),
-    }
-  }
-
-  if (kind === 'calendar') {
-    const calendar = asRecord(data.calendar) ?? {}
-    const upcoming = asRecord(data.upcoming) ?? {}
-    const rawEntries = Array.isArray(upcoming.entries) ? upcoming.entries : []
-    return {
-      kind: 'calendar',
-      title: typeof calendar.name === 'string' ? calendar.name : null,
-      entries: rawEntries.map(toEntry).filter((entry): entry is LumaEntry => entry !== null),
-    }
-  }
-
-  return { kind: 'calendar', title: null, entries: [] }
+export interface DiscoverPage {
+  records: LumaEventRecord[]
+  hasMore: boolean
+  cursor: string | null
+  /** Entries the API returned, before dropping unusable rows. */
+  rawEntries: number
 }
 
-export interface LumaParseContext {
-  /** `place` entries are filtered by tech signal; `calendar` entries are trusted. */
-  kind: LumaPageKind
-  /** Calendar the page belongs to, when the entry does not carry one. */
-  calendarName?: string | null
-  fetchedAt: string
-}
+/** `{ entries: [{ event }], has_more, next_cursor }` -> usable records. */
+export function parseDiscoverPayload(payload: unknown): DiscoverPage | null {
+  const body = asRecord(payload)
+  if (!body || !Array.isArray(body.entries)) return null
 
-export type LumaParseResult =
-  | { kind: 'candidate'; candidate: CandidateEvent }
-  | { kind: 'filtered'; filtered: FilteredRecord }
-
-/** One Luma entry -> one candidate, or the reason it is not a tech event. */
-export function toLumaCandidate(entry: LumaEntry, context: LumaParseContext): LumaParseResult {
-  const haystack = [entry.name, entry.calendarName, context.calendarName]
-    .filter(Boolean)
-    .join(' \n ')
-
-  if (context.kind === 'place') {
-    if (NON_TECH_SIGNAL.test(haystack) || !TECH_SIGNAL.test(haystack)) {
-      return {
-        kind: 'filtered',
-        filtered: { name: entry.name, reason: 'listing de cidade mistura eventos não-técnicos' },
-      }
-    }
+  const records: LumaEventRecord[] = []
+  for (const entry of body.entries) {
+    const record = toLumaRecord(entry)
+    if (record) records.push(record)
   }
-
-  const url = entry.slug ? `${ORIGIN}/${entry.slug}` : ORIGIN
-  const calendarLabel = entry.calendarName ?? context.calendarName ?? null
 
   return {
-    kind: 'candidate',
-    candidate: {
-      externalId: entry.slug ?? entry.name,
-      name: entry.name,
-      startDate: entry.startAt,
-      endDate: entry.endAt,
-      timezone: entry.timezone,
-      status: entry.startAt ? 'confirmed' : 'announced',
-      format: 'in-person',
-      city: entry.geo.city,
-      state: entry.geo.state,
-      country: 'BR',
-      venue: entry.geo.venue,
-      ...(entry.isFree === null ? {} : { isFree: entry.isFree }),
-      categories: [],
-      signals: calendarLabel ? [calendarLabel] : [],
-      tickets: {
-        url,
-        available: entry.soldOut === null ? undefined : !entry.soldOut,
-      },
-      links: [{ title: 'Página do evento', url }],
-      sources: [{ provider: PROVIDER, url, fetchedAt: context.fetchedAt }],
-    },
+    records,
+    hasMore: body.has_more === true,
+    cursor: str(body.next_cursor),
+    rawEntries: body.entries.length,
   }
 }
 
-interface PageFetch {
-  ok: boolean
-  html: string
-  url: string
-  status: number
+function toFormat(locationType: string | null): CandidateEvent['format'] {
+  if (locationType === 'online') return 'online'
+  if (locationType === 'hybrid') return 'hybrid'
+  return 'in-person'
 }
 
-async function readPage(
-  fetchImpl: typeof fetch,
-  slug: string,
-  requests: { count: number },
-): Promise<PageFetch> {
-  const url = `${ORIGIN}/${slug}`
-  requests.count += 1
-  try {
-    const response = await fetchImpl(url, {
-      headers: { Accept: 'text/html', 'User-Agent': 'eventos-tech-ingest' },
-      redirect: 'follow',
-    })
-    return { ok: response.ok, html: await response.text(), url, status: response.status }
-  } catch {
-    return { ok: false, html: '', url, status: 0 }
+export function toLumaCandidate(
+  record: LumaEventRecord,
+  context: { fetchedAt: string, sourceUrl: string },
+): CandidateEvent {
+  const state = toUf(record.region)
+  const format = toFormat(record.locationType)
+  const online = format === 'online'
+
+  return {
+    externalId: record.url,
+    name: record.name,
+    startDate: record.startAt,
+    endDate: record.endAt,
+    timezone: record.timezone ?? 'America/Sao_Paulo',
+    status: 'confirmed',
+    format,
+    city: online ? null : record.city,
+    state: online ? null : state,
+    country: 'BR',
+    venue: online ? null : record.address,
+    categories: [],
+    signals: [record.name, record.city ?? ''],
+    image: record.coverUrl
+      ? {
+          src: record.coverUrl,
+          alt: `Capa de ${record.name}`,
+          credit: record.url,
+        }
+      : null,
+    links: [{ title: 'Página do evento', url: record.url }],
+    tickets: record.rsvpHidden ? null : { url: record.url },
+    sources: [{ provider: PROVIDER, url: context.sourceUrl, fetchedAt: context.fetchedAt }],
+    notes: [
+      'preço e moeda não são lidos da API da Luma: o campo reporta usd em eventos em BRL',
+      ...(record.waitlistStatus === 'active' ? ['lista de espera ativa'] : []),
+    ],
   }
 }
 
 /**
- * Runs the adapter over the curated places and calendars. A page that answers
- * without `__NEXT_DATA__` is a warning: that is exactly how a Luma redesign
- * would break the pipeline, and silence would look like "nothing on this week".
+ * Walks the configured places, page by page. A place that refuses or changes
+ * shape becomes a warning, never an empty week.
  */
 export async function fetchLuma(options: AdapterOptions = {}): Promise<AdapterResult> {
   const now = clock(options)
-  const fetchedAt = stamp(now)
+  const nowIso = stamp(now)
   const fetchImpl = http(options)
   const limit = options.limit ?? MAX_CANDIDATES
 
-  const requests = { count: 0 }
   const warnings: AdapterResult['warnings'] = []
   const filtered: FilteredRecord[] = []
-  const candidates: CandidateEvent[] = []
   const notes: string[] = []
+  const candidates: CandidateEvent[] = []
+  const seen = new Set<string>()
+  let requests = 0
 
-  const targets: { slug: string; expect: LumaPageKind }[] = [
-    ...DEFAULT_LUMA_PLACES.map(slug => ({ slug, expect: 'place' as const })),
-    ...DEFAULT_LUMA_CALENDARS.map(slug => ({ slug, expect: 'calendar' as const })),
-  ]
+  for (const place of LUMA_PLACES) {
+    let cursor: string | null = null
 
-  for (const target of targets) {
-    const page = await readPage(fetchImpl, target.slug, requests)
-    if (!page.ok) {
-      warnings.push({
-        code: page.status === 0 ? 'blocked' : 'partial',
-        url: page.url,
-        message: `Luma page answered ${page.status || 'no response'}`,
-      })
-      continue
-    }
+    for (let page = 0; page < 3; page += 1) {
+      const url = new URL(API_ROOT)
+      url.searchParams.set('place_slug', place)
+      url.searchParams.set('category_slug', 'tech')
+      url.searchParams.set('pagination_limit', String(PAGE_SIZE))
+      if (cursor) url.searchParams.set('pagination_cursor', cursor)
 
-    const parsed = parseLumaPage(page.html)
-    if (!parsed || parsed.entries.length === 0) {
-      warnings.push({
-        code: 'zero-results',
-        url: page.url,
-        message: 'page had no readable __NEXT_DATA__ listing; the Luma payload shape probably changed',
-      })
-      continue
-    }
-
-    notes.push(`${target.slug}: ${parsed.entries.length} entrada(s) na página (${parsed.kind})`)
-
-    for (const entry of parsed.entries) {
-      if (candidates.length >= limit) {
-        notes.push(`limite de ${limit} candidatos atingido em ${target.slug}`)
+      requests += 1
+      let response: Response
+      try {
+        response = await fetchImpl(url.toString(), { headers: { accept: 'application/json' } })
+      }
+      catch (error) {
+        warnings.push({
+          code: 'blocked',
+          url: url.toString(),
+          message: `falha de rede: ${error instanceof Error ? error.message : String(error)}`,
+        })
         break
       }
-      const result = toLumaCandidate(entry, {
-        kind: parsed.kind,
-        calendarName: parsed.title,
-        fetchedAt,
-      })
-      if (result.kind === 'filtered') filtered.push(result.filtered)
-      else candidates.push(result.candidate)
+
+      if (!response.ok) {
+        warnings.push({
+          code: 'blocked',
+          url: url.toString(),
+          message: `HTTP ${response.status}`,
+        })
+        break
+      }
+
+      const pageData = parseDiscoverPayload(await response.json().catch(() => null))
+      if (!pageData) {
+        warnings.push({
+          code: 'shape-changed',
+          url: url.toString(),
+          message: 'a resposta não trouxe entries[]; o formato da API mudou',
+        })
+        break
+      }
+
+      if (pageData.rawEntries === 0) {
+        warnings.push({
+          code: 'zero-results',
+          url: url.toString(),
+          message: `nenhum evento em ${place}`,
+        })
+        break
+      }
+
+      notes.push(`${place}: ${pageData.rawEntries} entrada(s) nesta página`)
+
+      for (const record of pageData.records) {
+        if (seen.has(record.url)) {
+          filtered.push({ name: record.name, reason: 'já visto nesta execução' })
+          continue
+        }
+        seen.add(record.url)
+
+        if (!hasTechSignal(record.name)) {
+          filtered.push({ name: record.name, reason: 'sem sinal de tecnologia no nome' })
+          continue
+        }
+
+        if (candidates.length >= limit) {
+          notes.push(`limite de ${limit} candidatos atingido`)
+          break
+        }
+        candidates.push(toLumaCandidate(record, { fetchedAt: nowIso, sourceUrl: url.toString() }))
+      }
+
+      if (!pageData.hasMore || !pageData.cursor || candidates.length >= limit) break
+      cursor = pageData.cursor
     }
   }
 
-  if (candidates.length === 0) {
-    warnings.push({
-      code: 'zero-results',
-      url: `${ORIGIN}/${DEFAULT_LUMA_PLACES[0] ?? 'saopaulo'}`,
-      message: 'no Luma candidate survived; check the curated place/calendar slugs in scripts/ingest/adapters/luma.ts',
-    })
+  return {
+    source: 'luma',
+    fetchedAt: nowIso,
+    candidates,
+    filtered,
+    warnings,
+    requests,
+    notes,
   }
-
-  return { source: 'luma', fetchedAt, candidates, filtered, warnings, requests: requests.count, notes }
 }
 
 export const lumaAdapter = {
   name: 'luma',
-  description: 'Brazilian tech calendars and city listings published on lu.ma',
+  description: 'Luma Discover API (places saopaulo and rio, category tech)',
   fetch: fetchLuma,
 }

@@ -26,7 +26,7 @@ host-level stop on 403/429. A parse that yields zero rows from a non-empty page 
 | # | Source | Strategy | Why here | Yield today |
 |---|---|---|---|---|
 | 1 | devopsdays-web | git files | only licensed source, 2027 dates, richest verified facts | 12 BR events in 2026, 4 in 2027 |
-| 2 | Luma | JSON API | highest volume of upcoming BR meetups | 22 entries on `/discover/saopaulo/tech` |
+| 2 | Luma | JSON API | highest volume of upcoming BR meetups | 10 tech-signal candidates from 112 entries across saopaulo and rio |
 | 3 | agenda-tech-brasil queue | GitHub API / patch URLs | the only 2027 signal that is not devopsdays | 3 future events, 27 open items |
 | 4 | Sympla | HTML scrape, two steps | broad reach, ISO dates with offset | hundreds of BR listings per category |
 | 5 | divulga.dev | HTML scrape | expresses hybrid and free cleanly | 6 upcoming, 85 past |
@@ -100,6 +100,18 @@ host-level stop on 403/429. A parse that yields zero rows from a non-empty page 
 4. ~~Host-level rate limiting, UA and cache inside `http()`~~ **done**: 1 req/s per host, `EventosTechBot` User-Agent, 24 h GET cache and a 15 s deadline, all shared by every adapter.
 5. A `shape-changed` warning: a non-empty page that parses to zero rows. The code exists; adapters still have to emit it.
 6. Image policy: hotlink or rehost. Hotlinks rot (the 2025 Python Brasil banner is already 404), rehosting copies someone else's banner into our repo. Recommendation: hotlink, keep the source URL in `image.credit`, and let the card fall back to the text variant when it dies.
+
+## Adapter status (2026-12-02)
+
+- **Luma** (`scripts/ingest/adapters/luma.ts`): rewritten against the JSON API. Six
+  requests walked `saopaulo` and `rio` (112 entries) and produced 10 candidates after the
+  word-bounded tech signal, with 1 duplicate against the corpus. Verification confirmed
+  each one through the event page JSON-LD. Price stays empty by design.
+- **DevOpsDays**: exists, now fills `image` from `masthead_background` or `event_logo`.
+- **CNCF**: still calls `/api/`, which robots disallows. Needs the sitemap + JSON-LD path.
+- **Sympla, divulga, Meetup groups, agenda-tech queue**: not written yet.
+- **Past events skip verification.** A 2025 edition needs no live confirmation; the
+  verifier returns `ignorado` and the archive keeps the provider's dates.
 
 ## Measured: how often verification can actually confirm (2026-12-02)
 

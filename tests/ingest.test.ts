@@ -21,10 +21,12 @@ import {
 } from '../scripts/ingest/adapters/devopsdays'
 import { parseStateFromLocation, toCncfCandidate, toFormat } from '../scripts/ingest/adapters/cncf'
 import {
-  extractNextData,
   fetchLuma,
-  parseLumaPage,
+  hasTechSignal,
+  parseDiscoverPayload,
   toLumaCandidate,
+  toLumaRecord,
+  toUf,
 } from '../scripts/ingest/adapters/luma'
 import {
   parseSessionizeDate,
@@ -580,125 +582,125 @@ describe('cncf adapter', () => {
 })
 
 describe('luma adapter', () => {
-  function nextDataPage(payload: unknown): string {
-    return `<html><body><script id="__NEXT_DATA__" type="application/json">${JSON.stringify(payload)}</script></body></html>`
-  }
-
-  const calendarEntry = {
+  const API_ENTRY = {
+    api_id: 'evt-1',
     event: {
-      name: 'Construindo IA em Escala',
-      url: 'abc123',
+      name: 'Nuvia Data Platform Day 2026',
+      url: '14tpyozq',
+      start_at: '2026-12-02T11:30:00.000Z',
+      end_at: '2026-12-02T15:00:00.000Z',
       timezone: 'America/Sao_Paulo',
+      location_type: 'offline',
+      cover_url: 'https://images.lumacdn.com/uploads/3b/cover.jpg',
+      social_image_url: 'https://images.lumacdn.com/event-social/7j/social.png',
+      hide_rsvp: false,
+      waitlist_status: 'active',
       geo_address_info: {
         city: 'São Paulo',
-        region_short: 'SP',
-        country: 'Brazil',
-        address: 'Cubo Itaú',
-        localized: { 'pt-BR': { city: 'São Paulo', region_short: 'SP', place: 'Cubo Itaú' } },
+        region: 'São Paulo',
+        address: 'Escritório Aliança',
       },
     },
-    start_at: '2026-12-03T11:30:00.000Z',
-    end_at: null,
-    calendar: { name: 'WoMakersCode', slug: 'womakerscode' },
-    ticket_info: { is_free: true, is_sold_out: true },
   }
 
-  const musicEntry = {
-    event: {
-      name: 'Festa Audição Exclusiva "Tons de Marrom"',
-      url: 'music1',
-      timezone: 'America/Sao_Paulo',
-      geo_address_info: { city: 'São Paulo', country: 'Brazil' },
-    },
-    start_at: '2026-12-02T22:30:00.000Z',
-  }
+  it('maps an API entry into a candidate with image, UF and no currency', () => {
+    const record = toLumaRecord(API_ENTRY)
+    expect(record).not.toBeNull()
+    if (!record) return
 
-  it('reads a place page and a calendar page', () => {
-    const place = parseLumaPage(
-      nextDataPage({
-        props: {
-          pageProps: { initialData: { kind: 'discover-place', data: { events: [calendarEntry] } } },
-        },
-      }),
-    )
-    expect(place?.kind).toBe('place')
-    expect(place?.entries).toHaveLength(1)
+    expect(record.city).toBe('São Paulo')
+    expect(record.region).toBe('São Paulo')
 
-    const calendar = parseLumaPage(
-      nextDataPage({
-        props: {
-          pageProps: {
-            initialData: {
-              kind: 'calendar',
-              data: {
-                calendar: { name: 'WoMakersCode' },
-                upcoming: { entries: [calendarEntry], has_more: false },
-              },
-            },
-          },
-        },
-      }),
-    )
-    expect(calendar?.kind).toBe('calendar')
-    expect(calendar?.title).toBe('WoMakersCode')
-    expect(calendar?.entries).toHaveLength(1)
+    const candidate = toLumaCandidate(record, {
+      fetchedAt: FETCHED_AT,
+      sourceUrl: 'https://api.lu.ma/discover/get-paginated-events?place_slug=saopaulo',
+    })
+
+    expect(candidate.startDate).toBe('2026-12-02T11:30:00.000Z')
+    expect(candidate.timezone).toBe('America/Sao_Paulo')
+    expect(candidate.state).toBe('SP')
+    expect(candidate.format).toBe('in-person')
+    expect(candidate.venue).toBe('Escritório Aliança')
+    expect(candidate.image?.src).toBe('https://images.lumacdn.com/uploads/3b/cover.jpg')
+    expect(candidate.image?.credit).toBe('https://lu.ma/14tpyozq')
+    expect(candidate.price).toBeUndefined()
+    expect(candidate.sources[0]?.provider).toBe('lu.ma')
+    expect(candidate.notes?.join(' ')).toContain('moeda')
   })
 
-  it('returns null instead of throwing when Luma changes the payload', () => {
-    expect(extractNextData('<html></html>')).toBeNull()
-    expect(parseLumaPage('<html><body>no next data</body></html>')).toBeNull()
-  })
-
-  it('filters non-tech entries out of a city listing but trusts a named calendar', () => {
-    const placeMusic = toLumaCandidate(
-      {
-        name: musicEntry.event.name,
-        slug: 'music1',
-        startAt: '2026-12-02T22:30:00.000Z',
-        endAt: null,
-        timezone: 'America/Sao_Paulo',
-        calendarName: 'Personal',
-        calendarSlug: null,
-        geo: { city: 'São Paulo', state: 'SP', country: 'Brazil', venue: null },
-        isFree: true,
-        soldOut: null,
+  it('maps an online event without city or venue', () => {
+    const record = toLumaRecord({
+      event: {
+        name: 'Meetup online',
+        url: 'abc',
+        start_at: '2026-12-09T23:00:00.000Z',
+        location_type: 'online',
+        geo_address_info: { city: 'São Paulo', region: 'SP' },
       },
-      { kind: 'place', fetchedAt: FETCHED_AT },
-    )
-    expect(placeMusic.kind).toBe('filtered')
-
-    const techFromCalendar = toLumaCandidate(
-      {
-        name: 'Construindo IA em Escala',
-        slug: 'abc123',
-        startAt: '2026-12-03T11:30:00.000Z',
-        endAt: null,
-        timezone: 'America/Sao_Paulo',
-        calendarName: 'WoMakersCode',
-        calendarSlug: 'womakerscode',
-        geo: { city: 'São Paulo', state: 'SP', country: 'Brazil', venue: 'Cubo Itaú' },
-        isFree: true,
-        soldOut: true,
-      },
-      { kind: 'calendar', calendarName: 'WoMakersCode', fetchedAt: FETCHED_AT },
-    )
-    expect(techFromCalendar.kind).toBe('candidate')
-    if (techFromCalendar.kind !== 'candidate') return
-    expect(techFromCalendar.candidate.tickets?.available).toBe(false)
-    expect(techFromCalendar.candidate.startDate).toBe('2026-12-03T11:30:00.000Z')
-    expect(techFromCalendar.candidate.city).toBe('São Paulo')
+    })
+    if (!record) throw new Error('expected a record')
+    const candidate = toLumaCandidate(record, { fetchedAt: FETCHED_AT, sourceUrl: 'x' })
+    expect(candidate.format).toBe('online')
+    expect(candidate.city).toBeNull()
+    expect(candidate.state).toBeNull()
+    expect(candidate.venue).toBeNull()
   })
 
-  it('reports a page without a readable payload instead of an empty city', async () => {
-    const fetchImpl = (async () => response('<html>nothing</html>')) as unknown as typeof fetch
-    const result = await fetchLuma({ now: NOW, fetchImpl, throttleMs: 0 })
-    expect(result.candidates).toHaveLength(0)
-    expect(result.warnings.filter(warning => warning.code === 'zero-results')).toHaveLength(
-      // one per page, plus the summary warning
-      3 + 1,
-    )
+  it('returns null instead of throwing when the payload shape changes', () => {
+    expect(parseDiscoverPayload({ nope: true })).toBeNull()
+    expect(parseDiscoverPayload(null)).toBeNull()
+    expect(toLumaRecord({ event: { name: 'sem data', url: 'x' } })).toBeNull()
+  })
+
+  it('walks both places, pages once and drops duplicates', async () => {
+    const seen: string[] = []
+    const fetchImpl = (async (input: string | URL) => {
+      const url = String(input)
+      seen.push(url)
+      if (url.includes('pagination_cursor=')) {
+        return response(JSON.stringify({ entries: [API_ENTRY], has_more: false, next_cursor: null }))
+      }
+      return response(JSON.stringify({ entries: [API_ENTRY], has_more: true, next_cursor: 'next-1' }))
+    }) as unknown as typeof fetch
+
+    const result = await fetchLuma({ now: NOW, fetchImpl, throttleMs: 0, cacheTtlMs: 0 })
+    expect(result.source).toBe('luma')
+    // The same event from two places is kept once.
+    expect(result.candidates).toHaveLength(1)
+    expect(result.filtered.length).toBeGreaterThan(0)
+    expect(seen.some(url => url.includes('place_slug=saopaulo'))).toBe(true)
+    expect(seen.some(url => url.includes('place_slug=rio'))).toBe(true)
+  })
+
+  it('reports a blocked place and a changed payload instead of an empty week', async () => {
+    const blocked = (async () => response('nope', 403)) as unknown as typeof fetch
+    const denied = await fetchLuma({ now: NOW, fetchImpl: blocked, throttleMs: 0, cacheTtlMs: 0 })
+    expect(denied.candidates).toHaveLength(0)
+    expect(denied.warnings.every(warning => warning.code === 'blocked')).toBe(true)
+
+    const changed = (async () => response(JSON.stringify({ items: [] }))) as unknown as typeof fetch
+    const shifted = await fetchLuma({ now: NOW, fetchImpl: changed, throttleMs: 0, cacheTtlMs: 0 })
+    expect(shifted.warnings.some(warning => warning.code === 'shape-changed')).toBe(true)
+  })
+
+  it('keeps a tech signal and drops a clinic workshop that only ends in -ia', () => {
+    expect(hasTechSignal('DevOpsDays Floripa 2027')).toBe(true)
+    expect(hasTechSignal('Python Brasil 2026')).toBe(true)
+    expect(hasTechSignal('Hackathon BLIS II')).toBe(true)
+    expect(hasTechSignal('[Oficina] Defina seu posicionamento e atraia os pacientes certos')).toBe(false)
+    expect(hasTechSignal('Brunch & Beyond: Pessoas à mesa')).toBe(false)
+    expect(hasTechSignal('Festa Audição Exclusiva')).toBe(false)
+  })
+
+  it('maps Brazilian region names to UF codes and refuses the unknown', () => {
+    expect(toUf('São Paulo')).toBe('SP')
+    expect(toUf('Rio de Janeiro')).toBe('RJ')
+    expect(toUf('sp')).toBe('SP')
+    expect(toUf('Lisboa')).toBeNull()
+    expect(toUf(null)).toBeNull()
   })
 })
+
 
 describe('sessionize adapter', () => {
   const PAGE = `<html><head>

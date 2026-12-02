@@ -17,7 +17,14 @@
 
 import { http, type AdapterOptions, type CandidateEvent } from './types'
 
-export type VerificationDecision = 'confirmado' | 'corrigido' | 'descartado' | 'tbd' | 'inacessivel'
+export type VerificationDecision =
+  | 'confirmado'
+  | 'corrigido'
+  | 'descartado'
+  | 'tbd'
+  | 'inacessivel'
+  /** The event already ended: nobody needs its date confirmed. */
+  | 'ignorado'
 
 export interface PageFacts {
   startDate: string | null
@@ -210,6 +217,11 @@ export async function verifyCandidate(
     confirmed: [],
     contradicted: [],
     note: '',
+  }
+
+  const ended = candidate.endDate ?? candidate.startDate
+  if (ended && Date.parse(ended) < Date.now()) {
+    return { ...base, decision: 'ignorado', note: 'evento já aconteceu, verificação não se aplica' }
   }
 
   if (!url) {

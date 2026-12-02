@@ -131,6 +131,13 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
 
       if (result.decision === 'descartado') continue
 
+      if (result.decision === 'ignorado') {
+        // A past event keeps whatever status its provider gave: it is history,
+        // not a prediction, and the archive does not need a live check.
+        kept.push(candidate)
+        continue
+      }
+
       if (result.decision === 'corrigido' && result.official) {
         candidate.startDate = result.official.startDate
         candidate.endDate = result.official.endDate ?? candidate.endDate
