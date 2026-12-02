@@ -135,10 +135,15 @@ describe('content/events/2025 fixtures', () => {
     }
   })
 
-  it('keeps a real image: null fixture and canonical categories', () => {
+  it('keeps a verified banner on one fixture and a null image on another', () => {
     const florianopolis = frontmatter(join(eventsDir, 'tdc_florianopolis.md'))
-    expect(florianopolis.image).toBeNull()
+    expect(florianopolis.image?.src).toMatch(/^https:\/\/cdn\.thedevconf\.com\.br\/.+\.jpg$/)
     expect(florianopolis.categories).toEqual(['ai', 'data'])
+
+    // Python Brasil publishes a white wordmark on transparency, unusable on a
+    // light card, so the fixture keeps image: null as the null case.
+    const pythonBrasil = frontmatter(join(eventsDir, 'python_brasil_2025.md'))
+    expect(pythonBrasil.image).toBeNull()
 
     const kcd = frontmatter(join(eventsDir, 'kcd_rio_de_janeiro.md'))
     expect(kcd.categories).toEqual(['cloud-native', 'devops'])
