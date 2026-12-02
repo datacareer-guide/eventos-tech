@@ -128,8 +128,8 @@
         class="flex min-h-24 flex-col gap-2 rounded-[3px] border p-2"
         :class="dayClass(day.iso)"
       >
-        <p class="font-body text-xs font-semibold tabular-nums" :class="day.iso === todayIso ? 'text-accent' : 'text-ink-muted'">
-          {{ day.weekday }} {{ day.day }}<span v-if="day.iso === todayIso" class="sr-only"> (hoje)</span>
+        <p class="font-body text-xs font-semibold tabular-nums" :class="dayLabelClass(day.iso)">
+          {{ day.weekday }} {{ day.day }}<span v-if="day.iso === todayIso.value" class="sr-only"> (hoje)</span>
         </p>
         <p v-if="eventsOf(day.iso).length === 0" class="font-body text-xs text-ink-muted">
           sem eventos
@@ -138,7 +138,7 @@
       </div>
     </section>
 
-    <section v-else :aria-label="`Dia ${periodLabel}`" class="flex flex-col gap-3" :class="anchorIso < todayIso ? 'opacity-60' : undefined">
+    <section v-else :aria-label="`Dia ${periodLabel}`" class="flex flex-col gap-3">
       <p v-if="dayEvents.length === 0" class="max-w-prose rounded-[3px] border border-border bg-surface-raised p-4 font-body text-sm text-ink-muted">
         Nenhum evento neste dia com os filtros atuais.
       </p>
@@ -174,15 +174,24 @@ type View = typeof VIEWS[number]['value']
 
 const { query, category, format, onlyCfp, onlyFree } = useEventFilters()
 
-const now = useState<Date>('events:listing-now', () => new Date())
-const todayIso = now.value.toISOString().slice(0, 10)
+/**
+ * `useState` carries the build's clock into the payload, which a static site
+ * freezes: between deploys the highlighted "today" would lag behind the reader.
+ * The build date renders first, then the browser's own clock replaces it.
+ */
+const buildNow = useState<Date>('events:listing-now', () => new Date())
+const now = ref(buildNow.value)
+onMounted(() => {
+  now.value = new Date()
+})
+const todayIso = computed(() => now.value.toISOString().slice(0, 10))
 
 const view = ref<View>('mes')
 /** The day the period is anchored on; moving it moves the whole window. */
 const anchor = ref(new Date(Date.UTC(
-  now.value.getUTCFullYear(),
-  now.value.getUTCMonth(),
-  now.value.getUTCDate(),
+  buildNow.value.getUTCFullYear(),
+  buildNow.value.getUTCMonth(),
+  buildNow.value.getUTCDate(),
 )))
 
 const { data: events } = await useAsyncData<TechEvent[]>(
@@ -238,13 +247,25 @@ function eventsOf(iso: string): TechEvent[] {
   return eventsByDay.value.get(iso) ?? []
 }
 
-const anchorIso = computed(() => anchor.value.toISOString().slice(0, 10))
-
-/** Past days fade, today carries the accent, future days stay plain. */
+/**
+ * Past days recede, today carries the accent, future days stay plain.
+ *
+ * Past cells used to dim their whole box with `opacity-60`, which also dimmed
+ * the text inside them to 2.8:1 against the page: below the 4.5:1 a small label
+ * needs. The fade now lives in the surface, the border and the day number, so
+ * the content keeps its own contrast.
+ */
 function dayClass(iso: string): string {
-  if (iso === todayIso) return 'border-accent bg-accent/5'
-  if (iso < todayIso) return 'border-border bg-surface-raised opacity-60'
+  if (iso === todayIso.value) return 'border-accent bg-accent/5'
+  if (iso < todayIso.value) return 'border-border/60 bg-surface-raised/50'
   return 'border-border bg-surface-raised'
+}
+
+/** Today takes the accent, past days a quiet number, future days a full one. */
+function dayLabelClass(iso: string): string {
+  if (iso === todayIso.value) return 'text-accent'
+  if (iso < todayIso.value) return 'text-ink-muted'
+  return 'text-ink'
 }
 
 const days = computed(() => {
@@ -297,6 +318,7 @@ function step(direction: number): void {
 }
 
 function goToday(): void {
+  now.value = new Date()
   anchor.value = new Date(Date.UTC(now.value.getUTCFullYear(), now.value.getUTCMonth(), now.value.getUTCDate()))
 }
 

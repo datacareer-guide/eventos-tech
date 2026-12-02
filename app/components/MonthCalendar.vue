@@ -31,7 +31,7 @@
             <template v-if="cell.day !== null">
               <p
                 class="px-1 pt-0.5 font-body text-xs font-semibold tabular-nums"
-                :class="cell.iso === today ? 'text-accent' : 'text-ink-muted'"
+                :class="dayLabelClass(cell)"
               >
                 {{ cell.day }}<span v-if="cell.iso === today" class="sr-only"> (hoje)</span>
               </p>
@@ -65,10 +65,13 @@
       >
         <p
           class="font-body text-xs font-semibold tabular-nums"
-          :class="cell.iso === today ? 'text-accent' : 'text-ink-muted'"
+          :class="dayLabelClass(cell)"
         >
           {{ cell.day }} de {{ heading.split(' de ')[0] }}
           <span v-if="cell.iso === today">· hoje</span>
+        </p>
+        <p v-if="cell.events.length === 0" class="font-body text-xs text-ink-muted">
+          sem eventos
         </p>
         <CalendarEventCard v-for="event in cell.events" :key="event.path" :event="event" />
       </li>
@@ -85,7 +88,10 @@
  * tabular data; small screens render the same cells as a list, because a table
  * with 49 px columns cannot show a title.
  *
- * Past days fade, today carries the accent, future days stay plain.
+ * Past days recede, today carries the accent, future days stay plain. Past
+ * cells used to dim their whole box with `opacity-60`, text included, which put
+ * the day number and the cards' own labels at 2.8:1, below the 4.5:1 a small
+ * label needs; the fade now lives in the surface, the border and the number.
  */
 import type { TechEvent } from '~/types/event'
 import { buildMonthGrid } from '~/utils/calendar-grid'
@@ -117,12 +123,33 @@ const totalEvents = computed(() =>
   new Set(grid.value.weeks.flat().flatMap(cell => cell.events.map(event => event.path))).size,
 )
 
-const busyCells = computed(() => grid.value.weeks.flat().filter(cell => cell.day !== null && cell.events.length > 0))
+const busyCells = computed(() => {
+  const cells = grid.value.weeks.flat()
+  const withEvents = cells.filter(cell => cell.day !== null && cell.events.length > 0)
+  // Today earns a row even when empty: without it the list has no marker for
+  // the day the reader is looking at.
+  const todayCell = cells.find(cell => cell.iso === today.value)
+  if (todayCell && !withEvents.some(cell => cell.iso === todayCell.iso)) {
+    return [...withEvents, todayCell].sort((a, b) => (a.day ?? 0) - (b.day ?? 0))
+  }
+  return withEvents
+})
 
 function cellClass(cell: { day: number | null, iso: string | null, events: unknown[] }): string {
   if (cell.day === null) return 'border-border bg-surface-raised/40'
   if (cell.iso === today.value) return 'border-accent bg-accent/5'
-  if (today.value && cell.iso && cell.iso < today.value) return 'border-border bg-surface opacity-60'
+  if (isPast(cell)) return 'border-border/60 bg-surface-raised/50'
   return 'border-border bg-surface'
+}
+
+function isPast(cell: { day: number | null, iso: string | null }): boolean {
+  return !!today.value && cell.day !== null && !!cell.iso && cell.iso < today.value
+}
+
+/** Today takes the accent, past days a quiet number, future days a full one. */
+function dayLabelClass(cell: { day: number | null, iso: string | null }): string {
+  if (cell.iso === today.value) return 'text-accent'
+  if (isPast(cell)) return 'text-ink-muted'
+  return 'text-ink'
 }
 </script>
