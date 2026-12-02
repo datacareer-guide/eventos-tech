@@ -32,11 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Informational until typescript and vue-tsc are added to devDependencies;
-      # this step must not block a PR while the type surface is still being set up.
       - name: Typecheck
-        run: npx nuxi typecheck
-        continue-on-error: true
+        run: npm run typecheck
 
       - name: Lint
         run: npm run lint --if-present
@@ -44,6 +41,8 @@ jobs:
       - name: Test
         run: npm run test --if-present
 
+      # Until the Phase 1B content schema lands there is no validate:events script;
+      # `--if-present` keeps this step green while lint, test and typecheck fail closed.
       - name: Validate events
         run: npm run validate:events --if-present
 

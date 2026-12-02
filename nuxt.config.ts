@@ -1,14 +1,17 @@
+import tailwindcss from '@tailwindcss/vite'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
-    '@nuxtjs/tailwindcss',
     '@nuxt/content',
     '@nuxtjs/color-mode',
     '@nuxt/fonts',
-    'nuxt-og-image',
-    '@stefanobartoletti/nuxt-social-share'
+    '@nuxt/eslint',
   ],
-  css: [],
+  css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   colorMode: {
     classSuffix: '',
     preference: 'light',
@@ -18,31 +21,16 @@ export default defineNuxtConfig({
     buildAssetsDir: 'assets',
     head: {
       htmlAttrs: {
-        lang: 'en'
-      }
-    }
-  },
-  content: {
-    documentDriven: true
+        lang: 'pt-BR',
+      },
+    },
   },
   nitro: {
-    preset: 'github-pages',
+    preset: 'cloudflare-pages',
     prerender: {
-      failOnError: false,
-      ignore: [
-        '/api/_content',
-        '/assets/builds'
-      ]
-    }
-  
+      crawlLinks: true,
+      failOnError: true,
+    },
   },
-  compatibilityDate: '2025-01-01',
-  devtools: { enabled: true },
-  tailwindcss: {
-    exposeConfig: true,
-    viewer: true,
-  },
-  socialShare: {
-    baseUrl: 'https://eventos.cadumagalhaes.dev'
-  }
+  compatibilityDate: '2026-01-01',
 })
