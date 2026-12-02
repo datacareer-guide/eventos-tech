@@ -32,11 +32,13 @@
       </h3>
 
       <div class="flex flex-col gap-1">
-        <p class="font-pixel text-base text-ink tabular-nums">
-          {{ dateLabel }}
+        <p class="flex items-center gap-1.5 font-pixel text-base text-ink tabular-nums">
+          <CalendarDaysIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          <span>{{ dateLabel }}</span>
         </p>
-        <p class="font-body text-sm text-ink-muted">
-          {{ locationLabel }}
+        <p class="flex items-start gap-1.5 font-body text-sm text-ink-muted">
+          <MapPinIcon class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <span class="break-words">{{ locationLabel }}</span>
         </p>
       </div>
 
@@ -44,8 +46,9 @@
         {{ note }}
       </p>
 
-      <span class="mt-auto font-body text-sm font-semibold text-accent">
+      <span class="mt-auto inline-flex items-center gap-1 font-body text-sm font-semibold text-accent">
         Ver evento
+        <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
       </span>
     </div>
   </NuxtLink>
@@ -59,6 +62,7 @@
  * empty banner, a larger title, an accent rule and one extra fact (CFP
  * deadline or price), so a missing image never leaves a hole in the grid.
  */
+import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/vue/16/solid'
 import type { EventFormat, TechEvent } from '~/types/event'
 import {
   formatDateRange,
