@@ -13,7 +13,9 @@
       height="320"
       loading="lazy"
       decoding="async"
-      class="aspect-[2/1] w-full border-b border-border object-cover"
+      class="aspect-[2/1] w-full border-b border-border"
+      :class="[fitClass, letterboxed ? 'bg-surface-raised p-3' : undefined]"
+      @load="onImageLoad"
       @error="imageFailed = true"
     >
 
@@ -79,7 +81,7 @@ const props = defineProps<{
 }>()
 
 const imageFailed = ref(false)
-const imgEl = ref<HTMLImageElement | null>(null)
+const { imgEl, onImageLoad, letterboxed, fitClass } = useImageFit()
 
 // A remote banner that already failed before hydration never fires @error, so
 // the prerendered <img> would sit there broken. Re-check naturalWidth on mount.

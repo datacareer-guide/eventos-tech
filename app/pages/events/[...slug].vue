@@ -2,11 +2,14 @@
   <article v-if="page" class="flex flex-col gap-8">
     <img
       v-if="imageSrc && !heroFailed"
+      ref="imgEl"
       :src="imageSrc"
       :alt="imageAlt"
       width="1120"
       height="560"
-      class="aspect-[2/1] w-full rounded-[3px] border border-border object-cover"
+      class="aspect-[2/1] w-full rounded-[3px] border border-border"
+      :class="[fitClass, letterboxed ? 'bg-surface-raised p-6' : undefined]"
+      @load="onImageLoad"
       @error="heroFailed = true"
     >
 
@@ -319,6 +322,7 @@ const TICKET_LABELS: Record<TicketStatus, string> = {
 
 const imageSrc = computed(() => sanitizeImageSrc(page.value?.image?.src))
 const heroFailed = ref(false)
+const { imgEl, onImageLoad, letterboxed, fitClass } = useImageFit()
 const imageAlt = computed(() => page.value?.image?.alt ?? page.value?.name ?? '')
 
 /** Editing an event is a Git edit today (docs/CURATION.md), so the link opens
