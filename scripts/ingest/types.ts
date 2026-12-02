@@ -141,9 +141,17 @@ export function clock(options: AdapterOptions | undefined): Date {
   return options?.now ?? new Date()
 }
 
-/** Default `fetch`; adapters must never import `node:http` directly. */
+/** Shared per-request deadline, including response body reads. */
 export function http(options: AdapterOptions | undefined): typeof fetch {
-  return options?.fetchImpl ?? globalThis.fetch
+  const fetchImpl = options?.fetchImpl ?? globalThis.fetch
+  return (input, init) => {
+    const deadline = AbortSignal.timeout(15_000)
+    const callerSignal = init?.signal === undefined && input instanceof Request
+      ? input.signal
+      : init?.signal
+    const signal = callerSignal ? AbortSignal.any([callerSignal, deadline]) : deadline
+    return fetchImpl(input, { ...init, signal })
+  }
 }
 
 /** ISO datetime with milliseconds, the shape `fetchedAt`/`verifiedAt` expect. */

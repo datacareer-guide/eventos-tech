@@ -5,10 +5,10 @@
  * Luma or Sessionize being up, which is exactly what a smoke alarm is for.
  */
 
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { afterAll, describe, expect, it } from 'vitest'
+import { dirname, join } from 'node:path'
+import { afterAll, describe, expect, it, vi } from 'vitest'
 
 import { parseMarkdownFrontmatter } from '../scripts/events-validate'
 import { eventFrontmatterStrictSchema } from '../shared/event-schema'
@@ -46,7 +46,7 @@ import {
   writePlannedEvents,
 } from '../scripts/ingest/normalize'
 import { formatReport, parseArgs, runIngest, zeroResultWarnings } from '../scripts/ingest/run'
-import type { CandidateEvent } from '../scripts/ingest/types'
+import { http, type CandidateEvent } from '../scripts/ingest/types'
 
 const NOW = new Date('2026-12-02T12:00:00.000Z')
 const FETCHED_AT = '2026-12-02T12:00:00.000Z'
@@ -206,7 +206,7 @@ describe('frontmatter and file rendering', () => {
     )
     const body = renderBody(frontmatter, NOW)
     expect(body).toContain('12 de dezembro de 2026')
-    expect(body).toContain('Recife (PE)')
+    expect(body).toContain('Recife, PE')
     // The provider copy is never reused, only cited.
     expect(body).not.toContain('O maior e melhor evento de cultura DevOps')
     expect(body).toContain('A chamada de propostas encerrou em 31 de agosto de 2026')
@@ -294,6 +294,35 @@ describe('planIngest', () => {
     const again = planIngest([candidate({ name: 'DevOpsDays Recife 2026' })], { root, now: NOW })
     expect(again.planned).toHaveLength(0)
     expect(readFileSync(join(root, 'content/events/2026/devopsdays-recife-2026.md'), 'utf8')).toBe(before)
+  })
+})
+
+describe('ingestion I/O', () => {
+  it('preserves a curator file created after planning', () => {
+    const root = fixtureRoot()
+    const plan = planIngest([candidate()], { root, now: NOW })
+    expect(plan.planned).toHaveLength(1)
+    const path = plan.planned[0]!.absolutePath
+    mkdirSync(dirname(path), { recursive: true })
+    writeFileSync(path, 'curator edit')
+
+    expect(() => writePlannedEvents(plan)).toThrow(/EEXIST/)
+    expect(readFileSync(path, 'utf8')).toBe('curator edit')
+  })
+
+  it('passes a bounded abort signal to every adapter request', async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('ok'))
+    const deadline = vi.spyOn(AbortSignal, 'timeout')
+    try {
+      await http({ fetchImpl })('https://example.com', { headers: { accept: 'text/plain' } })
+      expect(deadline).toHaveBeenCalledWith(15_000)
+      expect(fetchImpl).toHaveBeenCalledWith('https://example.com', {
+        headers: { accept: 'text/plain' },
+        signal: expect.any(AbortSignal),
+      })
+    } finally {
+      deadline.mockRestore()
+    }
   })
 })
 

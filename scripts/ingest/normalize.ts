@@ -267,7 +267,7 @@ export function buildFrontmatterInput(
 export function renderBody(frontmatter: EventFrontmatter, now: Date = new Date()): string {
   const place = frontmatter.city
     ? frontmatter.state
-      ? `${frontmatter.city} (${frontmatter.state})`
+      ? `${frontmatter.city}, ${frontmatter.state}`
       : frontmatter.city
     : null
   const when = humanDatePtBr(frontmatter.startDate ?? null, frontmatter.endDate ?? null)
@@ -569,7 +569,7 @@ export function writePlannedEvents(plan: IngestPlan): string[] {
   const written: string[] = []
   for (const event of plan.planned) {
     mkdirSync(dirname(event.absolutePath), { recursive: true })
-    writeFileSync(event.absolutePath, event.markdown, 'utf8')
+    writeFileSync(event.absolutePath, event.markdown, { encoding: 'utf8', flag: 'wx' })
     written.push(event.path)
   }
   return written
