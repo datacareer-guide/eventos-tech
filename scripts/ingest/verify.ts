@@ -3,8 +3,11 @@
  * organiser's own page has to agree with the provider record.
  *
  * Extraction is deterministic, in order of preference: a schema.org `Event`
- * JSON-LD block, then a Portuguese date in the visible text. No model runs here,
- * so an unreadable page becomes `tbd` instead of a guess.
+ * JSON-LD block, the `__NEXT_DATA__` payload sites like Sympla render from, a
+ * host-specific extractor (`./extractors/sources.ts`), any other JSON payload
+ * that names the event, then a Portuguese date in the visible text and in the
+ * meta description. No model runs here, so an unreadable page becomes `tbd`
+ * instead of a guess.
  *
  * Decisions:
  * - `confirmado`  the official page states a date range that contains ours.
@@ -16,6 +19,18 @@
  */
 
 import { http, type AdapterOptions, type CandidateEvent } from './types'
+import {
+  deaccent,
+  hostOf,
+  isoDay,
+  MONTHS,
+  textOf,
+  type ExtractHint,
+  type PageFacts,
+} from './extractors/facts'
+import { extractByHost, parseJsonPayload, parseNextDataEvent } from './extractors/sources'
+
+export type { ExtractHint, PageFacts, PageFactsSource } from './extractors/facts'
 
 export type VerificationDecision =
   | 'confirmado'
@@ -25,14 +40,6 @@ export type VerificationDecision =
   | 'inacessivel'
   /** The event already ended: nobody needs its date confirmed. */
   | 'ignorado'
-
-export interface PageFacts {
-  startDate: string | null
-  endDate: string | null
-  city: string | null
-  name: string | null
-  source: 'json-ld' | 'text'
-}
 
 export interface VerificationResult {
   decision: VerificationDecision
@@ -47,67 +54,83 @@ export interface VerificationResult {
   note: string
 }
 
-const MONTHS = [
-  'janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho',
-  'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
-]
-
-function deaccent(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '')
-}
-
-function isoDay(value: string | null | undefined): string | null {
-  if (!value) return null
-  const parsed = Date.parse(value)
-  if (Number.isNaN(parsed)) return null
-  return new Date(parsed).toISOString().slice(0, 10)
-}
-
-function textOf(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-}
-
 /** `12 de dezembro de 2026`, `9 a 10 de dezembro de 2026`, `9 e 10/12/2026`. */
-export function parsePortugueseDates(html: string): { start: string | null, end: string | null } {
+/**
+ * Portuguese dates on a page, preferring the edition the record claims.
+ *
+ * An organiser page often carries several editions at once: GTER's site lists
+ * "15 e 16 de dezembro de 2025" under Edições anteriores next to the 2026
+ * meeting. Taking the first match read the past edition and reported a false
+ * divergence, so the page is asked for the year the record already carries, and
+ * a page that has no date in that year yields nothing rather than a guess.
+ */
+export function parsePortugueseDates(
+  html: string,
+  options: { expectedYear?: string | null } = {},
+): { start: string | null, end: string | null } {
   const text = deaccent(textOf(html).toLowerCase())
+  const candidates: { start: string, end: string | null, year: string }[] = []
 
-  const range = text.match(
-    /(\d{1,2})\s*(?:a|e|-|ate)\s*(\d{1,2})\s*de\s*([a-z]+)\s*de\s*(\d{4})/,
-  )
-  if (range) {
-    const [, from, to, month, year] = range
+  for (const match of text.matchAll(/(\d{1,2})\s*(?:a|e|-|ate)\s*(\d{1,2})\s*de\s*([a-z]+)\s*de\s*(\d{4})/g)) {
+    const [, from, to, month, year] = match
     const index = MONTHS.indexOf(month ?? '')
-    if (index >= 0) {
-      const mm = String(index + 1).padStart(2, '0')
-      return {
-        start: `${year}-${mm}-${String(from).padStart(2, '0')}`,
-        end: `${year}-${mm}-${String(to).padStart(2, '0')}`,
-      }
-    }
+    if (index < 0) continue
+    const mm = String(index + 1).padStart(2, '0')
+    candidates.push({
+      start: `${year}-${mm}-${String(from).padStart(2, '0')}`,
+      end: `${year}-${mm}-${String(to).padStart(2, '0')}`,
+      year: String(year),
+    })
   }
 
-  const single = text.match(/(\d{1,2})\s*de\s*([a-z]+)\s*de\s*(\d{4})/)
-  if (single) {
-    const [, day, month, year] = single
+  for (const match of text.matchAll(/(\d{1,2})\s*de\s*([a-z]+)\s*de\s*(\d{4})/g)) {
+    const [, day, month, year] = match
     const index = MONTHS.indexOf(month ?? '')
-    if (index >= 0) {
-      const date = `${year}-${String(index + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-      return { start: date, end: null }
-    }
+    if (index < 0) continue
+    const iso = `${year}-${String(index + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    if (candidates.some(candidate => candidate.start === iso || candidate.end === iso)) continue
+    candidates.push({ start: iso, end: null, year: String(year) })
   }
 
-  const numeric = text.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/)
-  if (numeric) {
-    const [, day, month, year] = numeric
-    const date = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-    return { start: date, end: null }
+  for (const match of text.matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)) {
+    const [, day, month, year] = match
+    const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    if (candidates.some(candidate => candidate.start === iso || candidate.end === iso)) continue
+    candidates.push({ start: iso, end: null, year: String(year) })
   }
 
-  return { start: null, end: null }
+  if (candidates.length === 0) return { start: null, end: null }
+
+  const expectedYear = options.expectedYear ?? null
+  const sameYear = expectedYear ? candidates.filter(candidate => candidate.year === expectedYear) : candidates
+
+  // The page names another edition and not this one: say nothing.
+  if (expectedYear && sameYear.length === 0) return { start: null, end: null }
+
+  const explicitRange = sameYear.find(candidate => candidate.end)
+  if (explicitRange) return { start: explicitRange.start, end: explicitRange.end }
+
+  // A page carries deadlines as well as the meeting: "17/10/2026" for the prize
+  // and "07 e 08 de dezembro de 2026" for the event. The event is the cluster of
+  // adjacent days, not the earliest date on the page.
+  const days = [...new Set(sameYear.map(candidate => candidate.start))].sort()
+  if (days.length === 1) return { start: days[0] ?? null, end: null }
+
+  const clusters: string[][] = []
+  for (const day of days) {
+    const current = clusters.at(-1)
+    const previous = current?.at(-1)
+    const adjacent = previous
+      && previous.slice(0, 7) === day.slice(0, 7)
+      && Number(day.slice(8, 10)) - Number(previous.slice(8, 10)) <= 3
+
+    if (adjacent) current!.push(day)
+    else clusters.push([day])
+  }
+
+  const biggest = clusters.sort((left, right) => right.length - left.length)[0] ?? []
+  if (biggest.length < 2) return { start: null, end: null }
+  return { start: biggest[0]!, end: biggest.at(-1)! }
 }
 
 function collectJsonLdNodes(value: unknown, out: Record<string, unknown>[]): void {
@@ -174,21 +197,36 @@ function metaText(html: string): string {
   return values.join(' ')
 }
 
-export function extractFacts(html: string): PageFacts | null {
+/**
+ * The first readable date on a page, in order of preference. `hint` names the
+ * event, which a season page needs to pick the right edition out of its cards.
+ * When nothing readable is left, the last extractor that at least recognised the
+ * page is returned: its name is what tells a curator which source to look at.
+ */
+export function extractFacts(html: string, hint: ExtractHint = {}): PageFacts | null {
   const jsonLd = parseJsonLdEvent(html)
   if (jsonLd?.startDate) return jsonLd
 
-  const text = parsePortugueseDates(html)
+  const nextData = parseNextDataEvent(html)
+  if (nextData?.startDate) return nextData
+
+  const byHost = extractByHost(hostOf(hint.url), html, hint)
+  if (byHost?.startDate) return byHost
+
+  const payload = parseJsonPayload(html, hint)
+  if (payload?.startDate) return payload
+
+  const text = parsePortugueseDates(html, { expectedYear: hint.expectedYear })
   if (text.start) {
     return { startDate: text.start, endDate: text.end, city: null, name: null, source: 'text' }
   }
 
-  const meta = parsePortugueseDates(metaText(html))
+  const meta = parsePortugueseDates(metaText(html), { expectedYear: hint.expectedYear })
   if (meta.start) {
     return { startDate: meta.start, endDate: meta.end, city: null, name: null, source: 'text' }
   }
 
-  return jsonLd
+  return jsonLd ?? nextData ?? byHost ?? payload
 }
 
 /** A date-only value (`2026-12-02`) means the whole day, so an event today is
@@ -255,13 +293,19 @@ export async function verifyCandidate(
   }
 
   const html = await response.text()
-  const facts = extractFacts(html)
+  const host = hostOf(url)
+  const facts = extractFacts(html, {
+    name: candidate.name,
+    url,
+    expectedYear: candidate.startDate?.slice(0, 4) ?? null,
+  })
 
   if (!facts?.startDate) {
+    const read = facts ? 'página lida, sem data legível' : 'página lida, sem bloco legível'
     return {
       ...base,
       status: response.status,
-      note: facts ? 'página lida, sem data legível' : 'página lida, sem bloco legível',
+      note: host ? `${read} em ${host}` : read,
     }
   }
 
