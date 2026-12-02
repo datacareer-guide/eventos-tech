@@ -54,6 +54,13 @@
         >
           Eventos passados
         </NuxtLink>
+        <NuxtLink
+          v-if="stats.announced"
+          to="/anunciados"
+          class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+        >
+          {{ stats.announced }} por confirmar
+        </NuxtLink>
       </div>
     </section>
 
@@ -70,6 +77,7 @@
         :error="loadError"
         :retry="refresh"
         :show-archive="false"
+        hide-tbd
       />
     </section>
   </div>
@@ -77,7 +85,7 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
-import { isC4pActive, isEventPast, sortEventsForListing } from '~/utils/event-time'
+import { isC4pActive, isEventPast, isEventTbd, sortEventsForListing } from '~/utils/event-time'
 import { useEventFilters } from '~/composables/useEventFilters'
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
@@ -112,10 +120,16 @@ const now = useState<Date>('events:listing-now', () => new Date())
 
 const stats = computed(() => {
   const upcoming = (events.value ?? []).filter(event => !isEventPast(event, now.value))
-  const cities = new Set(upcoming.map(event => event.city).filter(Boolean))
-  const cfp = upcoming.filter(event => isC4pActive(event.c4p, now.value))
+  const dated = upcoming.filter(event => !isEventTbd(event))
+  const cities = new Set(dated.map(event => event.city).filter(Boolean))
+  const cfp = dated.filter(event => isC4pActive(event.c4p, now.value))
 
-  return { upcoming: upcoming.length, cities: cities.size, cfp: cfp.length }
+  return {
+    upcoming: dated.length,
+    cities: cities.size,
+    cfp: cfp.length,
+    announced: upcoming.filter(event => isEventTbd(event)).length,
+  }
 })
 
 useSeoMeta({

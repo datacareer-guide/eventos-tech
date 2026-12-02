@@ -100,6 +100,7 @@ const navItems: NavItem[] = [
   { label: '2026', to: '/events/2026', exact: false },
   { label: '2025', to: '/events/2025', exact: false },
   { label: 'Passados', to: '/arquivo', exact: false },
+  { label: 'Anunciados', to: '/anunciados', exact: false },
   { label: 'Submeter', to: 'https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml', exact: false, external: true },
   { label: 'Sobre', to: '/sobre', exact: false },
 ]

@@ -209,6 +209,8 @@ const props = withDefaults(
     itemsPerPage?: number
     /** The archive lives on its own page on the home listing; year hubs keep it. */
     showArchive?: boolean
+    /** Events whose date is not confirmed live on /anunciados instead of the listing. */
+    hideTbd?: boolean
   }>(),
   {
     loading: false,
@@ -216,6 +218,7 @@ const props = withDefaults(
     retry: undefined,
     itemsPerPage: 9,
     showArchive: true,
+    hideTbd: false,
   },
 )
 
@@ -317,7 +320,7 @@ const upcomingGroups = computed<MonthGroup[]>(() => {
   }
 
   const groups = groupByMonth(dated)
-  if (undated.length) {
+  if (undated.length && !props.hideTbd) {
     groups.push({ key: 'tbd', label: TBD_GROUP_LABEL, events: undated })
   }
   return groups
