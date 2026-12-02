@@ -1,80 +1,325 @@
 <template>
-  <div class="flex flex-col gap-8">
+  <div class="flex flex-col gap-6">
     <header class="flex max-w-prose flex-col gap-2">
       <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
         Calendário
       </h1>
       <p class="font-body text-base text-ink-muted">
-        A agenda mês a mês, do mês corrente até a última data confirmada. Eventos de vários
-        dias aparecem em todos os dias que ocupam.
-      </p>
-      <p>
-        <NuxtLink
-          to="/"
-          class="inline-flex min-h-11 items-center font-body text-sm font-semibold text-accent transition-colors duration-150 hover:text-accent-strong sm:min-h-10"
-        >
-          Ver a lista completa
-        </NuxtLink>
+        A agenda em mês, semana ou dia. Um evento de vários dias aparece em todos os dias que
+        ocupa.
       </p>
     </header>
 
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex rounded-[2px] border border-border-strong" role="group" aria-label="Escala do calendário">
+          <button
+            v-for="option in VIEWS"
+            :key="option.value"
+            type="button"
+            class="inline-flex min-h-11 items-center px-3 font-body text-sm font-semibold transition-colors duration-150 sm:min-h-10"
+            :class="view === option.value ? 'bg-accent text-surface' : 'text-ink hover:text-accent'"
+            :aria-pressed="view === option.value"
+            @click="view = option.value"
+          >
+            {{ option.label }}
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            class="inline-flex size-11 items-center justify-center rounded-[2px] border border-border-strong text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:size-10"
+            :aria-label="previousLabel"
+            @click="step(-1)"
+          >
+            <ChevronLeftIcon class="size-4" aria-hidden="true" />
+          </button>
+          <p class="min-w-40 text-center font-pixel text-lg font-bold text-ink tabular-nums">
+            {{ periodLabel }}
+          </p>
+          <button
+            type="button"
+            class="inline-flex size-11 items-center justify-center rounded-[2px] border border-border-strong text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:size-10"
+            :aria-label="nextLabel"
+            @click="step(1)"
+          >
+            <ChevronRightIcon class="size-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong px-3 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+            @click="goToday"
+          >
+            Hoje
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="flex min-w-48 flex-1 flex-col gap-1">
+          <span class="font-body text-sm font-semibold text-ink">Buscar</span>
+          <input
+            v-model="query"
+            type="search"
+            placeholder="Nome, cidade ou venue"
+            class="min-h-10 w-full rounded-[2px] border border-border-strong bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-ink-muted"
+          >
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-body text-sm font-semibold text-ink">Formato</span>
+          <select
+            v-model="format"
+            class="min-h-10 rounded-[2px] border border-border-strong bg-surface px-3 py-2 font-body text-base text-ink"
+          >
+            <option value="">
+              Todos
+            </option>
+            <option value="in-person">
+              Presencial
+            </option>
+            <option value="online">
+              Online
+            </option>
+            <option value="hybrid">
+              Híbrido
+            </option>
+          </select>
+        </label>
+
+        <button
+          type="button"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border px-3 font-body text-sm font-semibold transition-colors duration-150 sm:min-h-10"
+          :class="onlyCfp ? 'border-status-info bg-status-info-surface text-status-info' : 'border-border-strong text-ink'"
+          :aria-pressed="onlyCfp"
+          @click="onlyCfp = !onlyCfp"
+        >
+          <MegaphoneIcon class="size-4" aria-hidden="true" />
+          CFP aberto
+        </button>
+
+        <button
+          type="button"
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border px-3 font-body text-sm font-semibold transition-colors duration-150 sm:min-h-10"
+          :class="onlyFree ? 'border-status-success bg-status-success-surface text-status-success' : 'border-border-strong text-ink'"
+          :aria-pressed="onlyFree"
+          @click="onlyFree = !onlyFree"
+        >
+          <CheckCircleIcon class="size-4" aria-hidden="true" />
+          Gratuito
+        </button>
+      </div>
+
+      <p role="status" class="font-body text-sm text-ink-muted tabular-nums">
+        {{ periodEvents.length }} evento{{ periodEvents.length === 1 ? '' : 's' }} no período,
+        {{ visibleEvents.length }} com os filtros
+      </p>
+    </div>
+
     <MonthCalendar
-      v-for="month in months"
-      :key="`${month.year}-${month.month}`"
-      :year="month.year"
-      :month="month.month"
-      :events="month.events"
+      v-if="view === 'mes'"
+      :year="anchor.getUTCFullYear()"
+      :month="anchor.getUTCMonth() + 1"
+      :events="visibleEvents"
     />
 
-    <p
-      v-if="!months.length"
-      class="max-w-prose rounded-[3px] border border-border bg-surface-raised p-4 font-body text-sm text-ink-muted"
+    <section
+      v-else-if="view === 'semana'"
+      :aria-label="`Semana de ${periodLabel}`"
+      class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-7"
     >
-      Nenhum evento futuro com data. Os passados ficam em <NuxtLink to="/arquivo" class="font-semibold text-accent">/arquivo</NuxtLink>.
-    </p>
+      <div
+        v-for="day in days"
+        :key="day.iso"
+        class="flex min-h-24 flex-col gap-2 rounded-[3px] border border-border bg-surface-raised p-2"
+        :class="day.iso === todayIso ? 'border-accent' : undefined"
+      >
+        <p class="font-body text-xs font-semibold text-ink-muted tabular-nums">
+          {{ day.weekday }} {{ day.day }}
+        </p>
+        <p v-if="eventsOf(day.iso).length === 0" class="font-body text-xs text-ink-muted">
+          sem eventos
+        </p>
+        <CalendarEventCard v-for="event in eventsOf(day.iso)" :key="event.path" :event="event" />
+      </div>
+    </section>
+
+    <section v-else :aria-label="`Dia ${periodLabel}`" class="flex flex-col gap-3">
+      <p v-if="dayEvents.length === 0" class="max-w-prose rounded-[3px] border border-border bg-surface-raised p-4 font-body text-sm text-ink-muted">
+        Nenhum evento neste dia com os filtros atuais.
+      </p>
+      <CalendarEventCard v-for="event in dayEvents" :key="event.path" :event="event" />
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import {
+  CheckCircleIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MegaphoneIcon,
+} from '@heroicons/vue/16/solid'
 import type { TechEvent } from '~/types/event'
-import { monthsBetween } from '~/utils/calendar-grid'
-import { sortEventsForListing } from '~/utils/event-time'
+import { useEventFilters } from '~/composables/useEventFilters'
+import { weekDays, weekStart } from '~/utils/calendar-grid'
+import { normalizeCategoryKey } from '#shared/taxonomy'
+import { isC4pActive } from '~/utils/event-time'
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
 const TITLE = 'Calendário'
-const DESCRIPTION = 'A agenda de eventos de tecnologia no Brasil, mês a mês.'
+const DESCRIPTION = 'A agenda de eventos de tecnologia no Brasil em mês, semana ou dia.'
+
+const VIEWS = [
+  { value: 'mes', label: 'Mês' },
+  { value: 'semana', label: 'Semana' },
+  { value: 'dia', label: 'Dia' },
+] as const
+
+type View = typeof VIEWS[number]['value']
+
+const { query, category, format, onlyCfp, onlyFree } = useEventFilters()
 
 const now = useState<Date>('events:listing-now', () => new Date())
+const todayIso = now.value.toISOString().slice(0, 10)
 
-const { data: events } = await useAsyncData<TechEvent[]>('events:calendar', async () => {
-  const rows = await queryCollection('events').all()
-  return sortEventsForListing(rows.filter(row => /^\/events\/\d{4}\//.test(row.path)))
+const view = ref<View>('mes')
+/** The day the period is anchored on; moving it moves the whole window. */
+const anchor = ref(new Date(Date.UTC(
+  now.value.getUTCFullYear(),
+  now.value.getUTCMonth(),
+  now.value.getUTCDate(),
+)))
+
+const { data: events } = await useAsyncData<TechEvent[]>(
+  'events:calendar',
+  async () => {
+    const rows = await queryCollection('events').all()
+    return rows.filter(row => /^\/events\/\d{4}\//.test(row.path))
+  },
+)
+
+const visibleEvents = computed(() => {
+  const needle = query.value.trim().toLowerCase()
+
+  return (events.value ?? []).filter((event) => {
+    if (!event.startDate) return false
+    if (needle) {
+      const haystack = [event.name, event.city, event.venue].filter(Boolean).join(' ').toLowerCase()
+      if (!haystack.includes(needle)) return false
+    }
+    if (category.value) {
+      const matches = (event.categories ?? []).some(value => normalizeCategoryKey(value) === category.value)
+      if (!matches) return false
+    }
+    if (format.value && event.format !== format.value) return false
+    if (onlyCfp.value && !isC4pActive(event.c4p, now.value)) return false
+    if (onlyFree.value && !(event.isFree === true || event.price?.from === 0)) return false
+    return true
+  })
 })
 
-const upcoming = computed(() => {
-  const today = now.value.toISOString().slice(0, 10)
-  return (events.value ?? []).filter(event => event.startDate && event.startDate.slice(0, 10) >= today)
+/** Every day an event occupies, so a multi-day event shows on each of them. */
+const eventsByDay = computed(() => {
+  const map = new Map<string, TechEvent[]>()
+
+  for (const event of visibleEvents.value) {
+    const start = (event.startDate ?? '').slice(0, 10)
+    if (!start) continue
+    const end = (event.endDate ?? event.startDate ?? '').slice(0, 10) || start
+    let cursor = start
+    let guard = 0
+    while (cursor <= end && guard < 90) {
+      map.set(cursor, [...(map.get(cursor) ?? []), event])
+      const next = new Date(`${cursor}T12:00:00Z`)
+      next.setUTCDate(next.getUTCDate() + 1)
+      cursor = next.toISOString().slice(0, 10)
+      guard += 1
+    }
+  }
+  return map
 })
 
-const months = computed(() => {
-  const list = upcoming.value
-  if (list.length === 0) return []
+function eventsOf(iso: string): TechEvent[] {
+  return eventsByDay.value.get(iso) ?? []
+}
 
-  const first = now.value
-  const last = new Date(list.map(event => event.startDate ?? '').sort().at(-1) ?? now.value)
-  // A month with no event is noise; the reader wants the ones that have one.
-  const withEvents = new Set(
-    list.map(event => (event.startDate ?? '').slice(0, 7)),
-  )
-
-  return monthsBetween(first, last)
-    .filter(({ year, month }) => withEvents.has(`${year}-${String(month).padStart(2, '0')}`))
-    .map(({ year, month }) => ({
-      year,
-      month,
-      events: list.filter(event => (event.startDate ?? '').slice(0, 7) === `${year}-${String(month).padStart(2, '0')}`),
-    }))
+const days = computed(() => {
+  if (view.value === 'semana') return weekDays(anchor.value)
+  return [{ iso: anchor.value.toISOString().slice(0, 10), weekday: '', day: anchor.value.getUTCDate() }]
 })
+
+/** Every event that touches the visible period, counted once. */
+const periodEvents = computed(() => {
+  const unique = new Map<string, TechEvent>()
+
+  if (view.value === 'mes') {
+    const prefix = `${anchor.value.getUTCFullYear()}-${String(anchor.value.getUTCMonth() + 1).padStart(2, '0')}`
+    for (const [iso, list] of eventsByDay.value) {
+      if (!iso.startsWith(prefix)) continue
+      for (const event of list) unique.set(event.path, event)
+    }
+  }
+  else if (view.value === 'semana') {
+    for (const day of weekDays(anchor.value)) {
+      for (const event of eventsOf(day.iso)) unique.set(event.path, event)
+    }
+  }
+  else {
+    for (const event of dayEvents.value) unique.set(event.path, event)
+  }
+
+  return [...unique.values()]
+})
+
+const dayEvents = computed(() => eventsOf(anchor.value.toISOString().slice(0, 10)))
+
+const periodLabel = computed(() => {
+  const date = anchor.value
+  if (view.value === 'mes') {
+    const label = date.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    return label.charAt(0).toUpperCase() + label.slice(1)
+  }
+  if (view.value === 'dia') {
+    return date.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  }
+  const start = weekStart(date)
+  const end = new Date(start.getTime() + 6 * 86_400_000)
+  return `${start.getUTCDate()}/${start.getUTCMonth() + 1} a ${end.getUTCDate()}/${end.getUTCMonth() + 1}`
+})
+
+const stepLabels = computed(() => {
+  if (view.value === 'mes') return { previous: 'Mês anterior', next: 'Próximo mês' }
+  if (view.value === 'semana') return { previous: 'Semana anterior', next: 'Próxima semana' }
+  return { previous: 'Dia anterior', next: 'Próximo dia' }
+})
+const previousLabel = computed(() => stepLabels.value.previous)
+const nextLabel = computed(() => stepLabels.value.next)
+
+function step(direction: number): void {
+  const date = new Date(anchor.value.getTime())
+  if (view.value === 'mes') {
+    date.setUTCDate(1)
+    date.setUTCMonth(date.getUTCMonth() + direction)
+    if (direction < 0) {
+      // Land on the last day of the previous month instead of skipping one.
+      date.setUTCMonth(date.getUTCMonth() + 1)
+      date.setUTCDate(0)
+    }
+  }
+  else if (view.value === 'semana') {
+    date.setUTCDate(date.getUTCDate() + 7 * direction)
+  }
+  else {
+    date.setUTCDate(date.getUTCDate() + direction)
+  }
+  anchor.value = date
+}
+
+function goToday(): void {
+  anchor.value = new Date(Date.UTC(now.value.getUTCFullYear(), now.value.getUTCMonth(), now.value.getUTCDate()))
+}
 
 useSeoMeta({
   title: `${TITLE} · Eventos Tech`,

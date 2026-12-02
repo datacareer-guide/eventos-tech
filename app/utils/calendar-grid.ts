@@ -124,3 +124,42 @@ export function monthsBetween(from: Date, to: Date): { year: number, month: numb
   }
   return months
 }
+
+/** Monday of the week that contains `date`, as a UTC midnight Date. */
+export function weekStart(date: Date): Date {
+  const day = date.getUTCDay()
+  const offset = (day + 6) % 7
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate() - offset))
+}
+
+/** The seven days of the week that contains `date`, Monday first. */
+export function weekDays(date: Date): { iso: string, weekday: string, day: number }[] {
+  const start = weekStart(date)
+  const labels = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom']
+  return Array.from({ length: 7 }, (_, index) => {
+    const current = new Date(start.getTime() + index * 86_400_000)
+    const iso = current.toISOString().slice(0, 10)
+    return { iso, weekday: labels[index]!, day: current.getUTCDate() }
+  })
+}
+
+/** `2026-12` -> `{ year, month }`, or null when the shape is wrong. */
+export function parseMonthKey(key: string | null | undefined): { year: number, month: number } | null {
+  if (!key) return null
+  const match = /^(\d{4})-(\d{2})$/.exec(key)
+  if (!match) return null
+  const year = Number(match[1])
+  const month = Number(match[2])
+  if (month < 1 || month > 12) return null
+  return { year, month }
+}
+
+/** Steps a month key forward or back, keeping the `YYYY-MM` shape. */
+export function shiftMonth({ year, month }: { year: number, month: number }, delta: number): { year: number, month: number } {
+  const zeroBased = year * 12 + (month - 1) + delta
+  return { year: Math.floor(zeroBased / 12), month: (zeroBased % 12) + 1 }
+}
+
+export function monthKey({ year, month }: { year: number, month: number }): string {
+  return `${year}-${String(month).padStart(2, '0')}`
+}

@@ -34,15 +34,9 @@
               </p>
               <ul class="flex list-none flex-col gap-0.5 px-0.5 pb-1">
                 <li v-for="event in cell.events.slice(0, 2)" :key="event.path">
-                  <NuxtLink
-                    :to="event.path"
-                    class="flex min-h-6 items-center truncate rounded-[2px] border border-border-strong bg-surface-raised px-1 font-body text-xs leading-4 text-ink transition-colors duration-150 hover:border-accent hover:text-accent"
-                    :title="event.name"
-                  >
-                    {{ event.name }}
-                  </NuxtLink>
+                  <CalendarEventCard :event="event" compact />
                 </li>
-                <li v-if="cell.events.length > 2">
+                <li v-if="cell.events.length > 3">
                   <span class="px-1 font-body text-xs text-ink-muted">
                     +{{ cell.events.length - 2 }}
                   </span>
