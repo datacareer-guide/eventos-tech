@@ -21,19 +21,13 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { parseMarkdownFrontmatter } from './events-validate'
+import { isAggregatorUrl, isSocialUrl } from './link-hosts'
 import { renderEventFile } from './ingest/normalize'
 import type { EventFrontmatter } from '../shared/event-schema'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EVENTS_DIR = join(ROOT, 'content', 'events')
 const WRITE = process.argv.includes('--write')
-
-export const SOCIAL_HOSTS = [
-  'instagram.com', 'linkedin.com', 'facebook.com', 'fb.com', 'twitter.com', 'x.com',
-  'youtube.com', 'youtu.be', 't.me', 'wa.me', 'whatsapp', 'discord', 'bsky.app',
-  'mastodon', 'threads.net', 'tiktok.com', 'twitch.tv', 'linktr.ee',
-]
-export const AGGREGATOR_HOSTS = ['divulga.dev', 'raw.githubusercontent.com', 'agenda-tech-brasil']
 
 interface EventFile {
   file: string
@@ -72,29 +66,6 @@ function load(): EventFile[] {
   return files.sort((a, b) => a.file.localeCompare(b.file))
 }
 
-/** Match by host, never by substring: "rogadx.com" contains "x.com". */
-export function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.toLowerCase().replace(/^www\./, '')
-  }
-  catch {
-    return ''
-  }
-}
-
-export function isSocialUrl(url: string): boolean {
-  const host = hostOf(url)
-  return SOCIAL_HOSTS.some(social => host === social || host.endsWith(`.${social}`))
-}
-
-export function isAggregatorUrl(url: string): boolean {
-  const host = hostOf(url)
-  return AGGREGATOR_HOSTS.some(aggregator => host === aggregator || host.endsWith(`.${aggregator}`))
-}
-
-const SOCIAL_SET = isSocialUrl
-const AGGREGATOR_SET = isAggregatorUrl
-
 /** `GambiConf` -> `GambiConf (2025)`; never touches a name that states its year. */
 export function withEditionYear(name: string, year: string | null): string | null {
   if (!year || !/^\d{4}$/.test(year)) return null
@@ -116,7 +87,7 @@ for (const event of events) {
   const renamed = withEditionYear(event.name, year)
   if (renamed) renames.push({ file: event.file, from: event.name, to: renamed })
 
-  const official = event.links.filter(url => !SOCIAL_SET(url) && !AGGREGATOR_SET(url))
+  const official = event.links.filter(url => !isSocialUrl(url) && !isAggregatorUrl(url))
   if (event.links.length > 0 && official.length === 0) {
     socialOnly.push(event)
   }
@@ -133,7 +104,7 @@ for (const event of events) {
 const usage = new Map<string, EventFile[]>()
 for (const event of events) {
   for (const url of event.links) {
-    if (SOCIAL_SET(url) || AGGREGATOR_SET(url)) continue
+    if (isSocialUrl(url) || isAggregatorUrl(url)) continue
     const key = url.toLowerCase().replace(/\/+$/, '')
     usage.set(key, [...(usage.get(key) ?? []), event])
   }

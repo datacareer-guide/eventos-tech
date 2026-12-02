@@ -12,7 +12,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { isEventUrl, tokens } from './duplicate-signals'
-import { isAggregatorUrl, isSocialUrl } from './standardize-events'
+import { isAggregatorUrl, isSocialUrl } from './link-hosts'
 import { parseMarkdownFrontmatter, validateEventFiles } from './events-validate'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
