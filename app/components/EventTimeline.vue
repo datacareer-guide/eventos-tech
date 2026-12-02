@@ -7,7 +7,7 @@
         :date="event.c4p.startDate"
         :end-date="event.c4p.endDate"
         title="Call for Papers"
-        :active="isDateRangeActive(event.c4p.startDate, event.c4p.endDate)"
+        :active="c4pActive"
       >
         <template v-if="c4pHref" #description>
           <a :href="c4pHref" target="_blank" rel="noopener" class="text-accent hover:text-accent-strong underline">
@@ -17,15 +17,15 @@
       </TimelineItem>
 
       <TimelineItem
-        v-if="event.tickets"
-        :date="event.tickets.startDate"
-        :end-date="event.tickets.endDate"
-        title="Ticket Sales"
-        :active="isDateRangeActive(event.tickets.startDate, event.tickets.endDate)"
+        v-if="event.tickets || event.price"
+        :date="event.tickets?.startDate"
+        :end-date="event.tickets?.endDate"
+        title="Ingressos"
+        :active="ticketsActive"
       >
         <template #description>
           <p class="mb-2">
-            {{ formatPrice(event.tickets.price) }}
+            {{ priceLabel }}
           </p>
           <a
             v-if="ticketsHref"
@@ -43,7 +43,7 @@
         :date="event.startDate"
         :end-date="event.endDate"
         :title="event.name"
-        :active="isDateRangeActive(event.startDate, event.endDate)"
+        :active="isEventOngoing(props.event)"
       />
     </div>
   </div>
@@ -51,19 +51,26 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
-import { isDateRangeActive } from '~/utils/date'
-import { httpUrl } from '~/utils/link'
+import {
+  formatPrice,
+  getTicketStatus,
+  isC4pActive,
+  isEventOngoing,
+  sanitizeExternalUrl,
+} from '~/utils/event-time'
 
 const props = defineProps<{
   event: TechEvent
 }>()
 
-const c4pHref = computed(() => httpUrl(props.event.c4p?.link))
-const ticketsHref = computed(() => httpUrl(props.event.tickets?.link))
+const c4pHref = computed(() => sanitizeExternalUrl(props.event.c4p?.url))
+const ticketsHref = computed(() => sanitizeExternalUrl(props.event.tickets?.url))
 
-function formatPrice(price?: string | number) {
-  if (price === undefined || price === null || price === '') return 'Consulte o valor'
-  if (price === 0) return 'Evento gratuito'
-  return `Valor: ${price}`
-}
+const c4pActive = computed(() => isC4pActive(props.event.c4p))
+const ticketsActive = computed(() => {
+  const status = getTicketStatus(props.event)
+  return status === 'available' || status === 'sold_out'
+})
+
+const priceLabel = computed(() => formatPrice(props.event))
 </script>

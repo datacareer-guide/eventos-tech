@@ -2,20 +2,27 @@
   <div class="flex flex-col min-h-[50vh]">
     <!-- Search and filters -->
     <div class="mb-8">
-      <input v-model="search" 
-             type="text" 
-             placeholder="Search events..." 
+      <input
+v-model="search"
+             type="text"
+             placeholder="Buscar eventos..."
              class="w-full p-2 border rounded">
       <div class="mt-4 flex gap-4">
         <select v-model="selectedCategory" class="p-2 border rounded">
-          <option value="">All Categories</option>
-          <option v-for="category in categories" :key="category" :value="category">
-            {{ category }}
+          <option value="">
+            Todas as categorias
+          </option>
+          <option v-for="category in categories" :key="category.slug" :value="category.slug">
+            {{ category.label }}
           </option>
         </select>
         <select v-model="sortBy" class="p-2 border rounded">
-          <option value="date">Sort by Date</option>
-          <option value="name">Sort by Name</option>
+          <option value="date">
+            Ordenar por data
+          </option>
+          <option value="name">
+            Ordenar por nome
+          </option>
         </select>
       </div>
     </div>
@@ -23,23 +30,25 @@
     <!-- Events grid - with flex-grow to push pagination down -->
     <div class="flex-grow">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <EventCard v-for="event in paginatedEvents" 
-                  :key="event.name" 
+        <EventCard
+v-for="event in paginatedEvents"
+                  :key="event.name"
                   :event="event" />
       </div>
     </div>
 
     <!-- Pagination - with more top margin -->
     <div class="mt-16 py-8 flex justify-center gap-2">
-      <button v-for="page in totalPages"
+      <button
+v-for="page in totalPages"
               :key="page"
-              @click="currentPage = page"
               :class="[
                 'px-4 py-2 rounded',
-                currentPage === page 
-                  ? 'bg-primary-600 text-white' 
+                currentPage === page
+                  ? 'bg-primary-600 text-white'
                   : 'bg-gray-200 dark:bg-gray-700'
-              ]">
+              ]"
+              @click="currentPage = page">
         {{ page }}
       </button>
     </div>
@@ -48,6 +57,8 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
+import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
+import { sortEventsForListing } from '~/utils/event-time'
 
 const props = defineProps<{
   events: TechEvent[]
@@ -60,37 +71,40 @@ const currentPage = ref(1)
 const itemsPerPage = 9
 
 const categories = computed(() => {
-  const cats = new Set<string>()
-  props.events?.forEach(event => {
-    if (event.category) {
-      event.category.forEach(cat => cats.add(cat))
-    }
+  const seen = new Set<string>()
+  props.events?.forEach((event) => {
+    event.categories?.forEach((category) => {
+      const slug = normalizeCategory(category)
+      if (slug) seen.add(slug)
+    })
   })
-  return Array.from(cats).sort()
+  return Array.from(seen)
+    .sort()
+    .map(slug => ({ slug, label: getCategoryLabel(slug) }))
 })
 
 const filteredEvents = computed(() => {
   let filtered = [...props.events]
-  
+
   if (search.value) {
-    filtered = filtered.filter(event => 
-      event.name.toLowerCase().includes(search.value.toLowerCase()) ||
-      event.city.toLowerCase().includes(search.value.toLowerCase())
+    const needle = search.value.toLowerCase()
+    filtered = filtered.filter(event =>
+      event.name.toLowerCase().includes(needle)
+      || (event.city ?? '').toLowerCase().includes(needle),
     )
   }
 
   if (selectedCategory.value) {
-    filtered = filtered.filter(event => 
-      event.category?.includes(selectedCategory.value)
+    filtered = filtered.filter(event =>
+      event.categories?.some(category => normalizeCategory(category) === selectedCategory.value),
     )
   }
 
-  return filtered.sort((a, b) => {
-    if (sortBy.value === 'date') {
-      return new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
-    }
-    return a.name.localeCompare(b.name)
-  })
+  if (sortBy.value === 'name') {
+    return filtered.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
+  }
+
+  return sortEventsForListing(filtered)
 })
 
 const paginatedEvents = computed(() => {
@@ -98,7 +112,7 @@ const paginatedEvents = computed(() => {
   return filteredEvents.value.slice(start, start + itemsPerPage)
 })
 
-const totalPages = computed(() => 
-  Math.ceil(filteredEvents.value.length / itemsPerPage)
+const totalPages = computed(() =>
+  Math.ceil(filteredEvents.value.length / itemsPerPage),
 )
 </script>

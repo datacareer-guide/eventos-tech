@@ -19,11 +19,11 @@
 </template>
 
 <script setup lang="ts">
-import { formatDateRange } from '~/utils/date'
+import { formatDateRange } from '~/utils/event-time'
 
 defineProps<{
-  date?: string
-  endDate?: string
+  date?: string | null
+  endDate?: string | null
   title: string
   active: boolean
 }>()

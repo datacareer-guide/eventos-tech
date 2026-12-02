@@ -1,58 +1,24 @@
 import { defineContentConfig, defineCollection, z } from '@nuxt/content'
 
+import { eventFrontmatterBaseSchema } from './shared/event-schema'
+
 /**
- * Phase 1A baseline collections.
+ * Phase 1B collections.
  *
- * The schema here is intentionally permissive: the four 2025 fixtures still
- * carry `TBD` sentinels and mixed string/number prices, and they must load
- * unchanged. Phase 1B tightens this into the real content contract and
- * migrates the fixtures with it.
+ * `events` is wired to `shared/event-schema.ts`. Only the *base* schema is used
+ * here: @nuxt/content turns a collection schema into JSON Schema for type
+ * generation and the editor, so it must stay a plain `z.object()` without a
+ * top-level `.superRefine()`. The stricter invariants (date order, sentinel
+ * rejection, city required off-line) live in `eventFrontmatterStrictSchema` and
+ * are enforced by `tests/event-schema.test.ts` and, from Phase 3A on, by
+ * `npm run validate:events`.
  */
-const scalar = z.union([z.string(), z.number()])
-
-const link = z.object({
-  title: z.string(),
-  url: z.string(),
-  icon: z.string().optional(),
-})
-
-const tickets = z.object({
-  link: z.string().optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().optional(),
-  price: scalar.optional(),
-  available: z.boolean().optional(),
-  couponCodes: z.array(z.string()).optional(),
-})
-
-const c4p = z.object({
-  link: z.string().optional(),
-  description: z.string().optional(),
-  requirements: z.array(z.string()).optional(),
-  suggestions: z.array(z.string()).optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().optional(),
-})
-
 export default defineContentConfig({
   collections: {
     events: defineCollection({
       type: 'page',
       source: 'events/**/*.md',
-      schema: z.object({
-        name: z.string(),
-        startDate: z.string(),
-        endDate: z.string(),
-        city: z.string(),
-        location: z.string(),
-        isFree: z.boolean().optional(),
-        submitter: z.string().optional(),
-        image: z.string().optional(),
-        category: z.array(z.string()).optional(),
-        links: z.array(link).optional(),
-        tickets: tickets.optional(),
-        c4p: c4p.optional(),
-      }),
+      schema: eventFrontmatterBaseSchema,
     }),
     pages: defineCollection({
       type: 'page',

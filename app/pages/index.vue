@@ -8,6 +8,7 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
+import { sortEventsForListing } from '~/utils/event-time'
 
 definePageMeta({
   layout: 'default',
@@ -15,6 +16,7 @@ definePageMeta({
 
 const { data: events } = await useAsyncData<TechEvent[]>('events:index', async () => {
   const rows = await queryCollection('events').all()
-  return rows.filter(row => /^\/events\/\d{4}\//.test(row.path))
+  const events = rows.filter(row => /^\/events\/\d{4}\//.test(row.path))
+  return sortEventsForListing(events)
 })
 </script>

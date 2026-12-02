@@ -11,6 +11,7 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
+import { sortEventsForListing } from '~/utils/event-time'
 
 definePageMeta({
   layout: 'default',
@@ -19,9 +20,10 @@ definePageMeta({
 const route = useRoute()
 const year = String(route.params.year)
 
-const { data: yearEvents } = await useAsyncData<TechEvent[]>(`events:year:${year}`, () =>
-  queryCollection('events')
+const { data: yearEvents } = await useAsyncData<TechEvent[]>(`events:year:${year}`, async () => {
+  const rows = await queryCollection('events')
     .where('path', 'LIKE', `/events/${year}/%`)
-    .all(),
-)
+    .all()
+  return sortEventsForListing(rows)
+})
 </script>

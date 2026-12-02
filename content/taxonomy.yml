@@ -1,0 +1,124 @@
+# Canonical event taxonomy (ADR 003).
+#
+# Mirrors `shared/taxonomy.ts` one for one: `tests/event-schema.test.ts` fails if
+# the two disagree. Frontmatter must use a canonical `slug`; the aliases exist so
+# legacy content and ingest adapters can be normalized instead of rejected.
+#
+# Adding a category is a taxonomy change: edit both files in the same commit.
+version: 1
+
+categories:
+  - slug: ai
+    label: Inteligência Artificial
+    aliases:
+      - ia
+      - i.a.
+      - inteligencia artificial
+      - machine learning
+      - ml
+      - gen ai
+      - genai
+      - llm
+  - slug: data
+    label: Dados
+    aliases:
+      - dados
+      - data science
+      - datascience
+      - big data
+      - bigdata
+      - nosql
+      - engenharia de dados
+  - slug: cloud-native
+    label: Cloud Native
+    aliases:
+      - cloud
+      - cloudnative
+      - kubernetes
+      - k8s
+      - cncf
+      - containers
+  - slug: devops
+    label: DevOps
+    aliases:
+      - dev ops
+      - sre
+      - gitops
+      - devsecops
+      - observabilidade
+      - observability
+      - infraestrutura
+      - infra
+  - slug: python
+    label: Python
+    aliases:
+      - py
+      - python brasil
+      - pythonbrasil
+  - slug: backend
+    label: Backend
+    aliases:
+      - back-end
+      - back end
+      - api
+      - apis
+      - microsserviços
+  - slug: frontend
+    label: Frontend
+    aliases:
+      - front-end
+      - front end
+      - vue
+      - react
+      - angular
+      - css
+  - slug: mobile
+    label: Mobile
+    aliases:
+      - android
+      - ios
+      - flutter
+      - aplicativos
+  - slug: security
+    label: Segurança
+    aliases:
+      - segurança
+      - seguranca
+      - appsec
+      - infosec
+      - cybersecurity
+  - slug: ux
+    label: UX
+    aliases:
+      - design
+      - usabilidade
+      - acessibilidade
+      - a11y
+      - product design
+  - slug: architecture
+    label: Arquitetura
+    aliases:
+      - arquitetura
+      - arch
+      - system design
+  - slug: open-source
+    label: Open Source
+    aliases:
+      - open source
+      - opensource
+      - oss
+      - floss
+  - slug: web
+    label: Web
+    aliases:
+      - javascript
+      - js
+      - typescript
+      - ts
+  - slug: community
+    label: Comunidade
+    aliases:
+      - comunidade
+      - meetup
+      - meetups
+      - networking

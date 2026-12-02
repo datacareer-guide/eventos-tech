@@ -3,7 +3,7 @@
     <div v-if="page">
       <!-- Hero Image Section - Full width -->
       <div class="relative h-96 -mx-4 sm:-mx-8 lg:-mx-16">
-        <img v-if="page.image" :src="page.image" :alt="page.name" class="w-full h-full object-cover">
+        <img v-if="page.image?.src" :src="page.image.src" :alt="page.image.alt ?? page.name" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
       </div>
 
@@ -25,7 +25,7 @@
                 </div>
                 <div class="flex items-center gap-2">
                   <MapPinIcon class="w-5 h-5" />
-                  <span>{{ page.city }} - {{ page.location }}</span>
+                  <span>{{ locationLabel }}</span>
                 </div>
               </div>
 
@@ -42,8 +42,8 @@
                 >
                   CFP Aberto
                 </span>
-                <span v-if="page.tickets" class="px-3 py-1 bg-surface-raised text-ink-muted rounded-full">
-                  Ingressos {{ ticketStatus }}
+                <span v-if="ticketBadge" class="px-3 py-1 bg-surface-raised text-ink-muted rounded-full">
+                  {{ ticketBadge }}
                 </span>
               </div>
             </div>
@@ -82,7 +82,7 @@
               </div>
 
               <!-- Tickets Section -->
-              <div v-if="page.tickets" class="border border-border rounded-lg p-6">
+              <div v-if="page.tickets || page.price" class="border border-border rounded-lg p-6">
                 <h2 class="text-2xl font-bold mb-4">
                   Ingressos
                 </h2>
@@ -92,26 +92,26 @@
                       Preço
                     </dt>
                     <dd class="font-medium">
-                      {{ page.tickets.price === 0 ? 'Grátis' : page.tickets.price }}
+                      {{ priceLabel }}
                     </dd>
                   </div>
                   <div>
                     <dt class="text-sm text-ink-muted">
-                      Status
+                      Situação
                     </dt>
                     <dd class="font-medium">
-                      {{ ticketStatus }}
+                      {{ ticketLabel }}
                     </dd>
                   </div>
-                  <div v-if="page.tickets.startDate || page.tickets.endDate">
+                  <div v-if="page.tickets?.startDate || page.tickets?.endDate">
                     <dt class="text-sm text-ink-muted">
                       Período de vendas
                     </dt>
                     <dd class="font-medium">
-                      {{ formatDateRange(page.tickets.startDate, page.tickets.endDate) }}
+                      {{ formatDateRange(page.tickets?.startDate ?? undefined, page.tickets?.endDate ?? undefined) }}
                     </dd>
                   </div>
-                  <div v-if="page.tickets.couponCodes?.length">
+                  <div v-if="page.tickets?.couponCodes?.length">
                     <dt class="text-sm text-ink-muted">
                       Cupons
                     </dt>
@@ -131,7 +131,7 @@
                       ? 'bg-primary-600 text-white hover:bg-primary-700'
                       : 'border border-primary-600 text-primary-600 hover:bg-primary-50'"
                   >
-                    {{ hasTickets ? 'Conseguir Ingresso' : 'Saiba mais' }}
+                    {{ hasTickets ? 'Conseguir ingresso' : 'Saiba mais' }}
                     <ArrowRightIcon class="w-5 h-5 ml-2" />
                   </a>
                 </div>
@@ -170,7 +170,7 @@
 
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mt-6">
                   <p class="text-sm text-ink-muted flex-grow">
-                    Período de submissão: {{ formatDateRange(page.c4p.startDate, page.c4p.endDate) }}
+                    Período de submissão: {{ formatDateRange(c4p?.startDate ?? undefined, c4p?.endDate ?? undefined) }}
                   </p>
                   <div class="flex gap-4 whitespace-nowrap">
                     <a
@@ -201,15 +201,15 @@
                       Categorias
                     </dt>
                     <dd class="font-medium">
-                      {{ page.category?.join(', ') }}
+                      {{ categoryLabels.join(', ') }}
                     </dd>
                   </div>
                   <div>
                     <dt class="text-sm text-ink-muted">
-                      Submitted by
+                      Submetido por
                     </dt>
                     <dd class="font-medium">
-                      {{ page.submitter }}
+                      {{ submitterLabel }}
                     </dd>
                   </div>
                 </dl>
@@ -240,8 +240,15 @@
 
 <script setup lang="ts">
 import { CalendarIcon, MapPinIcon, ArrowRightIcon, GlobeAltIcon, ChatBubbleLeftIcon, CodeBracketIcon } from '@heroicons/vue/24/outline'
-import { formatDateRange, isDateRangeActive } from '~/utils/date'
-import { httpUrl } from '~/utils/link'
+import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
+import {
+  formatDateRange,
+  formatPrice,
+  getTicketStatus,
+  isC4pActive,
+  sanitizeExternalUrl,
+  type TicketStatus,
+} from '~/utils/event-time'
 
 definePageMeta({
   layout: 'default',
@@ -268,35 +275,63 @@ if (!page.value) {
   })
 }
 
+const c4p = computed(() => page.value?.c4p ?? null)
+
 const eventLinks = computed(() =>
   (page.value?.links ?? [])
-    .map(link => ({ title: link.title, icon: link.icon, href: httpUrl(link.url) }))
+    .map(link => ({ title: link.title, icon: link.icon, href: sanitizeExternalUrl(link.url) }))
     .filter((link): link is { title: string, icon: string | undefined, href: string } => Boolean(link.href)),
 )
 
-const ticketsHref = computed(() => httpUrl(page.value?.tickets?.link))
-const c4pHref = computed(() => httpUrl(page.value?.c4p?.link))
+const ticketsHref = computed(() => sanitizeExternalUrl(page.value?.tickets?.url))
+const c4pHref = computed(() => sanitizeExternalUrl(c4p.value?.url))
 
-const isFreeEvent = computed(() => page.value?.isFree === true || page.value?.tickets?.price === 0)
-
-const hasActiveC4P = computed(() =>
-  isDateRangeActive(page.value?.c4p?.startDate, page.value?.c4p?.endDate),
-)
-
-const hasTickets = computed(() => {
-  const tickets = page.value?.tickets
-  if (!tickets?.available) return false
-  return isDateRangeActive(tickets.startDate, tickets.endDate)
+const locationLabel = computed(() => {
+  const parts = [page.value?.city, page.value?.venue].filter(Boolean)
+  return parts.length ? parts.join(' - ') : 'Local a definir'
 })
 
-const ticketStatus = computed(() => {
-  const tickets = page.value?.tickets
-  if (!tickets) return ''
-  if (!tickets.startDate || !tickets.endDate) return 'Em breve'
-  if (!isDateRangeActive(tickets.startDate, tickets.endDate)) {
-    return new Date(tickets.startDate) > new Date() ? 'Em breve' : 'Fechado'
-  }
-  if (!tickets.available) return 'Esgotados'
-  return 'Disponíveis'
+const categoryLabels = computed(() =>
+  (page.value?.categories ?? [])
+    .map(category => normalizeCategory(category))
+    .filter((slug): slug is NonNullable<typeof slug> => Boolean(slug))
+    .map(slug => getCategoryLabel(slug)),
+)
+
+const submitterLabel = computed(() => {
+  const submitter = page.value?.submitter
+  if (!submitter) return 'Não informado'
+  return submitter.github ?? submitter.name ?? 'Não informado'
+})
+
+const ticketStatus = computed<TicketStatus>(() =>
+  page.value ? getTicketStatus(page.value) : 'none',
+)
+
+const TICKET_LABELS: Record<TicketStatus, string> = {
+  free: 'Gratuito',
+  upcoming: 'Em breve',
+  available: 'Disponíveis',
+  sold_out: 'Esgotados',
+  closed: 'Encerrados',
+  tbd: 'A definir',
+  none: 'A definir',
+}
+
+const ticketLabel = computed(() => TICKET_LABELS[ticketStatus.value])
+
+const ticketBadge = computed(() =>
+  ticketStatus.value === 'none' ? '' : `Ingressos: ${ticketLabel.value.toLowerCase()}`,
+)
+
+const priceLabel = computed(() => (page.value ? formatPrice(page.value) : 'Consulte o valor'))
+
+const isFreeEvent = computed(() => page.value?.isFree === true || page.value?.price?.from === 0)
+
+const hasActiveC4P = computed(() => isC4pActive(c4p.value))
+
+const hasTickets = computed(() => {
+  const status = ticketStatus.value
+  return status === 'available' || status === 'sold_out'
 })
 </script>

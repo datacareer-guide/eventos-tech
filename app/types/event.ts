@@ -1,47 +1,35 @@
 /**
  * App-facing shape of an event.
  *
- * Mirrors `events` in `content.config.ts` field by field, including which
- * fields are optional, so a `queryCollection('events')` row is directly
- * assignable to `TechEvent` without casts. Phase 1B tightens the schema and
- * this type moves with it.
+ * The contract lives in `shared/event-schema.ts` and is shared with
+ * `content.config.ts`, so the type cannot drift from the schema again. A
+ * `queryCollection('events')` row is this shape plus the keys @nuxt/content
+ * adds (`path`, `title`, `body`, …).
+ *
+ * `EventFrontmatterInput` is used rather than the parsed output because
+ * @nuxt/content stores the frontmatter as written: a defaulted field such as
+ * `isFree` is simply absent when the author omitted it, so components must
+ * treat it as possibly undefined.
  */
-export interface EventLink {
-  title: string
-  url: string
-  icon?: string
-}
+import type { EventFrontmatterInput } from '../../shared/event-schema'
 
-export interface EventTickets {
-  link?: string
-  startDate?: string
-  endDate?: string
-  price?: string | number
-  available?: boolean
-  couponCodes?: string[]
-}
+export type {
+  EventCategory,
+  EventFormat,
+  EventFrontmatter,
+  EventFrontmatterInput,
+  EventLink,
+  EventPrice,
+  EventStatus,
+  EventTickets,
+  EventC4P,
+  EventImage,
+  EventSubmitter,
+  EventSource,
+} from '../../shared/event-schema'
 
-export interface EventC4P {
-  link?: string
-  description?: string
-  requirements?: string[]
-  suggestions?: string[]
-  startDate?: string
-  endDate?: string
-}
-
-export interface TechEvent {
+export type TechEvent = EventFrontmatterInput & {
   path: string
-  name: string
-  startDate: string
-  endDate: string
-  city: string
-  location: string
-  isFree?: boolean
-  submitter?: string
-  image?: string
-  category?: string[]
-  links?: EventLink[]
-  tickets?: EventTickets
-  c4p?: EventC4P
 }
+
+export type EventPage = TechEvent

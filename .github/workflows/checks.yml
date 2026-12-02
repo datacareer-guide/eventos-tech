@@ -36,10 +36,10 @@ jobs:
         run: npm run typecheck
 
       - name: Lint
-        run: npm run lint --if-present
+        run: npm run lint
 
       - name: Test
-        run: npm run test --if-present
+        run: npm run test
 
       # Until the Phase 1B content schema lands there is no validate:events script;
       # `--if-present` keeps this step green while lint, test and typecheck fail closed.
