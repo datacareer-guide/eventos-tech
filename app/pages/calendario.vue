@@ -129,7 +129,7 @@
         :class="dayClass(day.iso)"
       >
         <p class="font-body text-xs font-semibold tabular-nums" :class="dayLabelClass(day.iso)">
-          {{ day.weekday }} {{ day.day }}<span v-if="day.iso === todayIso.value" class="sr-only"> (hoje)</span>
+          {{ day.weekday }} {{ day.day }}<span v-if="day.iso === todayIso" class="sr-only"> (hoje)</span>
         </p>
         <p v-if="eventsOf(day.iso).length === 0" class="font-body text-xs text-ink-muted">
           sem eventos
