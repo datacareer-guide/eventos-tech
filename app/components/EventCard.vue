@@ -34,15 +34,23 @@
       </h3>
 
       <div class="flex flex-col gap-1">
-        <p class="flex items-center gap-1.5 font-pixel text-base text-ink tabular-nums">
-          <CalendarDaysIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
-          <span>{{ dateLabel }}</span>
+        <p class="font-pixel text-xl font-bold leading-tight text-ink tabular-nums sm:text-2xl">
+          {{ dateLabel }}
         </p>
-        <p class="flex items-start gap-1.5 font-body text-sm text-ink-muted">
-          <MapPinIcon class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-          <span class="break-words">{{ locationLabel }}</span>
+        <p class="font-body text-sm text-ink">
+          {{ placeLabel }}
         </p>
       </div>
+
+      <ul v-if="categoryTags.length" class="flex list-none flex-wrap gap-1">
+        <li v-for="tag in categoryTags" :key="tag">
+          <EventTag :label="tag" />
+        </li>
+      </ul>
+
+      <p v-if="excerpt" class="font-body text-sm leading-5 text-ink-muted">
+        {{ excerpt }}
+      </p>
 
       <p v-if="note" class="font-body text-sm text-ink-muted">
         {{ note }}
@@ -61,11 +69,13 @@
  * Flat editorial card (DESIGN.md §2). The whole card is one link.
  *
  * With a banner the card is a picture card. Without one it is a text card: no
- * empty banner, a larger title, an accent rule and one extra fact (CFP
- * deadline or price), so a missing image never leaves a hole in the grid.
+ * empty banner, a larger title, an accent rule, and the same facts the picture
+ * card shows plus one extra. Both cards lead with the date, then the city and
+ * state, so a reader scanning a column compares the same two facts every time.
  */
-import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/vue/16/solid'
+import { ArrowRightIcon } from '@heroicons/vue/16/solid'
 import type { EventFormat, TechEvent } from '~/types/event'
+import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
 import {
   formatDateRange,
   formatPrice,
@@ -98,11 +108,41 @@ const dateLabel = computed(() =>
   formatDateRange(props.event.startDate, props.event.endDate, props.event.timezone ?? undefined),
 )
 
-const locationLabel = computed(() => {
-  const parts = [props.event.city, props.event.venue].filter(Boolean)
-  if (parts.length) return parts.join(' · ')
+/** A text card fills its space with the event's own prose. The opening
+ * paragraph repeats the name, date and city the card already shows, and the
+ * last line credits the source, so both are skipped. */
+const excerpt = computed(() => {
+  if (showImage.value) return ''
+
+  const body = (props.event as TechEvent & { body?: unknown }).body
+  const name = props.event.name.toLowerCase()
+  const useful = mdcParagraphs(body).filter((paragraph) => {
+    const text = paragraph.toLowerCase()
+    return !text.startsWith(name) && !text.startsWith('texto escrito pela curadoria')
+  })
+
+  return truncateText(useful.join(' '), 160)
+})
+
+/** The city is what a reader filters by; the venue belongs to the event page. */
+const placeLabel = computed(() => {
+  const place = [props.event.city, props.event.state].filter(Boolean).join(', ')
+  if (place) return place
   if (props.event.format === 'online') return 'Online'
   return 'Local a definir'
+})
+
+const CATEGORY_LIMIT = 3
+
+const categoryTags = computed(() => {
+  const labels: string[] = []
+  for (const raw of props.event.categories ?? []) {
+    const slug = normalizeCategory(raw)
+    if (!slug) continue
+    const label = getCategoryLabel(slug)
+    if (label && !labels.includes(label)) labels.push(label)
+  }
+  return labels.slice(0, CATEGORY_LIMIT)
 })
 
 /** One extra fact, only when the banner is absent: the card has room to say
@@ -132,8 +172,9 @@ const badges = computed<CardBadge[]>(() => {
   if (event.status === 'cancelled') kinds.push('cancelled')
   else if (event.status === 'postponed') kinds.push('postponed')
 
-  // "Presencial" is the default; online and hybrid are the informative cases.
-  if (event.format === 'online' || event.format === 'hybrid') kinds.push(event.format)
+  // Format is a tag of its own: presencial, online or híbrido changes how a
+  // reader plans, and it is the first filter people apply.
+  if (event.format) kinds.push(event.format)
 
   if (event.isFree === true || event.price?.from === 0) kinds.push('free')
   if (isC4pActive(event.c4p)) kinds.push('cfp')

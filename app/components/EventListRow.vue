@@ -41,27 +41,20 @@ const props = defineProps<{
   event: TechEvent
 }>()
 
-const FORMAT_LABELS: Record<EventFormat, string> = {
-  'in-person': 'Presencial',
-  online: 'Online',
-  hybrid: 'Híbrido',
-}
-
 const startDate = computed(() => props.event.startDate ?? undefined)
 
 const dateLabel = computed(() =>
   formatDateRange(props.event.startDate, props.event.endDate, props.event.timezone ?? undefined),
 )
 
+/** City and state only: the venue belongs to the event page, and the format
+ * is a badge, so the row says it once. */
 const metaLabel = computed(() => {
   const event = props.event
-  const format = FORMAT_LABELS[event.format]
-  const place = [event.city, event.venue].filter(Boolean)
+  const place = [event.city, event.state].filter(Boolean).join(', ')
 
-  if (!place.length) {
-    return format === 'Online' ? format : `Local a definir · ${format}`
-  }
-  return [...place, format].join(' · ')
+  if (place) return place
+  return event.format === 'online' ? 'Online' : 'Local a definir'
 })
 
 const badges = computed<RowBadge[]>(() => {
@@ -72,11 +65,12 @@ const badges = computed<RowBadge[]>(() => {
   else if (event.status === 'postponed') kinds.push('postponed')
   else if (event.status === 'announced' || event.status === 'tbd') kinds.push('announced')
 
+  if (event.format) kinds.push(event.format)
   if (isEventPast(event)) kinds.push('past')
   if (event.isFree === true || event.price?.from === 0) kinds.push('free')
   if (isC4pActive(event.c4p)) kinds.push('cfp')
   if (getTicketStatus(event) === 'available') kinds.push('tickets')
 
-  return kinds.slice(0, 3)
+  return kinds.slice(0, 4)
 })
 </script>
