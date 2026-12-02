@@ -19,6 +19,8 @@ import { divulgaAdapter } from './adapters/divulga'
 import { lumaAdapter } from './adapters/luma'
 import { meetupAdapter } from './adapters/meetup'
 import { codeconAdapter } from './adapters/codecon'
+import { frontinAdapter } from './adapters/frontin'
+import { campuspartyAdapter } from './adapters/campusparty'
 import { sessionizeAdapter } from './adapters/sessionize'
 import { symplaAdapter } from './adapters/sympla'
 import { findOfficialLink, type LinkFinderStats } from './link-finder'
@@ -36,6 +38,8 @@ export const ADAPTERS: readonly SourceAdapter[] = [
   divulgaAdapter as SourceAdapter,
   meetupAdapter as SourceAdapter,
   codeconAdapter as SourceAdapter,
+  campuspartyAdapter as SourceAdapter,
+  frontinAdapter as SourceAdapter,
 ]
 
 export interface SourceReport {
