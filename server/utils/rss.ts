@@ -7,7 +7,7 @@
 export interface FeedEvent {
   path: string
   name: string
-  startDate: string | null
+  startDate?: string | null
   city?: string | null
   state?: string | null
   format?: string | null

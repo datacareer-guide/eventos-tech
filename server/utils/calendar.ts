@@ -9,8 +9,9 @@
 export interface CalendarEvent {
   path: string
   name: string
-  startDate: string | null
-  endDate: string | null
+  /** Content rows carry `string | null | undefined`, so the renderer accepts it. */
+  startDate?: string | null
+  endDate?: string | null
   allDay?: boolean | null
   city?: string | null
   state?: string | null
