@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Microsoft Reactor - Escola Livre de IA: Machine Learning na era da IA acontece em 27 de agosto de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

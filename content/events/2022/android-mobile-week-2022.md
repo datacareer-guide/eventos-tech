@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Android Mobile Week acontece em 18 a 19 de outubro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Mobile.

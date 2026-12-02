@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DP-700: Implementar e gerenciar soluções analíticas no Microsoft Fabric acontece em 17 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

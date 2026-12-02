@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Meetup #133 - IA no futuro: desenvolvimento ético e responsável acontece em 23 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

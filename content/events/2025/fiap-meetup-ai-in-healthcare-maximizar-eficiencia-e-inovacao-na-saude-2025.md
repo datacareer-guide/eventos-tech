@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Meetup - AI in Healthcare: maximizar eficiência e inovação na saúde com IA acontece em 20 de fevereiro de 2025, em São Paulo, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

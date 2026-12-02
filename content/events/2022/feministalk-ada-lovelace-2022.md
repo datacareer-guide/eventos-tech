@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Feministalk Ada Lovelace acontece em 18 de outubro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -19,7 +19,8 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - ai
+  - backend
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +28,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 Workshop de Ruby e LLMs acontece em 12 de dezembro de 2024. O formato é online.
 

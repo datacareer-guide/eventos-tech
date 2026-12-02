@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Mind The Sec acontece em 16 a 18 de setembro de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

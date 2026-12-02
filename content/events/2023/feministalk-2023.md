@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FeminisTalk acontece em 11 de março de 2023, em Rio De Janeiro, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

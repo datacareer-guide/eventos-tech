@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Meetup #135 - Mulheres no mercado tech: trajetórias de inclusão e equidade acontece em 13 de fevereiro de 2025, em São Paulo, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Construindo agents autônomos inteligentes com Copilot Studio e AI Builder acontece em 28 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

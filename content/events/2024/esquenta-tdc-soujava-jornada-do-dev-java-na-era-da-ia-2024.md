@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Esquenta TDC & SouJava - Jornada do Dev Java na Era da IA acontece em 22 de outubro de 2024, em Brasília, DF. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

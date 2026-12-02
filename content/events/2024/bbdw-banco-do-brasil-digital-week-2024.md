@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 BBDW - Banco do Brasil Digital Week acontece em 29 a 31 de outubro de 2024, em Brasília, DF. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

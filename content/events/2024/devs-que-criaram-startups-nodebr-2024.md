@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Devs Que Criaram Startups 🚀 - NodeBR acontece em 8 de maio de 2024, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

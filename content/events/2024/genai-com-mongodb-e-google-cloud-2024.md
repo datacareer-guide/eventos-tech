@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GenAI com MongoDB e Google Cloud acontece em 12 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

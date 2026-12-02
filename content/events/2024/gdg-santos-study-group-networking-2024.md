@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GDG SANTOS - Study Group & Networking acontece em 7 de maio de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

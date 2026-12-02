@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 O Movimento das Mulheres em Tech - comunidades acontece em 10 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

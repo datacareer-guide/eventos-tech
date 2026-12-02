@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Dia do ACBr acontece em 8 a 9 de novembro de 2024, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

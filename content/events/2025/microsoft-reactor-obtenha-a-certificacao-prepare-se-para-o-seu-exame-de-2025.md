@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Microsoft Reactor - Obtenha a certificação: prepare-se para o seu exame de Fabric e Q&A acontece em 28 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

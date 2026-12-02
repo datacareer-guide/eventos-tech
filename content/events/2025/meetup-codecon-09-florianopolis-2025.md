@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup Codecon - #09 Florianópolis acontece em 21 de janeiro de 2025, em Florianópolis, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

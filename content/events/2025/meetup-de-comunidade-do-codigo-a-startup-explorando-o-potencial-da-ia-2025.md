@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup de Comunidade: Do Código à Startup, explorando o potencial da IA acontece em 29 de maio de 2025, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

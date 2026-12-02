@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DP-700: Prepare-se para o dia do exame e Q&A acontece em 23 de abril de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

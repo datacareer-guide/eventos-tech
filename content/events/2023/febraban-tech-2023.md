@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FEBRABAN TECH acontece em 27 a 29 de junho de 2023, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

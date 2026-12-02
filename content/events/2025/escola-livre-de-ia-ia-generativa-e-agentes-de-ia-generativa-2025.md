@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Escola Livre de IA​: IA Generativa e Agentes de IA Generativa​ acontece em 12 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

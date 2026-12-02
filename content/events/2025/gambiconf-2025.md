@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GambiConf acontece em 29 a 30 de novembro de 2025, em São Paulo, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

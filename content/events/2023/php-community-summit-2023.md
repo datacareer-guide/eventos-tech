@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - backend
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 PHP Community Summit acontece em 28 a 29 de setembro de 2023, em São Paulo, SP. O formato é híbrido.
 

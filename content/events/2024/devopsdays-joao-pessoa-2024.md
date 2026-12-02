@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevOpsDays João Pessoa acontece em 9 de novembro de 2024, em João Pessoa, PB. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

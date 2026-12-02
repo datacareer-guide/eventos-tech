@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Uber Tech Latam: Ride to Code - Backend: Last Call acontece em 10 de abril de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Backend.

@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - cloud-native
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 Formação Azure Specialist AZ-900 AZ-104 AZ-305 acontece em 24 a 25 de maio de 2025. O formato é online.
 

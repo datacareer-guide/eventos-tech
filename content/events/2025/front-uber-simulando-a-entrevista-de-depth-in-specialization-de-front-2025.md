@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 [Front @ Uber] Simulando a entrevista de Depth in Specialization de front-end acontece em 4 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Frontend.

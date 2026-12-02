@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Dev Paraná: Frontend Maringá na One Portaria acontece em 29 de maio de 2025, em Maringá, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Frontend.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Leading Tech Sessions: Como Criar e Gerir uma Estratégia de Produto na Prática acontece em 1 de agosto de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

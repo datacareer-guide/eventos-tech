@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - devops
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 Feature Flags com GitLab acontece em 26 de setembro de 2024, em Porto Alegre, RS. O formato é presencial.
 

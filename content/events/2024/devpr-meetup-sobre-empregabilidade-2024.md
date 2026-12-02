@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevPR: Meetup sobre empregabilidade acontece em 19 de setembro de 2024, em Maringá, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

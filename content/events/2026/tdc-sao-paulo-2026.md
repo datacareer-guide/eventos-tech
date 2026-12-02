@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC São Paulo acontece em 23 a 25 de setembro de 2026, em São Paulo, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

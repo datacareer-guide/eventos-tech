@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 8.8 Matrix Brasil acontece em 14 a 15 de novembro de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

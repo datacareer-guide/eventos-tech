@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - security
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 BHack - 11ª Edição acontece em 26 a 27 de novembro de 2022, em Belo Horizonte, MG. O formato é presencial.
 

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup - PythOnRio acontece em 10 de dezembro de 2025, em Rio De Janeiro, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

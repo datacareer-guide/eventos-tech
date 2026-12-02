@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DP-700: Ingestão e gerenciamento de dados no Fabric com Data Factory e Notebooks acontece em 8 de abril de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

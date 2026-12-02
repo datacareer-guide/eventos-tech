@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 codecon<feature> acontece em 28 de outubro de 2023, em Florianopolis, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

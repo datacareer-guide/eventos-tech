@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP & PM3 - Dados e Gamificação: estratégias para gerar valor nos negócios acontece em 19 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

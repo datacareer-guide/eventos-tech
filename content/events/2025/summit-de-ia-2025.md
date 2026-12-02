@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Summit de IA acontece em 5 de junho de 2025, em Joinvile, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

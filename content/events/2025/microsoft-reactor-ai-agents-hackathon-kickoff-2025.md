@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Microsoft Reactor: AI Agents Hackathon Kickoff acontece em 8 de abril de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

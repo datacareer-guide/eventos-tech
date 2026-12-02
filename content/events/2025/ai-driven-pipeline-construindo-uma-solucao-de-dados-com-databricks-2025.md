@@ -29,7 +29,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 AI-Driven Pipeline: Construindo uma Solução de Dados com Databricks, GenAI e RAG acontece em 6 de fevereiro de 2025, em Brasilia, DF. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados.

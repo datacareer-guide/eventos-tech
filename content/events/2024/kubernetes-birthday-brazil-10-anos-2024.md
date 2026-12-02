@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Kubernetes Birthday Brazil - 10 anos acontece em 7 de junho de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Cloud Native.

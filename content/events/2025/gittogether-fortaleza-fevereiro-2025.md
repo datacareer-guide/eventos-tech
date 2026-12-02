@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GitTogether Fortaleza - Fevereiro acontece em 15 de fevereiro de 2025, em Fortaleza, CE. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

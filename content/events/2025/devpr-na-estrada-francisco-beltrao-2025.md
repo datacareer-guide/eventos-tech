@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevPR na Estrada: Francisco Beltrão acontece em 12 de março de 2025, em Francisco Beltrão, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

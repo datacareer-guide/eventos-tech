@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Cumbuca Dev Floripa acontece em 31 de maio de 2025, em Florianópolis, SC. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

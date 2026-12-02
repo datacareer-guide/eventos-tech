@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DP-700: Introdução à engenharia de dados no Microsoft Fabric acontece em 7 de abril de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

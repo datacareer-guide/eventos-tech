@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Rcoketseat NLW Connect acontece em 17 a 20 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

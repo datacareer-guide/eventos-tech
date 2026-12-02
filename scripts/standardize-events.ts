@@ -151,7 +151,10 @@ if (WRITE) {
     const event = events.find(candidate => candidate.file === rename.file)
     if (!event) continue
     const merged = { ...event.data, name: rename.to }
-    writeFileSync(rename.file, renderEventFile(merged as unknown as EventFrontmatter, event.body))
+    // `renderEventFile` already emits `---` and the blank line after it, so the
+    // body must arrive without its own leading newline or every run adds one.
+    const body = event.body.replace(/^\n+/, '')
+    writeFileSync(rename.file, renderEventFile(merged as unknown as EventFrontmatter, body))
     applied += 1
   }
   console.log(`\nescrito: ${applied} nome(s) com o ano da edição`)

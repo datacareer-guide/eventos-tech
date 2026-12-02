@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - ai
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 Integrações Práticas com MCP Servers no VS Code e GitHub Copilot com Cynthia Zanoni acontece em 26 de junho de 2025. O formato é online.
 

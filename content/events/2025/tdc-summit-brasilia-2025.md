@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Summit Brasília acontece em 26 a 27 de novembro de 2025, em Brasília, DF. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

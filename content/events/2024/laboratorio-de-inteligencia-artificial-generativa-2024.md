@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Laboratório de Inteligência Artificial Generativa acontece em 11 de março de 2024, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

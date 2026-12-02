@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Brasil - Imersão IA em Java! acontece em 4 de maio de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

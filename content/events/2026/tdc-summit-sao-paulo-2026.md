@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Summit São Paulo acontece em 26 a 27 de março de 2026, em Pinheiros, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

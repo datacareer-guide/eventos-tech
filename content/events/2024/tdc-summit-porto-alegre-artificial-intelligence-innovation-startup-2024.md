@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Summit Porto Alegre: Artificial Intelligence, Innovation & Startup, Agility and You acontece em 4 a 5 de dezembro de 2024, em Porto Alegre, RS. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

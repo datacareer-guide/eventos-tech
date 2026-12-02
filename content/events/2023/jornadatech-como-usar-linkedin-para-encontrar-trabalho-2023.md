@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 JornadaTech: Como usar LinkedIn para encontrar trabalho acontece em 23 de fevereiro de 2023. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

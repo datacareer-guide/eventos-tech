@@ -19,7 +19,8 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - data
+  - cloud-native
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +28,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 Caravana Cloud and Data acontece em 27 de maio de 2023, em Salvador, BA. O formato é presencial.
 

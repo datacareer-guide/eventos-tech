@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 IA no Downstream - Como lideranças podem gerar mais velocidade e qualidade acontece em 19 de novembro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

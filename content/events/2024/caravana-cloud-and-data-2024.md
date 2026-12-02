@@ -19,7 +19,8 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - data
+  - cloud-native
 image: null
 sources:
   - provider: agenda-tech-brasil

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Inteligência Artificial na Gestão e Análise de Contratos e Processos acontece em 17 de outubro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

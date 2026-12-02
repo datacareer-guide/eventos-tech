@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Como conquistar minha independência financeira como Analista de Dados? acontece em 11 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

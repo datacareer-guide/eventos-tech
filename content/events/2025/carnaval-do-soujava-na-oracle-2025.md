@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Carnaval do SouJava na Oracle acontece em 25 de fevereiro de 2025, em São Paulo, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

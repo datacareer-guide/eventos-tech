@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Encontro de Fevereiro no Núcleo de Tecnologia do MTST acontece em 6 de fevereiro de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

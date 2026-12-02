@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Microsoft Build //localhost:florianópolis acontece em 20 de junho de 2026, em Florianópolis, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

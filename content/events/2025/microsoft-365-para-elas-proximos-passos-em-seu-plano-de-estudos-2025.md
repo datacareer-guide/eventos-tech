@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Microsoft 365 Para Elas: próximos passos em seu plano de estudos! acontece em 27 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

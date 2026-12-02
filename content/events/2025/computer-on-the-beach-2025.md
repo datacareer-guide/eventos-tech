@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Computer on the beach acontece em 2 a 5 de abril de 2025, em Itajaí, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

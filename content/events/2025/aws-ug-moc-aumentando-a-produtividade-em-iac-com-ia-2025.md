@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 AWS UG MOC - Aumentando a Produtividade em Iac com IA acontece em 1 de julho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

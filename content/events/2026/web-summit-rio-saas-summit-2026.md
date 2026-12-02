@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Web Summit Rio - SaaS Summit acontece em 8 a 11 de julho de 2026, em Rio De Janeiro, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Web.

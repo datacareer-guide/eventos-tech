@@ -21,7 +21,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - ai
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -29,8 +29,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
-
 
 Boas práticas para dominar o GitHub Copilot Chat acontece em 24 de junho de 2025. O formato é online.
 

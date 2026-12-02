@@ -68,7 +68,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 ## Informações sobre o evento ⚠️
 
 KCDs são eventos organizados pela comunidade que reúnem pessoas interessadas (técnicas ou não) na comunidade nativa da nuvem e de código aberto, com o objetivo de promover educação, colaboração e networking. Os eventos do KCDs são oficialmente suportados pela Cloud Native Computing Foundation (CNCF). Esses eventos são realizados pela comunidade localmente, a fim de contribuir para o crescimento e sustentação da comunidade nativa da nuvem. Todos são muito bem-vindos!

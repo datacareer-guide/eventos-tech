@@ -30,7 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Hacking na Web Day São Paulo acontece em 21 de setembro de 2024, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Web.

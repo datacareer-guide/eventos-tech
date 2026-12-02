@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP + Alura - Tecnologia Compartilhada: ecossistemas que impulsionam inovação acontece em 20 de maio de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

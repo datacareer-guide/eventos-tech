@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Conexão Global: Roda de Conversa com Especialistas em Tecnologia Photo of Stefany Fernandes acontece em 11 de dezembro de 2024, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

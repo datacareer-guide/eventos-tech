@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DP-700: Monitore e Otimize suas Soluções no Microsoft Fabric acontece em 19 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

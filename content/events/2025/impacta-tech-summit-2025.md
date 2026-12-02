@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Impacta Tech Summit acontece em 14 a 19 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

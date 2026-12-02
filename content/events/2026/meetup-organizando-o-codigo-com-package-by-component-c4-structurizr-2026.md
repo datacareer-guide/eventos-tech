@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup: Organizando o código com Package by component + C4 + Structurizr acontece em 26 de maio de 2026, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -30,7 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Hacking na Web Day Rio de Janeiro acontece em 15 de junho de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Web.

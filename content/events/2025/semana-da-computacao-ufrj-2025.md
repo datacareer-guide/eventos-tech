@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Semana da Computação UFRJ acontece em 1 a 4 de abril de 2025, em Cidade Universitária, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

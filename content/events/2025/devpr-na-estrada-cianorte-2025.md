@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevPR na Estrada: Cianorte acontece em 12 de março de 2025, em Cianorte, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 AWS Innovate Generative AI + Data acontece em 23 a 24 de abril de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

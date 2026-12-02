@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup SouJava + Esquenta TDC Summit Brasília acontece em 9 de setembro de 2024, em Brasília, DF. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

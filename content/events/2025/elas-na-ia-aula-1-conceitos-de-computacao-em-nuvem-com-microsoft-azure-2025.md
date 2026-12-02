@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Elas na IA: Aula 1: Conceitos de Computação em Nuvem com Microsoft Azure acontece em 21 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

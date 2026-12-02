@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Quality House acontece em 9 de setembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

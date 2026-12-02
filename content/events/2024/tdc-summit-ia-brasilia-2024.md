@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Summit IA Brasília acontece em 23 a 24 de outubro de 2024, em Brasília, DF. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

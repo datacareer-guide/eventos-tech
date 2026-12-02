@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 SQLTuesday acontece em 17 de dezembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

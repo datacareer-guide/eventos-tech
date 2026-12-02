@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 QA Solidário: 4ª edição acontece em 12 a 16 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

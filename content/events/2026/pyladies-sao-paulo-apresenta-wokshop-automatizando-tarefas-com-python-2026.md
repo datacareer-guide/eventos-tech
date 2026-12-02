@@ -35,7 +35,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 PyLadies São Paulo apresenta: Wokshop: Automatizando tarefas com Python acontece em 5 de dezembro de 2026, em São Paulo, SP, no Rua Taquari, 546. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Python.

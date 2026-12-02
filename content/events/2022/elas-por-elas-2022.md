@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Elas por Elas acontece em 8 de outubro de 2022, em Santos, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

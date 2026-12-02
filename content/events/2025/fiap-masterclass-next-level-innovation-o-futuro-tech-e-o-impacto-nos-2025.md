@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Masterclass - Next Level Innovation: o futuro tech e o impacto nos negócios acontece em 25 de março de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

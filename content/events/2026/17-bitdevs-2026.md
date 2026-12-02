@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 17.º Bitdevs acontece em 16 de setembro de 2026, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

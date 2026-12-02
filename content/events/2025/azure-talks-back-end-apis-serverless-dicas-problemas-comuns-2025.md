@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Azure Talks - Back-End - APIs, Serverless, dicas, problemas comuns acontece em 7 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Backend.

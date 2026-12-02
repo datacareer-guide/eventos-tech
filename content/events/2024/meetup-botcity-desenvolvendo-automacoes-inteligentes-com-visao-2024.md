@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup BotCity | Desenvolvendo automações inteligentes com visão computacional acontece em 29 de outubro de 2024, em Rio de Janeiro, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

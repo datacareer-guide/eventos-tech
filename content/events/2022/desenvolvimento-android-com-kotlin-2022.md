@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Desenvolvimento Android com Kotlin acontece em 22 de outubro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Mobile.

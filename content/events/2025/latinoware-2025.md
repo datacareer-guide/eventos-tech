@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Latinoware acontece em 22 a 25 de outubro de 2025, em Foz Do Iguaçu, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

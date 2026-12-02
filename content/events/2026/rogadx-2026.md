@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 RogaDX acontece em 14 a 15 de agosto de 2026, em Maceió, AL. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

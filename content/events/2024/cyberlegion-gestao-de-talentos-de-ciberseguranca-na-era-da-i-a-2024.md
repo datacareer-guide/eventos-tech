@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - security
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 CYBERLEGION - Gestão de Talentos de Cibersegurança na era da I.A. acontece em 10 de outubro de 2024, em Brasília, DF. O formato é presencial.
 

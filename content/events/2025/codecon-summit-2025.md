@@ -30,8 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
-
 Codecon Summit acontece em 18 a 19 de julho de 2025, em Curitiba, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

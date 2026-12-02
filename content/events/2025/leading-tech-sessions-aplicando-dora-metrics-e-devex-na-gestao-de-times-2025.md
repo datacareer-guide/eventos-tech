@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Leading Tech Sessions: Aplicando DORA Metrics e DevEx na gestão de times acontece em 27 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

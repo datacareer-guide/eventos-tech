@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Future acontece em 6 a 8 de dezembro de 2022, em Porto Alegre, RS. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

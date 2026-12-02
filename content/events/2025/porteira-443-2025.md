@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Porteira 443 acontece em 17 de maio de 2025, em Goiânia, GO. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

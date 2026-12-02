@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 NLW - Copa acontece em 1 a 4 de novembro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

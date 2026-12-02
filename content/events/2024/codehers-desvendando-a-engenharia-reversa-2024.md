@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 CodeHERs - Desvendando a Engenharia Reversa acontece em 6 a 14 de julho de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

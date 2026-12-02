@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Desenvolvendo Functions App Seguros com Identidade Gerenciada e Service Connecto acontece em 19 de dezembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

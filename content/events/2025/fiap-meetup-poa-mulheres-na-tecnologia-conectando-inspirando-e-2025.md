@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Meetup POA - Mulheres na Tecnologia: Conectando, Inspirando e Transformando acontece em 10 de abril de 2025, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

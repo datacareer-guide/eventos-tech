@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 1º Desafio de Inovação – Unimed Metropolitana do Agreste acontece em 20 a 22 de setembro de 2024, em Arapiraca, AL. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

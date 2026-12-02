@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Conheça Seus Dados: Da Modelagem à Visualização Eficaz acontece em 5 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

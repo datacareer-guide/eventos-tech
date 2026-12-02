@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Criando aplicações com o Azure AI Agent Service acontece em 9 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

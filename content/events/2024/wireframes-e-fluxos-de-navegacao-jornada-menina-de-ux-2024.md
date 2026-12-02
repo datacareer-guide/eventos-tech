@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Wireframes e Fluxos de Navegação - Jornada Menina de UX acontece em 18 de novembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de UX.

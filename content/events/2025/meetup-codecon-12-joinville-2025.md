@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup Codecon - #12 - Joinville acontece em 23 de janeiro de 2025, em Joinville, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

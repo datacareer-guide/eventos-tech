@@ -842,3 +842,19 @@ describe('run report', () => {
     ).rejects.toThrow(/unknown source/)
   })
 })
+
+describe('renderEventFile: the blank line after the fence', () => {
+  it('does not grow the body when the file is read and written again', () => {
+    const frontmatter = eventFrontmatterStrictSchema.parse(
+      buildFrontmatterInput(candidate(), { slug: 'devopsdays-recife-2026', verifiedAt: '2026-12-02' }),
+    )
+    const once = renderEventFile(frontmatter, renderBody(frontmatter, NOW))
+    const parsed = parseMarkdownFrontmatter(once)
+    const twice = renderEventFile(frontmatter, parsed.body)
+
+    // Reading a file gives a body that starts with its own newline; rendering it
+    // back must not add a second one.
+    expect(parsed.body.startsWith('\n')).toBe(true)
+    expect(twice).toBe(once)
+  })
+})

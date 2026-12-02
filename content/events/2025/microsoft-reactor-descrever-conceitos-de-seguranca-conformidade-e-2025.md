@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Microsoft Reactor: Descrever conceitos de segurança, conformidade e identidade acontece em 24 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Segurança.

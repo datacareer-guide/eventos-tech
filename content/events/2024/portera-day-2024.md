@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Portera Day acontece em 19 de outubro de 2024, em Goiânia, GO. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

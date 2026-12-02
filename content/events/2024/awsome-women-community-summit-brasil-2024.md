@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 AWSome Women Community Summit Brasil acontece em 9 de março de 2024, em Belo Horizonte, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -29,7 +29,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP & PM3 - IA e Dados: estratégias para antecipar clientes e gerar produção acontece em 20 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados.

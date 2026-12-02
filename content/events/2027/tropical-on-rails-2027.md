@@ -20,7 +20,7 @@ tickets:
   url: https://www.sympla.com.br/evento/tropical-on-rails-2027/3609103
 c4p: null
 categories:
-  - community
+  - backend
 image:
   src: https://images.sympla.com.br/6ae16fb927d02-lg.png
   alt: Capa de Tropical on Rails 2027

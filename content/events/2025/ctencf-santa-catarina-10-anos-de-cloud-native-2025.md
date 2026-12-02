@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 cTENcf Santa Catarina: 10 Anos de Cloud Native acontece em 25 de junho de 2025, em Florianópolis, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Cloud Native.

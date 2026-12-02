@@ -30,8 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
-
 HackTown acontece em 3 a 7 de setembro de 2026, em Santa Rita Do Sapucaí, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

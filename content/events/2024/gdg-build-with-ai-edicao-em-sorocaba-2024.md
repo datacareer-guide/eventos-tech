@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GDG Build With AI - Edição em Sorocaba acontece em 4 de maio de 2024, em Sorocaba, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

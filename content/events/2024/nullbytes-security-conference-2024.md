@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 NullBytes Security Conference acontece em 30 de novembro de 2024, em Salvador, BA. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Segurança.

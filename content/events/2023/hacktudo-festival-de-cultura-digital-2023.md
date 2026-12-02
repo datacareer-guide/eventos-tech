@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 HACKTUDO - Festival de cultura digital acontece em 26 a 29 de outubro de 2023, em Rio de Janeiro, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

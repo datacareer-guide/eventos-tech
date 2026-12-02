@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 II Modelagem Computacional Sertão Mineiro acontece em 14 a 16 de agosto de 2025, em Montes Claros, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

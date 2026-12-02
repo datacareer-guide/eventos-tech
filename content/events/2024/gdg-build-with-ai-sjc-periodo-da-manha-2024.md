@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GDG Build with AI SJC - Período da manhã acontece em 11 de maio de 2024, em São José dos Campos, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

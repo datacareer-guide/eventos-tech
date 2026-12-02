@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Mulheres e Inteligência Artificial acontece em 15 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

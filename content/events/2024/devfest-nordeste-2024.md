@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevFest Nordeste acontece em 14 de dezembro de 2024, em Arapiraca, AL. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

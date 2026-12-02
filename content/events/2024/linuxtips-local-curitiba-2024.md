@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 LINUXtips.local - Curitiba acontece em 12 de dezembro de 2024, em Curitiba, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

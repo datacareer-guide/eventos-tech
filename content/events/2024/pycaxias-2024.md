@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 PyCaxias acontece em 6 de julho de 2024, em Caxias do Sul, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

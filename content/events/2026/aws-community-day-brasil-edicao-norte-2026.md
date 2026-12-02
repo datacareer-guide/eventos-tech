@@ -21,7 +21,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - cloud-native
 image: null
 sources:
   - provider: divulga.dev
@@ -29,7 +29,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 AWS Community Day Brasil — Edição Norte acontece em 31 de outubro de 2026, em Belém, PA. O formato é presencial.
 

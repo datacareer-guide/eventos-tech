@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevFest Cerrado acontece em 26 de novembro de 2022, em Uberlândia, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

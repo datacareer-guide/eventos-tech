@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Flutter + Test: Como grandes empresas testam seus apps acontece em 27 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Mobile.

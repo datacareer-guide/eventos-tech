@@ -35,7 +35,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Cora Tech Meetup: IA no Desenvolvimento de Software acontece em 9 de dezembro de 2026, em São Paulo, SP, no Escritório da Cora. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

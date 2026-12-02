@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Staff+ Conference_BR acontece em 3 a 4 de outubro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

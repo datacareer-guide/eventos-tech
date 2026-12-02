@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevPR na Estrada: Curitiba acontece em 12 de março de 2025, em Curitiba, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

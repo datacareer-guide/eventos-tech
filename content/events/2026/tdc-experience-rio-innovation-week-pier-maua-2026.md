@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Experience Rio Innovation Week | Píer Mauá acontece em 5 a 6 de agosto de 2026, em Rio De Janeiro, RJ. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

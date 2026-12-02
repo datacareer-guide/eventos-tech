@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Mulher Tech Sim Senhor - 9º Edição acontece em 2 de março de 2024, em Cabedelo, PB. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Python: Pylestras de Abril das Pyladies + Grupy @ Núcleo de Tecnologia do MTST acontece em 10 de abril de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Python.

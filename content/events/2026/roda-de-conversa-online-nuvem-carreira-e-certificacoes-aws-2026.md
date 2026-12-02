@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - cloud-native
 image:
   src: https://github.com/user-attachments/assets/7cca8c1e-61f6-47e0-90ac-c19a91a895b0
   alt: "Banner de Roda de Conversa Online: Nuvem, Carreira e Certificações AWS"
@@ -30,7 +30,6 @@ sources:
     fetchedAt: "2026-12-02T04:37:10.354Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 Roda de Conversa Online: Nuvem, Carreira e Certificações AWS acontece em 12 de dezembro de 2026. O formato é online.
 

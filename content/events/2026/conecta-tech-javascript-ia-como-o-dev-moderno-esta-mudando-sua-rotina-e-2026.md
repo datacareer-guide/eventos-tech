@@ -29,7 +29,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Conecta Tech - JavaScript + IA: Como o Dev Moderno Está Mudando Sua Rotina e Suas Entregas acontece em 26 de janeiro de 2026, em Manaus, AM. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Frontend.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Transformando o Futuro: Desenvolvimento e Inovação com Inteligência Artificial acontece em 29 de outubro de 2024, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

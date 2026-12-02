@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Semana da Programação Shell Linux acontece em 11 a 14 de março de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

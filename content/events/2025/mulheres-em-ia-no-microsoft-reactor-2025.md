@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Mulheres em IA no Microsoft Reactor acontece em 27 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

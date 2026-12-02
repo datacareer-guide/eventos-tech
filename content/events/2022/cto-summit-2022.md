@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 CTO Summit acontece em 8 a 9 de novembro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

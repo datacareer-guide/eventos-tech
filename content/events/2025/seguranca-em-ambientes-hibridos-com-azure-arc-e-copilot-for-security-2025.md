@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Segurança em Ambientes Híbridos com Azure Arc e Copilot for Security acontece em 21 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Segurança.

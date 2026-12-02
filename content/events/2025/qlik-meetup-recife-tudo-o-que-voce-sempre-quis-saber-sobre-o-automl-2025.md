@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Qlik Meetup Recife - Tudo o que você sempre quis saber sobre o AutoML acontece em 25 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

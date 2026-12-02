@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Vamos Programar Juntos a Web3 com a Confraria. acontece em 24 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

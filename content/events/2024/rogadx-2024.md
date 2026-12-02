@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 ROGADX acontece em 30 a 31 de agosto de 2024, em Maceió, AL. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

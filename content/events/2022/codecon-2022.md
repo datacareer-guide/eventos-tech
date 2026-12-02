@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 CodeCon acontece em 22 a 25 de setembro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

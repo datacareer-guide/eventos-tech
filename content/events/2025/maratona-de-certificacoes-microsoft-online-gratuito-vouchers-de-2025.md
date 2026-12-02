@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Maratona de Certificações Microsoft- online gratuito + vouchers de certificações acontece em 6 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

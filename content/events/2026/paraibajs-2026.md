@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Paraibajs acontece em 12 de setembro de 2026, em João Pessoa, PB. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 III Congresso de Tecnologia da Informação do IFSul Passo Fundo acontece em 1 a 3 de junho de 2023, em Passo Fundo, RS. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

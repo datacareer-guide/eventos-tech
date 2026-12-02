@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevOpsDays Florianópolis acontece em 16 de novembro de 2024, em Florianópolis, SC. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

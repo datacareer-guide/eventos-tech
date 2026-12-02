@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevPR Conf - Especial 10 anos acontece em 13 de setembro de 2025, em Maringá, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

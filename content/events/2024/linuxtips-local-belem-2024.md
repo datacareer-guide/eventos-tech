@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 LINUXtips.local - Belém acontece em 10 de dezembro de 2024, em Belém, PA. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

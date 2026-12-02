@@ -20,7 +20,7 @@ tickets:
   url: https://www.sympla.com.br/evento/data-literacy-talks-summit-2027/3593642
 c4p: null
 categories:
-  - community
+  - data
 image:
   src: https://images.sympla.com.br/6ab5806d15817-lg.png
   alt: Capa de Data Literacy Talks Summit 2027

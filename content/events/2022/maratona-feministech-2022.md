@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Maratona Feministech acontece em 20 de novembro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

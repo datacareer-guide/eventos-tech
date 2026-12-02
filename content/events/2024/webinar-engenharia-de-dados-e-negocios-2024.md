@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Webinar: Engenharia de Dados e Negócios acontece em 23 de outubro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

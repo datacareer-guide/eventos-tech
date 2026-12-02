@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Tosconf[6] acontece em 28 de março de 2026, em Campinas, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

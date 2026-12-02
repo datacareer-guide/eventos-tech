@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Dados, o começo delas [Mulheres em Dados + Thoughtworks] acontece em 24 de maio de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Dados.

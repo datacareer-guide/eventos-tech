@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Thasfin #16 | Fcamara | Elastic | Orange Juice acontece em 19 de abril de 2024, em Santos, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

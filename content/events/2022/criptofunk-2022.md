@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Criptofunk acontece em 11 a 12 de novembro de 2022, em Rio de Janeiro, RJ. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

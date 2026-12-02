@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Weni XP acontece em 28 de janeiro de 2023, em Maceió, AL. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

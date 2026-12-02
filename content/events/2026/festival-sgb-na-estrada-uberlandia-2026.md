@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Festival SGB Na Estrada Uberlândia acontece em 20 de junho de 2026, em Uberlândia, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

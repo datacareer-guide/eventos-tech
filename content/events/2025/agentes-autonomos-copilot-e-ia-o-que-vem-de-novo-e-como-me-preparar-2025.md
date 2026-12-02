@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Agentes Autônomos, Copilot e IA: o que vem de novo e como me preparar? acontece em 21 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

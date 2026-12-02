@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GitHub: Open Source Friday Brasil, com Bruno Rocha, mantenedor do Marmite acontece em 18 de abril de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Open Source.

@@ -30,7 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Como integrar e-mail e Google Sheets na sua automação RPA acontece em 4 de março de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 HackTown acontece em 31 de julho de 2025, em Santa Rita Do Sapucaí, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

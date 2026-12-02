@@ -30,7 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Construindo uma Aplicação Web de IA com Python e Flask acontece em 6 de fevereiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Python, Web.

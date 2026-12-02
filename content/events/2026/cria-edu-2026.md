@@ -31,7 +31,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Cria.Edu acontece em 24 a 25 de novembro de 2026. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GDG Build with AI - GDG Vassouras & GDG Três Rios acontece em 4 de maio de 2024, em Vassouras, RJ. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

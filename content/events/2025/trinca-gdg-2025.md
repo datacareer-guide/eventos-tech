@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Trinca & GDG acontece em 19 de março de 2025, em Porto Alegre, RS. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

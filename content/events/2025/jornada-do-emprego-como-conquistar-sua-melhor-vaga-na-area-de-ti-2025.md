@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Jornada do Emprego: como conquistar sua melhor vaga na área de TI acontece em 4 de outubro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

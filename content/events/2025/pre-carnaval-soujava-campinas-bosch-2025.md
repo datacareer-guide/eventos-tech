@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Pré Carnaval SouJava Campinas + Bosch! acontece em 26 de fevereiro de 2025, em Campinas, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

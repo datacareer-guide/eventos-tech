@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 22ª SBIB - Semana Brasileira de Informática Biomédica - UFPR acontece em 23 a 27 de setembro de 2024, em Curitiba, PR. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

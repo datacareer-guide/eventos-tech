@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Hacking na Web Day Salvador acontece em 4 de maio de 2024, em Salvador, BA. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Web.

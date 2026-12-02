@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 🛡️ OWASP BH apresenta: Transformando Sua Pipeline CI com Segurança Proativa acontece em 1 de outubro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Segurança.

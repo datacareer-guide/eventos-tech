@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Hack GRRRL acontece em 9 a 11 de dezembro de 2022. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

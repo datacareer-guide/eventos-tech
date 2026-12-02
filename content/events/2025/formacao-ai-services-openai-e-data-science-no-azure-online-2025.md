@@ -29,7 +29,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Formação AI Services, OpenAI e Data Science no Azure - Online acontece em 17 a 18 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados.

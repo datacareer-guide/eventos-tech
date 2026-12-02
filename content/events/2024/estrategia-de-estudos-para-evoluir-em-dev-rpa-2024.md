@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Estratégia de estudos para evoluir em Dev RPA acontece em 31 de outubro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

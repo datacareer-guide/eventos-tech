@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 BSides - Vitória acontece em 18 de maio de 2024, em Vitória, ES. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

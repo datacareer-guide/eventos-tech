@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Tempest Academy Conference acontece em 22 a 23 de novembro de 2022, em Recife, PE. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Descrever aplicações e serviços do Microsoft 365 acontece em 20 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

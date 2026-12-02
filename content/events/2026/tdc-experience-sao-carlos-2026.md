@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 TDC Experience São Carlos acontece em 26 a 27 de agosto de 2026, em São Carlos, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

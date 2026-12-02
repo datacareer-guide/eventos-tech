@@ -38,7 +38,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Construindo IA em Escala: da Engenharia ao Impacto no Cliente acontece em 3 de dezembro de 2026, em São Paulo, SP, no Cubo Itaú. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

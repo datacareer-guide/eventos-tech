@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Leading Tech Sessions: Framework de Estratégia de Produtos acontece em 13 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Mulher Tech Sim Senhor acontece em 15 de março de 2025, em João Pessoa, PB. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

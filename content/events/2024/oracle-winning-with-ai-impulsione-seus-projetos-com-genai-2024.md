@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Oracle - Winning with AI: Impulsione seus projetos com GenAI! acontece em 28 de novembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

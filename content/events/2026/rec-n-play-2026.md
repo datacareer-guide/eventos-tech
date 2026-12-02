@@ -33,7 +33,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 REC'n'Play 2026 acontece em 11 a 14 de novembro de 2026, em Recife, PE. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 O Melhor do Microsoft Build acontece em 17 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

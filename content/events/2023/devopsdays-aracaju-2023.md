@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevOpsDays Aracaju acontece em 6 de maio de 2023, em Aracaju, SE. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

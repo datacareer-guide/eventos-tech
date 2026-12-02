@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Conecta Tech/Nortejs - WebSocket: Comunicação em Tempo Real acontece em 19 de janeiro de 2026, em Manaus, AM. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

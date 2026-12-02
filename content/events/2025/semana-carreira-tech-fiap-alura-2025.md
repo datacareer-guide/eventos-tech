@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Semana Carreira Tech FIAP + Alura acontece em 9 a 13 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

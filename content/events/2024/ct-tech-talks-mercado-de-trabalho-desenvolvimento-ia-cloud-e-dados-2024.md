@@ -29,7 +29,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 CT Tech Talks: Mercado de Trabalho - Desenvolvimento, IA, Cloud e Dados acontece em 4 de dezembro de 2024, em Vitória, ES. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados.

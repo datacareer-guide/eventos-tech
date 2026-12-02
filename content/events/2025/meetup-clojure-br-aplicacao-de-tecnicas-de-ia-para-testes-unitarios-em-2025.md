@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 [Meetup Clojure BR] Aplicação de Técnicas de IA para Testes Unitários em Clojure acontece em 26 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

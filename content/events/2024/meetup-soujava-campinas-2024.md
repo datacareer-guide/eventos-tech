@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Meetup SouJava Campinas acontece em 26 de fevereiro de 2024, em Campinas, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

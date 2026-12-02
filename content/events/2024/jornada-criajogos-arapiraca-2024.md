@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Jornada CriaJogos Arapiraca acontece em 23 a 27 de setembro de 2024, em Arapiraca, AL. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

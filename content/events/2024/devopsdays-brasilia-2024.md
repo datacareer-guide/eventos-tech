@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevOpsDays Brasília acontece em 23 de novembro de 2024, em Brasília, DF. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

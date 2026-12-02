@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Azure Talks - Containers Weekend: Testcontainers, Hangfire, Azure... acontece em 17 de maio de 2025, em São Paulo, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Cloud Native.

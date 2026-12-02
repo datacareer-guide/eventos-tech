@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Growth Hacking e Destaque para a sua Startup acontece em 19 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

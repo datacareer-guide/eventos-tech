@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DevPR na Estrada: Campo Mourão acontece em 14 de março de 2025, em Campo Mourão, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

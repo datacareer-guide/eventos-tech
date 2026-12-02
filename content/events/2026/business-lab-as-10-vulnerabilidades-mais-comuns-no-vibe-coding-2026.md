@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Business [Lab] | As 10 vulnerabilidades mais comuns no vibe coding acontece em 4 de setembro de 2026. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

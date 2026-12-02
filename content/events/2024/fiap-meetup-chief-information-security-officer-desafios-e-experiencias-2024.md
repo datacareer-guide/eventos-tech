@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Meetup - Chief Information Security Officer: desafios e experiências acontece em 27 de novembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Segurança.

@@ -29,7 +29,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 DEMO DAY: Web Development & AI - Batch #1850 acontece em 13 de dezembro de 2024, em São Paulo, SP. O formato é híbrido.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial, Web.

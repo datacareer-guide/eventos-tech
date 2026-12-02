@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Jornada de Engenharia de Dados acontece em 10 a 11 de junho de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

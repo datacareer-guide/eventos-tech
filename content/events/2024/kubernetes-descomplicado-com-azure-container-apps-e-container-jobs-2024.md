@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Kubernetes descomplicado com Azure Container Apps e Container Jobs acontece em 5 de março de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Cloud Native.

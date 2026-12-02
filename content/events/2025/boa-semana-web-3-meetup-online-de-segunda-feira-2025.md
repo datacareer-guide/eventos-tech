@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Boa semana web 3 Meetup Online de Segunda-feira acontece em 27 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Web.

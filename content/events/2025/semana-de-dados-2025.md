@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Semana de Dados acontece em 11 a 17 de agosto de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Dados.

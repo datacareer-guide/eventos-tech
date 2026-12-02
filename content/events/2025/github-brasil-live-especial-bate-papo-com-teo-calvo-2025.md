@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 GitHub Brasil - Live Especial: Bate Papo com Téo Calvo acontece em 7 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

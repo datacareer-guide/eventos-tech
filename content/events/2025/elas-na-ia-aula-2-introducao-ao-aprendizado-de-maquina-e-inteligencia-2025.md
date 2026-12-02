@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Elas na IA: Aula 2: Introdução ao Aprendizado de Máquina e Inteligência Artificial acontece em 26 de maio de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Inteligência Artificial.

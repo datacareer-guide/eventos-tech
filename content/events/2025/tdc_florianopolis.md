@@ -58,7 +58,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 ## O que é The Developer’s Conference?
 
 TDC é o maior encontro de profissionais de tecnologia do Brasil, conectando organizadores de meetups e eventos, palestrantes, empresas e patrocinadores em uma plataforma única, empoderando o ecossistema local de cada região onde é realizado.

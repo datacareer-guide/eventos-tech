@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 RecrutaTech 9ª edição acontece em 20 de setembro de 2026, em Curitiba, PR. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

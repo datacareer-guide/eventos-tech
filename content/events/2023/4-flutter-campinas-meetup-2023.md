@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 4º Flutter Campinas Meetup acontece em 16 de fevereiro de 2023, em Campinas, SP. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Mobile.

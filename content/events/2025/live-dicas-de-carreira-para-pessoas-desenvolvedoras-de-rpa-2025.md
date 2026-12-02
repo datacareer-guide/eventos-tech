@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Live: Dicas de carreira para pessoas desenvolvedoras de RPA acontece em 13 de janeiro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

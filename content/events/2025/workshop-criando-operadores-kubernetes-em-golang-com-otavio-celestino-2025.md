@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Workshop: Criando Operadores Kubernetes em GoLang com Otávio Celestino acontece em 1 de outubro de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Cloud Native.

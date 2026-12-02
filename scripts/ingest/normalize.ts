@@ -353,9 +353,17 @@ function frontmatterToYaml(frontmatter: EventFrontmatter): string {
   return quoteIsoScalars(stringifyYaml(ordered, { lineWidth: 0 }))
 }
 
+/**
+ * The canonical file: frontmatter, a closing fence, one blank line, the body.
+ *
+ * A body read back from disk starts with its own newline, so it is trimmed
+ * here. Without that, every pass that reads and rewrites a file adds a blank
+ * line to it, which is invisible until the diff is 573 files of whitespace.
+ */
 export function renderEventFile(frontmatter: EventFrontmatter, body: string): string {
   const yamlSource = frontmatterToYaml(frontmatter).replace(/\n+$/, '')
-  return `---\n${yamlSource}\n---\n\n${body}`
+  const content = body.replace(/^\n+/, '')
+  return `---\n${yamlSource}\n---\n\n${content}`
 }
 
 export interface ExistingCorpus {

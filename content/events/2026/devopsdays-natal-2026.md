@@ -30,7 +30,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Devopsdays Natal acontece em 16 de maio de 2026, em Natal, RN. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 FIAP Meetup #140 - Tech-Driven Marketing: o novo jogo. acontece em 6 de março de 2025. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

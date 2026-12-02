@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Hacktown acontece em 1 a 4 de agosto de 2024, em Santa Rita do Sapucaí, MG. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de Comunidade.

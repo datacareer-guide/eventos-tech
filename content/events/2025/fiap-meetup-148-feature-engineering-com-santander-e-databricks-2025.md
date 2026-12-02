@@ -19,7 +19,7 @@ links:
 tickets: null
 c4p: null
 categories:
-  - community
+  - data
 image: null
 sources:
   - provider: agenda-tech-brasil
@@ -27,7 +27,6 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
-
 
 FIAP Meetup #148: Feature Engineering com Santander e Databricks. acontece em 14 de maio de 2025, em São Paulo, SP. O formato é híbrido.
 

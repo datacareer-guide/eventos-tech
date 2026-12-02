@@ -28,7 +28,6 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-
 Tudo que Preciso para Iniciar com Kubernetes e AKS acontece em 12 de dezembro de 2024. O formato é online.
 
 A curadoria classifica o evento nas trilhas de Cloud Native.
