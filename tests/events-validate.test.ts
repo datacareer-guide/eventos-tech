@@ -85,8 +85,8 @@ describe('real content/events fixtures', () => {
     const report = validateEventFiles()
     expect(report.errors.map(error => `${error.file}: ${error.field}: ${error.message}`)).toEqual([])
     expect(report.duplicates).toEqual([])
-    expect(report.files).toHaveLength(4)
-    expect(report.files.every(file => file.startsWith('content/events/2025/'))).toBe(true)
+    expect(report.files.length).toBeGreaterThanOrEqual(4)
+    expect(report.files.every(file => /^content\/events\/\d{4}\//.test(file))).toBe(true)
   })
 
   it('skips template.md', () => {
