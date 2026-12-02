@@ -69,3 +69,48 @@ Rules that keep the pipeline honest:
 - [ ] Descriptions are written, in pt-BR, not copied.
 - [ ] Dates carry a timezone offset and the folder year matches `startDate`.
 - [ ] The PR body lists additions, updates and rejections.
+
+## Adapters and the discovery run
+
+`scripts/ingest/` turns the sources above into `content/events/<year>/<slug>.md`
+files. It runs on the committed toolchain, with no server and no API key:
+
+```bash
+./node_modules/.bin/jiti scripts/ingest/run.ts                 # dry-run, all sources
+./node_modules/.bin/jiti scripts/ingest/run.ts --source luma    # one source
+./node_modules/.bin/jiti scripts/ingest/run.ts --write          # create the files
+npm run validate:events                                         # then validate
+```
+
+The run never edits an existing file: a slug it already has is reported as
+`duplicate`, so `--write` twice creates nothing the second time. An upgrade (a
+`tbd` edition getting a date, a CFP closing) stays a reviewable human edit. The
+run also drops candidates whose last day is behind today (`past`) — a discovery
+run proposes what is next, never what happened. A source that answers with
+nothing is printed as `!! <source>: 0 candidatos` on stderr, because a silently
+empty adapter looks exactly like a quiet week.
+
+What each adapter reads, and what it deliberately does not:
+
+| Adapter | Public surface used | Limits found on 2026-12-02 |
+| --- | --- | --- |
+| `devopsdays` | GitHub listing of `devopsdays/devopsdays-web` `data/events/<year>/` plus each edition's `main.yml` | The repository has no country field, so `BR_CITY_SLUGS` in `adapters/devopsdays.ts` is the discovery boundary; `coordinates` confirms Brazil. Unauthenticated GitHub allows 60 requests/hour — set `GITHUB_TOKEN` to raise it. Organisers write sloppy values (`T8:00:00-03:00`), which are zero-padded, never reinterpreted. An edition with no date in a year that already started is reported, not published. |
+| `cncf` | `community.cncf.io/api/chapter_slim/` and `/api/event_slim/for_chapter/<id>/` (Bevy) | Only one Brazilian chapter is listed (KCD Brasil, id 410) and its latest edition is 2026-09; the events payload carries no venue or price, so those stay absent. The old `/api/events/?chapter=` routes answer 404 now. |
+| `luma` | `__NEXT_DATA__` on `lu.ma/<place>` and `lu.ma/<calendar>` | Works unauthenticated and carries name, UTC instants, timezone, calendar and geocoded address. `api.lu.ma/calendar/get-items` answers **429** to unauthenticated clients, so it is not a feed we depend on. A place page mixes music and museum nights into a city listing: entries from a place must match a tech signal, entries from a named calendar are trusted. Calendars and places are curated lists in `adapters/luma.ts`. |
+| `sessionize` | `sessionize.com/<slug>/` server-rendered CFP page (name, event date, venue block, organiser site, call state) | There is **no public event directory**: `sessionize.com/events/` is the speaker directory, and `api/v2/<eventId>/view/...` needs the organiser's numeric id. This adapter therefore contributes CFP windows for conferences already in `CURATED_CFP_URLS`, and reports `needs-curation` when that list has no open call. |
+
+Sources with no feed are still curated by hand, from the organiser's own page:
+`thedevconf.com` (TDC editions and their Call4Papers), `pythonbrasil.org.br`,
+`codecon.dev`, `frontin.com.br`, `gdg.community.dev`, Sympla, Meetup and Guild.
+The 2027 TDC dates, for instance, only exist in the calendar config of
+`thedevconf.com/tdc/2027/`; they are transcribed by a human with a `verifiedAt`,
+not scraped.
+
+Two rules the generated files follow, worth keeping when you edit them by hand:
+
+- A UTC instant is kept as published (`2026-12-04T17:00:00Z`) with the event's
+  `timezone` beside it; a date-only value (`2027-08-03`) means the organiser has
+  not published a time, and `allDay: true` says so.
+- The body is composed from structured facts (date, place, venue, format,
+  categories, CFP window) and cites the provider. The provider's own marketing
+  copy is never pasted.
