@@ -15,7 +15,9 @@ price: null
 categories:
   - ai
   - data
-image: null
+image:
+  src: "https://cdn.thedevconf.com.br/2026/img/site/site-image-2026.jpg"
+  alt: "Imagem oficial do TDC 2026"
 links:
   - title: "Website"
     url: "https://tdcxpoa.com.br/"

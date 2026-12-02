@@ -15,7 +15,9 @@ price: null
 categories:
   - ai
   - data
-image: null
+image:
+  src: "https://cdn.thedevconf.com.br/2027/img/site/miniatura-2027.jpg"
+  alt: "Imagem oficial do TDC 2027"
 links:
   - title: "Website"
     url: "https://thedevconf.com/tdc/2027/"

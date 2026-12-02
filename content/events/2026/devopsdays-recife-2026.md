@@ -24,7 +24,9 @@ c4p:
   endDate: "2026-08-31T23:59:59-03:00"
 categories:
   - devops
-image: null
+image:
+  src: "https://www.devopsdays.org/events/2026-recife/background.jpg"
+  alt: "Imagem de abertura do DevOpsDays Recife 2026"
 sources:
   - provider: devopsdays.org
     url: https://raw.githubusercontent.com/devopsdays/devopsdays-web/main/data/events/2026/recife/main.yml

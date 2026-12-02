@@ -22,7 +22,9 @@ tickets:
 c4p: null
 categories:
   - community
-image: null
+image:
+  src: "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=640,height=320/event-social/ym/cc155b64-db17-4001-8805-9ab72c3d5bf1.png"
+  alt: "Capa do Grok Bot Workshop em São Paulo"
 sources:
   - provider: lu.ma
     url: https://lu.ma/7a3wkm3q

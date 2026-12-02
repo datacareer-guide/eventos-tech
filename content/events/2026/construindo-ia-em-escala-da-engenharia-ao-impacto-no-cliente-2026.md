@@ -22,7 +22,9 @@ tickets:
 c4p: null
 categories:
   - ai
-image: null
+image:
+  src: "https://images.lumacdn.com/cdn-cgi/image/format=auto,fit=cover,dpr=1,anim=false,background=white,quality=75,width=640,height=320/event-social/eb/81d65f3e-cc72-419d-aba8-e47b179d38cb.png"
+  alt: "Capa do evento Construindo IA em Escala"
 sources:
   - provider: lu.ma
     url: https://lu.ma/gb0prlff
