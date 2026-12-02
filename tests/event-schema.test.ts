@@ -109,23 +109,25 @@ describe('eventFrontmatterBaseSchema', () => {
 })
 
 describe('content/events/2025 fixtures', () => {
-  it('contains the four migrated fixtures', () => {
-    expect(eventFiles).toEqual([
+  it('keeps the four curated fixtures after the backfill', () => {
+    // 2025 also holds the events backfilled from the aggregators, so the four
+    // hand-migrated files are asserted by presence, not by being the whole list.
+    expect(eventFiles).toEqual(expect.arrayContaining([
       'kcd_rio_de_janeiro.md',
       'python_brasil_2025.md',
       'tdc_florianopolis.md',
       'tdc_summit_sp.md',
-    ])
+    ]))
+    expect(eventFiles.length).toBeGreaterThanOrEqual(4)
   })
 
-  it('validates all four real events against the strict schema', () => {
+  it('validates every event file against the strict schema', () => {
     const failures: string[] = []
     for (const name of eventFiles) {
       const errors = strictErrors(frontmatter(join(eventsDir, name)))
       for (const error of errors) failures.push(`${name} -> ${error}`)
     }
     expect(failures).toEqual([])
-    expect(eventFiles).toHaveLength(4)
   })
 
   it('carries no TBD sentinel in any fixture', () => {
