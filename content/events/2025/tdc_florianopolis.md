@@ -1,15 +1,18 @@
 ---
 name: TDC Florianópolis 2025
-startDate: "2025-06-11T09:00:00"
-endDate: "2025-06-13T19:00:00"
+startDate: "2025-06-11T09:00:00-03:00"
+endDate: "2025-06-13T19:00:00-03:00"
+format: in-person
+status: confirmed
 city: Florianópolis
-location: CentroSul
+state: SC
+venue: CentroSul
 isFree: false
-submitter: 1cadumagalhaes
-image: https://wptavern.com/wp-content/uploads/2020/09/github-logo-black-on-white.png
-category:
-  - IA
-  - Dados
+price: null
+categories:
+  - ai
+  - data
+image: null
 links:
   - title: "Website"
     url: "https://thedevconf.com/tdc/2025/florianopolis/"
@@ -24,11 +27,15 @@ links:
     url: "https://www.linkedin.com/company/the-developer's-conference"
     icon: "GlobeAltIcon"
 tickets:
-  link: https://inscricoes.thedevconf.com/congressista/modalidadesTDCFlorianopolis.gc?insc=550669
-  price: A partir de R$445,00
+  url: https://inscricoes.thedevconf.com/congressista/modalidadesTDCFlorianopolis.gc?insc=550669
+  price:
+    from: 445
+    currency: BRL
   available: false
+submitter:
+  github: 1cadumagalhaes
 c4p:
-  link: https://cfp-florianopolis.thedevconf.com.br
+  url: https://cfp-florianopolis.thedevconf.com.br
   description: "Para estas trilhas do evento, estamos aceitando submissões de palestras, em português ou em inglês, visto que são direcionadas ao público brasileiro."
   suggestions:
     - DataScience, BigData, NoSQL e Dados
@@ -37,9 +44,9 @@ c4p:
     - I.A., Gen AI, Visão Computacional e Machine Learning
     - I.A., Gen AI, Visão Computacional e Machine Learning (Avançada)
     - Negócios e Cases com I.A.
-    - Tecnologias emergentes: Blockchain, Quântica e outras
-  startDate: "2025-01-12T00:00:00"
-  endDate: "2025-02-28T23:59:00"
+    - "Tecnologias emergentes: Blockchain, Quântica e outras"
+  startDate: "2025-01-12T00:00:00-03:00"
+  endDate: "2025-02-28T23:59:00-03:00"
 ---
 
 ## O que é The Developer’s Conference?
