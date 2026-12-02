@@ -94,17 +94,26 @@ host-level stop on 403/429. A parse that yields zero rows from a non-empty page 
 
 ## What the pipeline needs before any adapter is written
 
-1. `CandidateEvent.image` (`src`, `alt`, `credit`), so an ingested event can carry a banner. Every adapter above has an image URL except Sympla's price and divulga's year problem.
-2. `--include-past`, because `planIngest` drops ended events today and backfill is the point of sources 3 and 5.
-3. A `verify` step with its own report line per event: organiser URL, the fields it confirmed, and what it contradicted.
-4. Host-level rate limiting, UA and cache inside `http()` in `scripts/ingest/types.ts`, so no adapter can hammer a provider.
-5. A `shape-changed` warning: a non-empty page that parses to zero rows.
+1. ~~`CandidateEvent.image` (`src`, `alt`, `credit`)~~ **done**: the field exists, flows into the frontmatter, and the devopsdays adapter fills it from `masthead_background` or `event_logo`.
+2. ~~`--include-past`~~ **done**: `planIngest` and the CLI accept it, so a backfill run writes ended events instead of reporting them as past.
+3. A `verify` step with its own report line per event: organiser URL, the fields it confirmed, and what it contradicted. **Still to build.**
+4. ~~Host-level rate limiting, UA and cache inside `http()`~~ **done**: 1 req/s per host, `EventosTechBot` User-Agent, 24 h GET cache and a 15 s deadline, all shared by every adapter.
+5. A `shape-changed` warning: a non-empty page that parses to zero rows. The code exists; adapters still have to emit it.
 6. Image policy: hotlink or rehost. Hotlinks rot (the 2025 Python Brasil banner is already 404), rehosting copies someone else's banner into our repo. Recommendation: hotlink, keep the source URL in `image.credit`, and let the card fall back to the text variant when it dies.
 
-## Open questions for the review
+## Decisions taken (2026-12-02)
 
-1. **Backfill depth.** 89 events for 2026 exist in the agenda-tech payload; only a handful can be verified in one pass. Import all as `tbd`, or only the verified ones?
-2. **Online-only foreign events.** Include them when a Brazilian organiser runs them, or keep the site strictly geographic?
-3. **Cadence.** Daily discovery with a weekly verification pass, or both daily?
-4. **Meetup group list.** Which groups to track first; I can seed from the organisers already linked in our content.
-5. **Sympla scope.** Which city and category filters matter: `sao-paulo-sp/tecnologia`, `rio-de-janeiro-rj/tecnologia`, and what else?
+1. **Backfill depth:** only events the verification step can confirm. An unverifiable
+   agenda-tech row stays out of `content/`, however cheap it is to import.
+2. **Online events:** included, including a Brazilian organiser running an online-only
+   edition. `city` stays null for those, which the schema already allows for
+   `format: online`.
+3. **Cadence:** discovery daily, verification weekly. A daily run that finds a lead is
+   allowed to write it as `status: tbd`; the weekly pass confirms or drops.
+4. **Meetup groups:** seeded from the organisers already linked in our content, then
+   widened by a research pass over the sources that publish organiser links (Luma
+   calendar pages and Sympla's organiser slug).
+5. **Sympla scope:** start with `sao-paulo-sp/tecnologia` and
+   `rio-de-janeiro-rj/tecnologia`; expand by adding another `<city>-<uf>/<category>` pair
+   to the adapter's source list. The adapter must read the pair from configuration, not
+   hard-code it, so a new city costs one line.
