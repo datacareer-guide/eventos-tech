@@ -1,4 +1,28 @@
+import { existsSync, readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
+
+/**
+ * Every event page and every year hub, read from the content directory.
+ *
+ * The listing paginates nine events per page, so a crawler that starts at the
+ * home page only ever sees page one: events beyond it, and any year whose hub
+ * is not linked from page one, would be missing from a static build. Prerender
+ * them explicitly instead of relying on `crawlLinks`.
+ */
+function readContentRoutes(): string[] {
+  const root = resolve(__dirname, 'content/events')
+  if (!existsSync(root)) return []
+
+  const routes: string[] = []
+  for (const year of readdirSync(root).filter(entry => /^\d{4}$/.test(entry)).sort()) {
+    routes.push(`/events/${year}`)
+    for (const file of readdirSync(resolve(root, year))) {
+      if (file.endsWith('.md')) routes.push(`/events/${year}/${file.slice(0, -3)}`)
+    }
+  }
+  return routes
+}
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
 
@@ -57,7 +81,15 @@ export default defineNuxtConfig({
       crawlLinks: true,
       failOnError: true,
       // Fixed entry points: the year hubs always exist, even with zero events.
-      routes: ['/', '/sobre', '/arquivo', '/events/2025', '/events/2026', '/sitemap.xml'],
+      // Year hubs are entry points: the crawler only sees page one of the
+      // listing, so a year that lives on page two would get no page at all.
+      routes: [
+        '/',
+        '/sobre',
+        '/arquivo',
+        ...readContentRoutes(),
+        '/sitemap.xml',
+      ],
     },
   },
   compatibilityDate: '2026-01-01',
