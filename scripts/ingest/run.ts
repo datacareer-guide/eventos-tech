@@ -86,6 +86,8 @@ export interface RunOptions {
   dryRun?: boolean
   /** Backfill: write events that already ended instead of dropping them. */
   includePast?: boolean
+  /** `YYYY-MM-DD`: on a backfill, ignore events that ended before this day. */
+  since?: string | null
   /** Adapter names to run; omitted means every adapter. */
   sources?: string[]
   /** Upper bound on candidates per adapter, for a backfill run. */
@@ -123,7 +125,12 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
   const allCandidates: CandidateEvent[] = []
 
   for (const adapter of selected) {
-    const result = await adapter.fetch({ now, limit: options.limit, includePast: options.includePast })
+    const result = await adapter.fetch({
+      now,
+      limit: options.limit,
+      includePast: options.includePast,
+      since: options.since ?? null,
+    })
     for (const candidate of result.candidates) {
       owner.set(candidate, adapter.name)
       allCandidates.push(candidate)
@@ -310,6 +317,7 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
 
   --source <name|all>  adapter to run (${ADAPTERS.map(adapter => adapter.name).join(', ')}); default all
   --include-past       also write events that already ended (backfill)
+  --since <YYYY-MM-DD> backfill window: ignore events that ended before this day
   --skip-verify        write provider facts without opening the organiser page
   --find-links         read the social page of an event with no site and adopt the official link it lists
   --limit <n>          cap candidates per adapter (default: the adapter's own cap)
@@ -321,6 +329,7 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
 interface CliArgs {
   dryRun: boolean
   includePast: boolean
+  since: string | null
   skipVerify: boolean
   findLinks: boolean
   limit?: number
@@ -329,7 +338,7 @@ interface CliArgs {
 }
 
 export function parseArgs(argv: string[]): CliArgs | { error: string } {
-  const args: CliArgs = { dryRun: true, includePast: false, skipVerify: false, findLinks: false, help: false }
+  const args: CliArgs = { dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, help: false }
   let explicitMode = false
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -352,6 +361,14 @@ export function parseArgs(argv: string[]): CliArgs | { error: string } {
     }
     if (arg === '--include-past') {
       args.includePast = true
+      continue
+    }
+
+    if (arg === '--since') {
+      const value = argv[index + 1]
+      if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return { error: '--since expects YYYY-MM-DD' }
+      args.since = value
+      index += 1
       continue
     }
     if (arg === '--skip-verify') {
@@ -412,6 +429,7 @@ async function main(): Promise<number> {
       root,
       dryRun: parsed.dryRun,
       includePast: parsed.includePast,
+      since: parsed.since,
       verify: !parsed.skipVerify,
       findLinks: parsed.findLinks,
       limit: parsed.limit,

@@ -143,6 +143,8 @@ export interface AdapterOptions {
   cacheTtlMs?: number
   /** Backfill run: sources that expose a past listing may add it. */
   includePast?: boolean
+  /** `YYYY-MM-DD`: on a backfill, ignore events that ended before this day. */
+  since?: string | null
 }
 
 export interface SourceAdapter {

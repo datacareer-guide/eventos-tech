@@ -698,7 +698,11 @@ export async function fetchGdg(options: AdapterOptions = {}): Promise<AdapterRes
   // Backfill reads backwards from the most recent past edition: a cap filled with
   // 2017 meetups would be useless.
   past.sort((a, b) => byStart(b, a))
-  const wanted = [...upcoming, ...(includePast ? past : [])]
+  // A `--since` bound is applied before the detail requests: 2401 Brazilian
+  // events exist, and reading a year of them is minutes of requests.
+  const since = options.since ?? null
+  const recentPast = since ? past.filter(entry => (iso(entry.end_date) ?? iso(entry.start_date) ?? '') >= since) : past
+  const wanted = [...upcoming, ...(includePast ? recentPast : [])]
   if (!includePast && past.length > 0) {
     notes.push(
       `${past.length} evento(s) passado(s) ignorado(s); a listagem não tem filtro de data, então `

@@ -804,17 +804,18 @@ describe('run report', () => {
   })
 
   it('parses the CLI flags and rejects contradictory ones', () => {
-    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, skipVerify: false, findLinks: false, help: false })
-    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, skipVerify: false, findLinks: false, help: false })
+    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, help: false })
+    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, since: null, skipVerify: false, findLinks: false, help: false })
     expect(parseArgs(['--source', 'luma', '--dry-run'])).toEqual({
       dryRun: true,
       includePast: false,
+      since: null,
       skipVerify: false,
       findLinks: false,
       help: false,
       sources: ['luma'],
     })
-    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, skipVerify: false, findLinks: false, help: false })
+    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, help: false })
     expect(parseArgs(['--dry-run', '--write'])).toEqual({
       error: '--dry-run and --write are mutually exclusive',
     })
@@ -822,6 +823,7 @@ describe('run report', () => {
     expect(parseArgs(['--include-past', '--skip-verify'])).toEqual({
       dryRun: true,
       includePast: true,
+      since: null,
       skipVerify: true,
       findLinks: false,
       help: false,
@@ -829,6 +831,7 @@ describe('run report', () => {
     expect(parseArgs(['--find-links'])).toEqual({
       dryRun: true,
       includePast: false,
+      since: null,
       skipVerify: false,
       findLinks: true,
       help: false,
@@ -856,5 +859,19 @@ describe('renderEventFile: the blank line after the fence', () => {
     // back must not add a second one.
     expect(parsed.body.startsWith('\n')).toBe(true)
     expect(twice).toBe(once)
+  })
+})
+
+describe('parseArgs: --since', () => {
+  it('carries the backfill window', () => {
+    expect(parseArgs(['--include-past', '--since', '2026-01-01'])).toMatchObject({
+      includePast: true,
+      since: '2026-01-01',
+    })
+  })
+
+  it('refuses a malformed date instead of ignoring it', () => {
+    expect(parseArgs(['--since', '2026'])).toEqual({ error: '--since expects YYYY-MM-DD' })
+    expect(parseArgs(['--since'])).toEqual({ error: '--since expects YYYY-MM-DD' })
   })
 })
