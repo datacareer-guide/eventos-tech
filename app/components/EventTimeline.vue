@@ -12,13 +12,13 @@
           {{ c4pStateLabel }}
         </p>
         <a
-          v-if="c4pHref"
+          v-if="c4pActive && c4pHref"
           :href="c4pHref"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex min-h-11 items-center font-body text-sm font-semibold text-accent transition-colors duration-150 hover:text-accent-strong sm:min-h-10"
         >
-          {{ c4pActive ? 'Enviar proposta' : 'Ver o CFP' }}
+          Enviar proposta
           <span class="sr-only">(abre em nova aba)</span>
         </a>
       </template>

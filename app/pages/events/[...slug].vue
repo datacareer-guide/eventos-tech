@@ -23,11 +23,16 @@
             </li>
           </ul>
 
-          <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-6">
-            <p class="flex items-center gap-1.5">
-              <CalendarDaysIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          <div class="flex flex-col gap-1.5 border-y border-border py-4">
+            <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <CalendarDaysIcon class="size-5 shrink-0 self-center text-ink-muted" aria-hidden="true" />
               <span class="sr-only">Data:</span>
-              <span class="font-pixel text-base text-ink tabular-nums">{{ dateLabel }}</span>
+              <span class="font-pixel text-xl font-bold leading-tight text-ink tabular-nums sm:text-2xl">
+                {{ dateLabel }}
+              </span>
+              <span v-if="relativeLabel" class="font-body text-sm font-semibold text-ink-muted">
+                {{ relativeLabel }}
+              </span>
             </p>
           </div>
 
@@ -54,6 +59,8 @@
             </a>
           </div>
         </header>
+
+        <EventLocation :event="page" />
 
         <div
           v-if="page.body"
@@ -137,9 +144,12 @@
         </section>
 
         <section v-if="page.c4p" aria-labelledby="event-cfp-heading" class="flex flex-col gap-3">
-          <h2 id="event-cfp-heading" class="font-pixel text-xl font-bold text-ink">
-            Chamada de trabalhos (CFP)
-          </h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="event-cfp-heading" class="font-pixel text-xl font-bold text-ink">
+              Chamada de trabalhos (CFP)
+            </h2>
+            <EventBadge :kind="hasActiveC4P ? 'cfp' : 'cfp-closed'" />
+          </div>
 
           <p v-if="page.c4p.description" class="max-w-prose whitespace-pre-line font-body text-base text-ink-muted">
             {{ page.c4p.description }}
@@ -171,14 +181,14 @@
             <p class="font-body text-sm text-ink-muted tabular-nums">
               Período de submissão: {{ formatDateRange(page.c4p.startDate, page.c4p.endDate) }}
             </p>
-            <p v-if="c4pHref">
+            <p v-if="hasActiveC4P && c4pHref">
               <a
                 :href="c4pHref"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex min-h-11 items-center rounded-[2px] border border-accent bg-accent px-3 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
               >
-                {{ hasActiveC4P ? 'Enviar proposta' : 'Ver detalhes do CFP' }}
+                Enviar proposta
                 <span class="sr-only">(abre em nova aba)</span>
               </a>
             </p>
@@ -224,8 +234,6 @@
       </div>
 
       <aside class="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start">
-        <EventLocation :event="page" />
-
         <section
           aria-labelledby="event-timeline-heading"
           class="flex flex-col gap-4 rounded-[3px] border border-border bg-surface-raised p-4"
@@ -325,6 +333,26 @@ const datePending = computed(() => {
   if (!event) return false
   if (event.status === 'tbd') return true
   return event.status === 'announced' && !parseEventDate(event.startDate)
+})
+
+/** How far the event is from now, in the reader's terms. A closed CFP and a
+ * past event must not imply that acting today is still possible. */
+const relativeLabel = computed(() => {
+  const event = page.value
+  if (!event || datePending.value) return ''
+
+  const start = parseEventDate(event.startDate)
+  if (!start) return ''
+
+  const end = parseEventDate(event.endDate) ?? start
+  const nowMs = now.value.getTime()
+  if (nowMs > end.getTime()) return 'Já aconteceu'
+  if (nowMs >= start.getTime()) return 'Acontecendo agora'
+
+  const days = Math.ceil((start.getTime() - nowMs) / 86_400_000)
+  if (days <= 0) return 'Hoje'
+  if (days === 1) return 'Amanhã'
+  return `Em ${days} dias`
 })
 
 const dateLabel = computed(() => {
