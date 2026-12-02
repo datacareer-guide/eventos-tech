@@ -15,7 +15,7 @@
 import { readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-import { eventLinks, looksLikeSameEdition, sharedEventLink } from './duplicate-signals'
+import { createNameStats, looksLikeSameEdition, normalizeName, sharedEventLink } from './duplicate-signals'
 import { parseMarkdownFrontmatter } from './events-validate'
 import { renderEventFile } from './ingest/normalize'
 import type { EventFrontmatter } from '../shared/event-schema'
@@ -28,6 +28,14 @@ interface Record_ {
   file: string
   data: Record<string, unknown>
   body: string
+}
+
+/** The folder is the edition year when the record has no date. */
+function editionYear(record: Record_): string | null {
+  const fromPath = record.file.match(/content\/events\/(\d{4})\//)?.[1]
+  if (fromPath) return fromPath
+  const start = record.data.startDate
+  return typeof start === 'string' ? start.slice(0, 4) : null
 }
 
 const FILLED_FIELDS = [
@@ -112,7 +120,11 @@ function merge(keeper: Record_, donated: Record_): Record<string, unknown> {
 
 const records = listFiles().map(load)
 
-/** Candidate pairs: same day and city, or the same event page. */
+/**
+ * Candidate pairs, from the two signals that mean something: the same name, and
+ * the same city (where a name variant can still be the same edition). The day
+ * is not used to pair anything, because two different meetups share an evening.
+ */
 const candidatePairs: [Record_, Record_][] = []
 const seenPairs = new Set<string>()
 
@@ -123,50 +135,37 @@ function addPair(a: Record_, b: Record_): void {
   candidatePairs.push([a, b])
 }
 
-const byDayAndCity = new Map<string, Record_[]>()
+const byName = new Map<string, Record_[]>()
+const byCity = new Map<string, Record_[]>()
+
 for (const record of records) {
-  const start = typeof record.data.startDate === 'string' ? record.data.startDate.slice(0, 10) : null
-  // City is empty for online editions; the day still pairs them, and the name
-  // signal is what decides, so an online meetup never merges by day alone.
-  const city = typeof record.data.city === 'string' ? String(record.data.city).toLowerCase().trim() : ''
-  if (!start) continue
-  const key = `${start}|${city}`
-  byDayAndCity.set(key, [...(byDayAndCity.get(key) ?? []), record])
+  const name = normalizeName(String(record.data.name ?? ''))
+  if (name) byName.set(name, [...(byName.get(name) ?? []), record])
+
+  const city = typeof record.data.city === 'string' ? record.data.city.toLowerCase().trim() : ''
+  if (city) byCity.set(city, [...(byCity.get(city) ?? []), record])
 }
-for (const group of byDayAndCity.values()) {
+
+for (const group of byName.values()) {
   for (let i = 0; i < group.length; i += 1) {
     for (let j = i + 1; j < group.length; j += 1) addPair(group[i]!, group[j]!)
   }
 }
 
-/**
- * Same page, same year, and only when that page belongs to exactly two records.
- * An organiser index (`thedevconf.com/tdc/2026`, an Instagram profile) is shared
- * by every edition they run, so a page used by three or more records is a
- * listing and says nothing about identity.
- */
-const urlUse = new Map<string, number>()
-for (const record of records) {
-  for (const url of eventLinks(record.data as never)) {
-    urlUse.set(url, (urlUse.get(url) ?? 0) + 1)
+for (const group of byCity.values()) {
+  for (let i = 0; i < group.length; i += 1) {
+    for (let j = i + 1; j < group.length; j += 1) addPair(group[i]!, group[j]!)
   }
 }
 
-for (let i = 0; i < records.length; i += 1) {
-  for (let j = i + 1; j < records.length; j += 1) {
-    const a = records[i]!
-    const b = records[j]!
-    const shared = sharedEventLink(a.data as never, b.data as never)
-    if (!shared) continue
-    if ((urlUse.get(shared) ?? 0) !== 2) continue
-    const yearA = a.data.dirYear ?? (typeof a.data.startDate === 'string' ? a.data.startDate.slice(0, 4) : null)
-    const yearB = b.data.dirYear ?? (typeof b.data.startDate === 'string' ? b.data.startDate.slice(0, 4) : null)
-    if (yearA !== yearB) continue
-    // Two cities running the same programme are two editions, not a duplicate.
-    const cityA = typeof a.data.city === 'string' ? a.data.city.toLowerCase().trim() : ''
-    const cityB = typeof b.data.city === 'string' ? b.data.city.toLowerCase().trim() : ''
-    if (cityA && cityB && cityA !== cityB) continue
-    addPair(a, b)
+const stats = createNameStats(records.map(record => String(record.data.name ?? '')))
+
+const pageUses = new Map<string, number>()
+for (const record of records) {
+  for (const link of (record.data.links as { url?: string }[] | undefined) ?? []) {
+    const url = link.url
+    if (!url) continue
+    pageUses.set(url, (pageUses.get(url) ?? 0) + 1)
   }
 }
 
@@ -174,9 +173,31 @@ const merged: { keeper: Record_, donated: Record_, reason: string }[] = []
 const removed = new Set<string>()
 
 for (const [a, b] of candidatePairs) {
+  const startA = typeof a.data.startDate === 'string' ? a.data.startDate.slice(0, 10) : null
+  const startB = typeof b.data.startDate === 'string' ? b.data.startDate.slice(0, 10) : null
+  const shared = sharedEventLink(
+    { links: a.data.links as { url?: string }[] | undefined },
+    { links: b.data.links as { url?: string }[] | undefined },
+  )
+
   const reason = looksLikeSameEdition(
-    { name: String(a.data.name ?? ''), links: a.data.links as { url?: string }[] | undefined },
-    { name: String(b.data.name ?? ''), links: b.data.links as { url?: string }[] | undefined },
+    {
+      name: String(a.data.name ?? ''),
+      city: typeof a.data.city === 'string' ? a.data.city : null,
+      year: editionYear(a),
+      links: a.data.links as { url?: string }[] | undefined,
+    },
+    {
+      name: String(b.data.name ?? ''),
+      city: typeof b.data.city === 'string' ? b.data.city : null,
+      year: editionYear(b),
+      links: b.data.links as { url?: string }[] | undefined,
+    },
+    {
+      stats,
+      sameDay: Boolean(startA && startB && startA === startB),
+      pageUseCount: shared ? (pageUses.get(shared) ?? 0) : undefined,
+    },
   )
   if (!reason) continue
 

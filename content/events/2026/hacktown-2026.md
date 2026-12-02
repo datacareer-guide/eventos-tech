@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página do evento
     url: https://hacktown.com.br/
+  - title: Página do evento
+    url: https://thedevconf.com/tdc/2026/stage/santa-rita/
 tickets: null
 c4p: null
 categories:
@@ -27,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 HackTown acontece em 3 a 7 de setembro de 2026, em Santa Rita Do Sapucaí, MG. O formato é presencial.
 

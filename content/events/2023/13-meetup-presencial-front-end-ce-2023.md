@@ -16,6 +16,8 @@ price: null
 links:
   - title: Página do evento
     url: https://www.eventbrite.com.br/e/13o-meetup-presencial-front-end-ce-clojure-ux-e-testes-tickets-695305255737
+  - title: Página do evento
+    url: https://frontendce.com.br/
 tickets: null
 c4p: null
 categories:
@@ -27,6 +29,7 @@ sources:
     fetchedAt: "2026-12-02T06:00:32.324Z"
 verifiedAt: "2026-12-02"
 ---
+
 
 13º Meetup Presencial - Front-End CE acontece em 26 de agosto de 2023, em Fortaleza, CE. O formato é presencial.
 

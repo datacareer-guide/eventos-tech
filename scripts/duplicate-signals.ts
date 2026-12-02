@@ -16,6 +16,13 @@ const STOPWORDS = new Set([
   'ce', 'df', 'go', 'es', 'pa', 'am', 'pb', 'rn', 'al', 'se', 'pi', 'ma', 'to', 'ac', 'ap',
   'ro', 'rr', 'ms', 'mt', '2022', '2023', '2024', '2025', '2026', '2027', '2028',
   'day', 'days', 'dia', 'dias', 'night', 'noite', 'talk', 'talks', 'palestra', 'palestras',
+  'world', 'tour', 'roadshow', 'ai', 'ia', 'meet', 'online', 'edition',
+])
+
+/** A month in the longer name means another edition of the same series. */
+const MONTHS = new Set([
+  'janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto',
+  'setembro', 'outubro', 'novembro', 'dezembro',
 ])
 
 /**
@@ -63,26 +70,106 @@ export function acronym(name: string): string {
  * - and never when both names carry different numbers, which keeps
  *   "FIAP Meetup 147" away from "FIAP Meetup 148".
  */
-export function sameEdition(a: string, b: string): boolean {
-  const left = tokens(a)
-  const right = tokens(b)
-  if (left.length === 0 || right.length === 0) return false
+/** A word is distinctive when the corpus itself does not repeat it. */
+export interface NameStats {
+  isDistinctive: (token: string) => boolean
+}
 
-  const numbers = (list: string[]) => new Set(list.filter(token => /^\d+$/.test(token)))
-  const numbersLeft = numbers(left)
-  const numbersRight = numbers(right)
-  if (numbersLeft.size > 0 && numbersRight.size > 0) {
-    const shared = [...numbersLeft].some(value => numbersRight.has(value))
-    if (!shared) return false
+export function createNameStats(names: string[]): NameStats {
+  const counts = new Map<string, number>()
+  for (const name of names) {
+    for (const token of new Set(tokens(name))) counts.set(token, (counts.get(token) ?? 0) + 1)
+  }
+  // "tdc" and "devpr" appear in dozens of editions; "hacktown" in two.
+  const limit = Math.max(2, Math.round(names.length * 0.005))
+  return { isDistinctive: token => (counts.get(token) ?? 0) <= limit }
+}
+
+/** `Python Brasil 2025` and `python brasil  2025` are the same string. */
+export function normalizeName(name: string): string {
+  return deaccent(name).replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+export interface Judged {
+  name: string
+  city?: string | null
+  year?: string | null
+  links?: { url?: string }[]
+}
+
+export interface JudgementContext {
+  stats: NameStats
+  /** The two records start on the same day. Supporting evidence only. */
+  sameDay?: boolean
+  /** How many records use the page they share. Two means "one event, two rows". */
+  pageUseCount?: number
+}
+
+/**
+ * The whole judgement, used by both the merge and the validator.
+ *
+ * The name is the signal; the day is not. Two rows are the same edition when:
+ *
+ * - the names normalize to the same string;
+ * - one name contains the other ("HackTown" in "TDC HackTown");
+ * - one name's acronym is a word in the other ("SBBD");
+ * - or they point at the same event page, that page belongs to exactly those
+ *   two rows, and they are in the same city on the same day. The last clause is
+ *   what catches an organiser renaming a listing; a group profile is used by
+ *   many rows and never qualifies.
+ *
+ * Word overlap alone is deliberately absent: "Confraria Web3 São Paulo" and
+ * "Confraria ZN Bitcoin Web3" share the meetup's words and are two different
+ * evenings. A pair that only overlaps in words goes to the review list instead
+ * of being merged on a guess.
+ *
+ * Different edition years never merge.
+ */
+export function looksLikeSameEdition(a: Judged, b: Judged, context: JudgementContext): string | null {
+  if (a.year && b.year && a.year !== b.year) return null
+
+  if (normalizeName(a.name) === normalizeName(b.name)) return 'same name'
+
+  const cityA = a.city ? deaccent(a.city).trim() : ''
+  const cityB = b.city ? deaccent(b.city).trim() : ''
+  const sameCity = cityA === cityB
+
+
+  const shortName = normalizeName(a.name).length <= normalizeName(b.name).length ? normalizeName(a.name) : normalizeName(b.name)
+  const longName = shortName === normalizeName(a.name) ? normalizeName(b.name) : normalizeName(a.name)
+  if (shortName.length >= 8 && longName.includes(shortName) && sameCity) {
+    // The extra words must not be a month: "Gittogether Fortaleza" and
+    // "Gittogether Fortaleza Fevereiro" are two editions of a series.
+    const added = tokens(longName).filter(token => !tokens(shortName).includes(token))
+    if (!added.some(token => MONTHS.has(token))) return 'one name contains the other'
   }
 
-  const shortA = acronym(a)
-  const shortB = acronym(b)
-  if (shortA.length >= 3 && left.includes(shortB)) return true
-  if (shortB.length >= 3 && right.includes(shortA)) return true
+  const shortA = acronym(a.name)
+  const shortB = acronym(b.name)
+  // An acronym only counts when the other name writes it in capitals and it has
+  // at least four letters: "SBBD" spells the symposium, while "SEC" (Select
+  // Experience Codecon) would otherwise match "Mind the Sec" by accident.
+  if (shortA.length >= 4 && upperToken(b.name, shortA)) return 'acronym spelled out'
+  if (shortB.length >= 4 && upperToken(a.name, shortB)) return 'acronym spelled out'
 
-  const shared = left.filter(token => right.includes(token)).length
-  return shared / Math.min(left.length, right.length) >= 0.6
+  const page = sharedEventLink(a, b)
+  if (page && sameCity && context.sameDay && context.pageUseCount === 2) {
+    return `same event page (${page})`
+  }
+
+  return null
+}
+
+/** At least one distinctive word in common; used by callers that need a hint. */
+export function sharesWord(a: string, b: string, stats: NameStats): boolean {
+  const right = new Set(tokens(b))
+  return tokens(a).some(token => right.has(token) && stats.isDistinctive(token))
+}
+
+/** Is the acronym written in capitals in this name? */
+function upperToken(name: string, acronym: string): boolean {
+  const upper = acronym.toUpperCase()
+  return name.split(/[^A-Za-z0-9]+/).some(part => part === upper)
 }
 
 /** A URL that belongs to the event itself, not to the list it came from. */
@@ -118,28 +205,5 @@ export function sharedEventLink(a: LinkableRecord, b: LinkableRecord): string | 
   for (const url of eventLinks(a)) {
     if (right.has(normalizeUrl(url))) return url
   }
-  return null
-}
-
-/**
- * At least one distinctive word in common, or a word whose first four letters
- * match ("frontin" against "front in floripa"). Weaker than `sameEdition`, and
- * only ever used alongside a shared event page.
- */
-export function sharesWord(a: string, b: string): boolean {
-  const left = tokens(a)
-  const right = tokens(b)
-  if (left.some(token => right.includes(token))) return true
-  return left.some(x => right.some(y => x.length >= 4 && y.length >= 4 && x.slice(0, 4) === y.slice(0, 4)))
-}
-
-/** The whole judgement, used by both the merge and the validator. */
-export function looksLikeSameEdition(a: { name: string, links?: { url?: string }[] }, b: { name: string, links?: { url?: string }[] }): string | null {
-  if (sameEdition(a.name, b.name)) return 'same name'
-  // A shared page alone is not enough: the aggregator data contains records
-  // pointing at the wrong site (a TDC edition carrying the SBSC link), so the
-  // page only supports a pair whose names already have something in common.
-  const shared = sharedEventLink(a, b)
-  if (shared && sharesWord(a.name, b.name)) return `same event page and a shared word (${shared})`
   return null
 }
