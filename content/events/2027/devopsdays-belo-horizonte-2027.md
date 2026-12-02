@@ -28,7 +28,7 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-DevOpsDays Belo Horizonte 2027 acontece em 15 de maio de 2027, em Belo Horizonte (MG), no UniBH Buritis. O formato é presencial.
+DevOpsDays Belo Horizonte 2027 acontece em 15 de maio de 2027, em Belo Horizonte, MG, no UniBH Buritis. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de DevOps.
 

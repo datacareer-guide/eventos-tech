@@ -12,9 +12,7 @@ price: null
 categories:
   - python
   - community
-image:
-  src: "https://2025.pythonbrasil.org.br/images/main.png/@@images/image-1600-15629fc00ddd0727b6ddc0c9c97c0a93.png"
-  alt: "Logo do Python Brasil 2025"
+image: null
 links:
   - title: "Website"
     url: "https://2025.pythonbrasil.org.br"

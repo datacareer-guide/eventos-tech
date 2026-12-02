@@ -31,7 +31,7 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-DevOpsDays Salvador 2026 acontece em 5 de dezembro de 2026, em Salvador (BA), no Auditório da UCSAL. O formato é presencial.
+DevOpsDays Salvador 2026 acontece em 5 de dezembro de 2026, em Salvador, BA, no Auditório da UCSAL. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de DevOps.
 

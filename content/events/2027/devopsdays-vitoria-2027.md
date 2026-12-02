@@ -32,7 +32,7 @@ sources:
 verifiedAt: "2026-12-02"
 ---
 
-DevOpsDays Vitoria 2027 acontece em 23 de janeiro de 2027, em Vitória (ES), no Vitória Grand Hall. O formato é presencial.
+DevOpsDays Vitoria 2027 acontece em 23 de janeiro de 2027, em Vitória, ES, no Vitória Grand Hall. O formato é presencial.
 
 A curadoria classifica o evento nas trilhas de DevOps.
 
