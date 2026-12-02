@@ -302,6 +302,7 @@ import {
   getTicketStatus,
   isC4pActive,
   isEventPast,
+  isEventTbd,
   parseEventDate,
   sanitizeExternalUrl,
   type TicketStatus,
@@ -359,11 +360,12 @@ const editHref = computed(() => {
   return `https://github.com/datacareer-guide/eventos-tech/edit/main/content${path}.md`
 })
 
+/** `status: tbd` means the organiser page did not confirm the date, not that
+ * the event has none: a dated event keeps its date and its badges stay honest. */
 const datePending = computed(() => {
   const event = page.value
   if (!event) return false
-  if (event.status === 'tbd') return true
-  return event.status === 'announced' && !parseEventDate(event.startDate)
+  return isEventTbd(event)
 })
 
 /** How far the event is from now, in the reader's terms. A closed CFP and a
@@ -465,8 +467,8 @@ const isFreeEvent = computed(() =>
   page.value?.isFree === true || page.value?.price?.from === 0,
 )
 
-/** Sales are only described once the event has a confirmed date: an announced
- * event with no calendar slot must not imply tickets are on sale. */
+/** Sales are only described once the event has a calendar slot: one with no
+ * date must not imply tickets are on sale. */
 const showTickets = computed(() =>
   Boolean(page.value && !datePending.value && (page.value.tickets || page.value.price)),
 )
