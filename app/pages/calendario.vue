@@ -4,10 +4,6 @@
       <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
         Calendário
       </h1>
-      <p class="font-body text-base text-ink-muted">
-        A agenda em mês, semana ou dia. Um evento de vários dias aparece em todos os dias que
-        ocupa.
-      </p>
     </header>
 
     <div class="flex flex-col gap-4">
@@ -111,10 +107,6 @@
         </button>
       </div>
 
-      <p role="status" class="font-body text-sm text-ink-muted tabular-nums">
-        {{ periodEvents.length }} evento{{ periodEvents.length === 1 ? '' : 's' }} no período,
-        {{ visibleEvents.length }} com os filtros
-      </p>
     </div>
 
     <MonthCalendar
@@ -122,6 +114,7 @@
       :year="anchor.getUTCFullYear()"
       :month="anchor.getUTCMonth() + 1"
       :events="visibleEvents"
+      :today="todayIso"
     />
 
     <section
@@ -132,11 +125,11 @@
       <div
         v-for="day in days"
         :key="day.iso"
-        class="flex min-h-24 flex-col gap-2 rounded-[3px] border border-border bg-surface-raised p-2"
-        :class="day.iso === todayIso ? 'border-accent' : undefined"
+        class="flex min-h-24 flex-col gap-2 rounded-[3px] border p-2"
+        :class="dayClass(day.iso)"
       >
-        <p class="font-body text-xs font-semibold text-ink-muted tabular-nums">
-          {{ day.weekday }} {{ day.day }}
+        <p class="font-body text-xs font-semibold tabular-nums" :class="day.iso === todayIso ? 'text-accent' : 'text-ink-muted'">
+          {{ day.weekday }} {{ day.day }}<span v-if="day.iso === todayIso" class="sr-only"> (hoje)</span>
         </p>
         <p v-if="eventsOf(day.iso).length === 0" class="font-body text-xs text-ink-muted">
           sem eventos
@@ -145,7 +138,7 @@
       </div>
     </section>
 
-    <section v-else :aria-label="`Dia ${periodLabel}`" class="flex flex-col gap-3">
+    <section v-else :aria-label="`Dia ${periodLabel}`" class="flex flex-col gap-3" :class="anchorIso < todayIso ? 'opacity-60' : undefined">
       <p v-if="dayEvents.length === 0" class="max-w-prose rounded-[3px] border border-border bg-surface-raised p-4 font-body text-sm text-ink-muted">
         Nenhum evento neste dia com os filtros atuais.
       </p>
@@ -245,32 +238,18 @@ function eventsOf(iso: string): TechEvent[] {
   return eventsByDay.value.get(iso) ?? []
 }
 
+const anchorIso = computed(() => anchor.value.toISOString().slice(0, 10))
+
+/** Past days fade, today carries the accent, future days stay plain. */
+function dayClass(iso: string): string {
+  if (iso === todayIso) return 'border-accent bg-accent/5'
+  if (iso < todayIso) return 'border-border bg-surface-raised opacity-60'
+  return 'border-border bg-surface-raised'
+}
+
 const days = computed(() => {
   if (view.value === 'semana') return weekDays(anchor.value)
   return [{ iso: anchor.value.toISOString().slice(0, 10), weekday: '', day: anchor.value.getUTCDate() }]
-})
-
-/** Every event that touches the visible period, counted once. */
-const periodEvents = computed(() => {
-  const unique = new Map<string, TechEvent>()
-
-  if (view.value === 'mes') {
-    const prefix = `${anchor.value.getUTCFullYear()}-${String(anchor.value.getUTCMonth() + 1).padStart(2, '0')}`
-    for (const [iso, list] of eventsByDay.value) {
-      if (!iso.startsWith(prefix)) continue
-      for (const event of list) unique.set(event.path, event)
-    }
-  }
-  else if (view.value === 'semana') {
-    for (const day of weekDays(anchor.value)) {
-      for (const event of eventsOf(day.iso)) unique.set(event.path, event)
-    }
-  }
-  else {
-    for (const event of dayEvents.value) unique.set(event.path, event)
-  }
-
-  return [...unique.values()]
 })
 
 const dayEvents = computed(() => eventsOf(anchor.value.toISOString().slice(0, 10)))
