@@ -16,11 +16,15 @@ price: null
 links:
   - title: Website
     url: https://devopsdays.org/events/2027-curitiba/welcome/
+  - title: "Instagram"
+    url: "https://www.instagram.com/devopsdayscuritiba/"
 tickets: null
 c4p: null
 categories:
   - devops
-image: null
+image:
+  src: "https://devopsdays.org/events/2027-curitiba/logo_hu_fa5a7a8452e2fed4.webp"
+  alt: "Logo do DevOpsDays Curitiba 2027"
 sources:
   - provider: devopsdays.org
     url: https://raw.githubusercontent.com/devopsdays/devopsdays-web/main/data/events/2027/curitiba/main.yml

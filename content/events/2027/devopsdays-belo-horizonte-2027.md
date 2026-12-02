@@ -20,7 +20,9 @@ tickets: null
 c4p: null
 categories:
   - devops
-image: null
+image:
+  src: "https://devopsdays.org/events/2027-belo-horizonte/logo_hu_f4e1ce72fb673ae2.webp"
+  alt: "Logo do DevOpsDays Belo Horizonte 2027"
 sources:
   - provider: devopsdays.org
     url: https://raw.githubusercontent.com/devopsdays/devopsdays-web/main/data/events/2027/belo-horizonte/main.yml

@@ -16,6 +16,12 @@ price: null
 links:
   - title: Website
     url: https://devopsdays.org/events/2026-recife/welcome/
+  - title: "Linktree"
+    url: "https://linktr.ee/dodrec"
+  - title: "Programação"
+    url: "https://devopsdays.org/events/2026-recife/program"
+  - title: "Palestrantes"
+    url: "https://devopsdays.org/events/2026-recife/speakers/"
 tickets:
   url: https://www.even3.com.br/devopsdays-recife-770771/
 c4p:

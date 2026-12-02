@@ -17,7 +17,7 @@ categories:
   - data
 image:
   src: "https://cdn.thedevconf.com.br/2027/img/site/miniatura-2027.jpg"
-  alt: "Imagem oficial do TDC 2027"
+  alt: "Imagem da temporada TDC 2027"
 links:
   - title: "Website"
     url: "https://thedevconf.com/tdc/2027/"

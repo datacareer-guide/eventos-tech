@@ -16,6 +16,10 @@ price: null
 links:
   - title: Website
     url: https://devopsdays.org/events/2026-salvador/welcome/
+  - title: "Programação"
+    url: "https://devopsdays.org/events/2026-salvador/program"
+  - title: "Palestrantes"
+    url: "https://devopsdays.org/events/2026-salvador/speakers"
 tickets: null
 c4p:
   url: https://talks.devopsdays.org/devopsdays-salvador-2026/

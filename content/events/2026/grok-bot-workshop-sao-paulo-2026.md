@@ -16,6 +16,10 @@ price: null
 links:
   - title: Página do evento
     url: https://lu.ma/7a3wkm3q
+  - title: "Instagram"
+    url: "https://instagram.com/fazedordecodigo"
+  - title: "X"
+    url: "https://x.com/fazedordecodigo"
 tickets:
   url: https://lu.ma/7a3wkm3q
   available: true

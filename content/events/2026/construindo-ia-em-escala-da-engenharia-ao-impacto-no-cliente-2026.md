@@ -16,6 +16,12 @@ price: null
 links:
   - title: Página do evento
     url: https://lu.ma/gb0prlff
+  - title: "Instagram"
+    url: "https://instagram.com/womakersgram"
+  - title: "LinkedIn"
+    url: "https://linkedin.com/company/womakerscode"
+  - title: "YouTube"
+    url: "https://youtube.com/@womakerscode"
 tickets:
   url: https://lu.ma/gb0prlff
   available: false

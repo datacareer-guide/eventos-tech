@@ -12,7 +12,9 @@ price: null
 categories:
   - ai
   - data
-image: null
+image:
+  src: "https://cdn.thedevconf.com.br/2025/img/banners/Card-TDCFloripa.jpg"
+  alt: "Card do TDC Floripa 2025"
 links:
   - title: "Website"
     url: "https://thedevconf.com/tdc/2025/florianopolis/"
