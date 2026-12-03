@@ -211,9 +211,37 @@ function checkOrder(
  * The base schema plus the invariants a JSON Schema cannot carry. Use this for
  * validation (tests, CI); use the base schema for the @nuxt/content collection.
  */
+/** The longest an edition may plausibly run, in days. */
+export const MAX_EVENT_SPAN_DAYS = 30
+
+function checkSpan(
+  ctx: z.RefinementCtx,
+  start: string | null | undefined,
+  end: string | null | undefined,
+  path: (string | number)[],
+): void {
+  if (!start || !end) return
+  const from = Date.parse(start)
+  const to = Date.parse(end)
+  if (Number.isNaN(from) || Number.isNaN(to)) return
+
+  const days = (to - from) / 86_400_000
+  if (days > MAX_EVENT_SPAN_DAYS) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: [...path, 'endDate'],
+      message: `endDate is ${Math.round(days)} days after startDate; an edition of more than ${MAX_EVENT_SPAN_DAYS} days is a source error, not an agenda`,
+    })
+  }
+}
+
 export const eventFrontmatterStrictSchema = eventFrontmatterBaseSchema.superRefine(
   (value, ctx) => {
     checkOrder(ctx, value.startDate, value.endDate, [])
+    // A year-long "event" is a source bug, not an agenda: two records arrived
+    // with endDate exactly one year after startDate. Thirty days covers the
+    // longest real edition in the corpus (20 days) with room to spare.
+    checkSpan(ctx, value.startDate, value.endDate, [])
     checkOrder(ctx, value.tickets?.startDate, value.tickets?.endDate, ['tickets'])
     checkOrder(ctx, value.c4p?.startDate, value.c4p?.endDate, ['c4p'])
 

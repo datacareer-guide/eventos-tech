@@ -272,3 +272,25 @@ describe('eventFrontmatterStrictSchema edge cases', () => {
     expect(errors.some(error => error.startsWith('startDate:'))).toBe(true)
   })
 })
+
+describe('eventFrontmatterStrictSchema: an edition cannot run for a year', () => {
+  const base = {
+    name: 'Evento de teste',
+    format: 'in-person',
+    city: 'São Paulo',
+    categories: ['web'],
+  } as const
+
+  it('refuses an endDate more than thirty days after the start', () => {
+    const errors = strictErrors({
+      ...base,
+      startDate: '2025-06-14T15:44:36-03:00',
+      endDate: '2026-03-14T15:44:39-03:00',
+    })
+    expect(errors.some(error => error.startsWith('endDate:') && error.includes('source error'))).toBe(true)
+  })
+
+  it('accepts the longest real edition in the corpus', () => {
+    expect(strictErrors({ ...base, startDate: '2024-03-07', endDate: '2024-03-27' })).toEqual([])
+  })
+})
