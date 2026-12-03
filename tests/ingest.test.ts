@@ -5,7 +5,7 @@
  * Luma or Sessionize being up, which is exactly what a smoke alarm is for.
  */
 
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
@@ -49,6 +49,7 @@ import {
 } from '../scripts/ingest/normalize'
 import { formatReport, parseArgs, runIngest, zeroResultWarnings } from '../scripts/ingest/run'
 import { http, resetHttpState, USER_AGENT, type CandidateEvent } from '../scripts/ingest/types'
+import { imageFileName, transformImageUrl } from '../scripts/mirror-images'
 
 const NOW = new Date('2026-12-02T12:00:00.000Z')
 const FETCHED_AT = '2026-12-02T12:00:00.000Z'
@@ -789,6 +790,8 @@ describe('run report', () => {
       duplicates: [],
       invalid: [],
       past: [],
+      mirrored: [],
+      imageWarnings: [],
       written: [],
       notes: [],
     }
@@ -804,18 +807,19 @@ describe('run report', () => {
   })
 
   it('parses the CLI flags and rejects contradictory ones', () => {
-    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, help: false })
-    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, since: null, skipVerify: false, findLinks: false, help: false })
+    expect(parseArgs([])).toEqual({ dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, mirror: true, help: false })
+    expect(parseArgs(['--write'])).toEqual({ dryRun: false, includePast: false, since: null, skipVerify: false, findLinks: false, mirror: true, help: false })
     expect(parseArgs(['--source', 'luma', '--dry-run'])).toEqual({
       dryRun: true,
       includePast: false,
       since: null,
       skipVerify: false,
       findLinks: false,
+      mirror: true,
       help: false,
       sources: ['luma'],
     })
-    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, help: false })
+    expect(parseArgs(['--source', 'all'])).toEqual({ dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, mirror: true, help: false })
     expect(parseArgs(['--dry-run', '--write'])).toEqual({
       error: '--dry-run and --write are mutually exclusive',
     })
@@ -826,6 +830,7 @@ describe('run report', () => {
       since: null,
       skipVerify: true,
       findLinks: false,
+      mirror: true,
       help: false,
     })
     expect(parseArgs(['--find-links'])).toEqual({
@@ -834,8 +839,10 @@ describe('run report', () => {
       since: null,
       skipVerify: false,
       findLinks: true,
+      mirror: true,
       help: false,
     })
+    expect(parseArgs(['--write', '--no-mirror'])).toMatchObject({ dryRun: false, mirror: false })
   })
 
   it('rejects an unknown adapter name before any network call', async () => {
@@ -885,5 +892,132 @@ describe('renderEventFile: fields a rewrite must not drop', () => {
 
     const parsed = parseMarkdownFrontmatter(renderEventFile(frontmatter, 'Corpo.'))
     expect(parsed?.data.submitter).toEqual({ github: 'curadoria', name: 'Curadoria' })
+  })
+})
+
+describe('runIngest: the image arrives with the file', () => {
+  const COVER = 'https://images.lumacdn.com/event-covers/floripa-2027.png'
+  const IMAGE_BYTES = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 9, 9, 9, 9, 9])
+  const LUMA_PAGE = JSON.stringify({
+    entries: [
+      {
+        event: {
+          name: 'DevOps Floripa 2027',
+          start_at: '2027-03-06T09:00:00.000-03:00',
+          end_at: '2027-03-06T18:00:00.000-03:00',
+          url: 'devops-floripa-2027',
+          timezone: 'America/Sao_Paulo',
+          cover_url: COVER,
+          location_type: 'offline',
+          geo_address_info: { city: 'Florianópolis', region: 'SC', address: 'CentroSul' },
+        },
+      },
+    ],
+    has_more: false,
+  })
+  const WRITTEN = 'content/events/2027/devops-floripa-2027.md'
+
+  /** Answers the Luma API with one event and the banner with whatever the case says. */
+  function fakeFetch(image: () => Response) {
+    return vi.fn<typeof fetch>(async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      return url.startsWith('https://images.lumacdn.com/') ? image() : response(LUMA_PAGE)
+    })
+  }
+
+  function imageBytes(): Response {
+    return new Response(IMAGE_BYTES as Uint8Array<ArrayBuffer>, {
+      status: 200,
+      headers: { 'content-type': 'image/png' },
+    })
+  }
+
+  async function ingest(
+    root: string,
+    fetchImpl: typeof fetch,
+    extra: { mirror?: boolean } = {},
+  ) {
+    const report = await runIngest({
+      root,
+      now: NOW,
+      dryRun: false,
+      sources: ['luma'],
+      fetchImpl,
+      throttleMs: 0,
+      ...extra,
+    })
+    return report
+  }
+
+  function imageOf(root: string): Record<string, unknown> {
+    const parsed = parseMarkdownFrontmatter(readFileSync(join(root, WRITTEN), 'utf8'))
+    return parsed?.data.image as Record<string, unknown>
+  }
+
+  it('writes the record and its banner together, with the source kept in origin', async () => {
+    const root = fixtureRoot()
+    const report = await ingest(root, fakeFetch(imageBytes))
+
+    expect(report.written).toEqual([WRITTEN])
+    const name = imageFileName(IMAGE_BYTES, 'png')
+    expect(imageOf(root).src).toBe(`/img/events/${name}`)
+    expect(imageOf(root).origin).toBe(COVER)
+    expect(imageOf(root).alt).toBe('Capa de DevOps Floripa 2027')
+
+    expect(readdirSync(join(root, 'public', 'img', 'events'))).toEqual([name])
+    expect(report.mirrored).toHaveLength(1)
+    expect(report.mirrored[0]!.target).toBe(`/img/events/${name}`)
+    expect(report.imageWarnings).toEqual([])
+    expect(formatReport(report).join('\n')).toContain(`imagem /img/events/${name}`)
+  })
+
+  it('keeps the remote URL and warns when the download fails, without losing the event', async () => {
+    const root = fixtureRoot()
+    const report = await ingest(root, fakeFetch(() => new Response('gone', { status: 404 })))
+
+    expect(report.written).toEqual([WRITTEN])
+    expect(imageOf(root).src).toBe(COVER)
+    expect(imageOf(root).origin).toBeUndefined()
+    expect(report.mirrored).toEqual([])
+    expect(report.imageWarnings).toHaveLength(1)
+    expect(report.imageWarnings[0]!.failure).toBe('fetch-failed')
+    expect(report.imageWarnings[0]!.file).toBe(WRITTEN)
+    // The deadline is the record, not the banner: nothing aborted the run, and
+    // no half-written image was left behind.
+    expect(() => readdirSync(join(root, 'public', 'img', 'events'))).toThrow()
+  })
+
+  it('leaves everything remote with --no-mirror and requests no image', async () => {
+    const root = fixtureRoot()
+    const fetchImpl = fakeFetch(imageBytes)
+    const report = await ingest(root, fetchImpl, { mirror: false })
+
+    expect(report.written).toEqual([WRITTEN])
+    expect(imageOf(root).src).toBe(COVER)
+    expect(report.mirrored).toEqual([])
+    expect(report.imageWarnings).toEqual([])
+    // Two Luma places, zero image downloads.
+    expect(fetchImpl.mock.calls).toHaveLength(2)
+    for (const [url] of fetchImpl.mock.calls) {
+      expect(String(url)).not.toContain('images.lumacdn.com')
+    }
+    expect(() => readdirSync(join(root, 'public', 'img', 'events'))).toThrow()
+  })
+
+  it('downloads the transformed Cloudinary URL, not the stored 300 KB original', async () => {
+    const root = fixtureRoot()
+    const cover = 'https://res.cloudinary.com/demo/image/upload/c_scale,w_2560/banner.png'
+    const fetchImpl = vi.fn<typeof fetch>(async (input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+      if (url.startsWith('https://res.cloudinary.com/')) return imageBytes()
+      return response(LUMA_PAGE.replace(COVER, cover))
+    })
+
+    const report = await ingest(root, fetchImpl)
+
+    expect(report.mirrored).toHaveLength(1)
+    const urls = fetchImpl.mock.calls.map(([url]) => String(url))
+    expect(urls).toContain(transformImageUrl(cover))
+    expect(urls.some(url => url.includes('w_2560'))).toBe(false)
   })
 })

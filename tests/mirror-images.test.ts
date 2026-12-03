@@ -20,6 +20,7 @@ import {
   CLOUDINARY_TRANSFORM,
   formatReport,
   imageFileName,
+  mirrorEventFile,
   mirrorImages,
   transformImageUrl,
 } from '../scripts/mirror-images'
@@ -269,5 +270,89 @@ describe('mirrorImages', () => {
     expect(readFileSync(path, 'utf8')).toBe(before)
     expect(() => readdirSync(join(root, 'public', 'img', 'events'))).toThrow()
     expect(formatReport(report)).toContain('dry-run')
+  })
+})
+
+describe('mirrorEventFile: one record, in place', () => {
+  function mirrorOne(
+    root: string,
+    file: string,
+    fetchImpl?: typeof fetch,
+    extra: { write?: boolean } = {},
+  ) {
+    const lines: string[] = []
+    return mirrorEventFile(file, {
+      root,
+      fetchImpl,
+      throttleMs: 0,
+      write: extra.write ?? true,
+      log: (line: string) => lines.push(line),
+    }).then(outcome => ({ outcome, lines }))
+  }
+
+  it('downloads, names the file by its bytes and points the record at it', async () => {
+    const root = makeRoot()
+    const path = writeRecord(root, 'evento-teste', CLOUDINARY_SRC)
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(imageResponse())
+
+    // A repo-relative path and an absolute one address the same record.
+    const { outcome } = await mirrorOne(
+      root,
+      'content/events/2026/evento-teste.md',
+      fetchImpl,
+    )
+
+    expect(outcome.status).toBe('mirrored')
+    expect(outcome.file).toBe('content/events/2026/evento-teste.md')
+    expect(outcome.url).toBe(CLOUDINARY_SRC)
+    expect(outcome.target).toBe(`/img/events/${imageFileName(IMAGE_BYTES, 'jpg')}`)
+    expect(outcome.bytes).toBe(IMAGE_BYTES.byteLength)
+    expect(fetchImpl).toHaveBeenCalledTimes(1)
+
+    const image = parseMarkdownFrontmatter(readFileSync(path, 'utf8'))?.data.image as Record<string, unknown>
+    expect(image.src).toBe(outcome.target)
+    expect(image.origin).toBe(CLOUDINARY_SRC)
+    expect(readdirSync(join(root, 'public', 'img', 'events'))).toEqual([
+      imageFileName(IMAGE_BYTES, 'jpg'),
+    ])
+  })
+
+  it('reports a record with no image as nothing to do, and requests nothing', async () => {
+    const root = makeRoot()
+    writeRecord(root, 'sem-imagem', null)
+    const fetchImpl = vi.fn<typeof fetch>()
+
+    const { outcome } = await mirrorOne(root, 'content/events/2026/sem-imagem.md', fetchImpl)
+
+    expect(outcome.status).toBe('no-image')
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+
+  it('leaves a record that already points at /img/ untouched', async () => {
+    const root = makeRoot()
+    const path = writeRecord(root, 'ja-local', '/img/events/abc.jpg')
+    const before = readFileSync(path, 'utf8')
+    const fetchImpl = vi.fn<typeof fetch>()
+
+    const { outcome } = await mirrorOne(root, path, fetchImpl)
+
+    expect(outcome.status).toBe('already-local')
+    expect(fetchImpl).not.toHaveBeenCalled()
+    expect(readFileSync(path, 'utf8')).toBe(before)
+  })
+
+  it('keeps the record byte-identical when the download fails, and says why', async () => {
+    const root = makeRoot()
+    const path = writeRecord(root, 'evento-404', 'https://guild.host/media/gone.jpg')
+    const before = readFileSync(path, 'utf8')
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('gone', { status: 404 }))
+
+    const { outcome, lines } = await mirrorOne(root, path, fetchImpl)
+
+    expect(outcome.status).toBe('skipped')
+    expect(outcome.failure).toBe('fetch-failed')
+    expect(readFileSync(path, 'utf8')).toBe(before)
+    expect(() => readdirSync(join(root, 'public', 'img', 'events'))).toThrow()
+    expect(lines.join('\n')).toContain('fetch-failed')
   })
 })

@@ -28,6 +28,12 @@
  * Dry run is the default and it still fetches — the hash, the size check and
  * the extension all come from the bytes, so an estimate that does not fetch is
  * a guess. It writes nothing: not the image, not the record.
+ *
+ * This file is also the write path, not only a one-off pass: `mirrorEventFile`
+ * is the per-record half, and both `scripts/ingest/run.ts` (after a `--write`
+ * ingest) and `scripts/apply-issue-new-event.ts` (before a submission reports
+ * success) call it, so an event that enters the archive enters with its image
+ * already local. The CLI below is that same function in a loop over the corpus.
  */
 
 import { createHash } from 'node:crypto'
@@ -265,6 +271,39 @@ export interface MirrorOptions {
   log?: (line: string) => void
 }
 
+export interface MirrorFileContext {
+  /** Repository root: the outcome's `file` is relative to it and the image lands
+   * in `<root>/public/img/events/`. Defaults to the repo this script lives in. */
+  root?: string
+  /** Write the image and the rewritten record. Default false. */
+  write?: boolean
+  /** The downloader to use; one per run keeps the per-host throttle shared
+   * between records. Built from `fetchImpl`/`throttleMs`/`maxBytes` when omitted. */
+  fetchImage?: (url: string) => Promise<ImageFetchResult>
+  fetchImpl?: typeof fetch
+  throttleMs?: number
+  maxBytes?: number
+  /** Where warnings go; `console.log` by default, a collector in tests. */
+  log?: (line: string) => void
+}
+
+export type MirrorFileStatus =
+  /** Rewritten to point at a file that is now in the repository. */
+  | 'mirrored'
+  /** Already pointing at `/img/...`: nothing to download, nothing to rewrite. */
+  | 'already-local'
+  /** Remote, but refused (`failure` says why): the record keeps the URL. */
+  | 'skipped'
+  /** No readable frontmatter; not counted as a record with an image. */
+  | 'unreadable'
+  /** Readable, but carries no `image.src`: not an image record at all. */
+  | 'no-image'
+
+/** One record's outcome: `MirrorResult` plus what actually happened to it. */
+export interface MirrorFileOutcome extends MirrorResult {
+  status: MirrorFileStatus
+}
+
 function listEventFiles(root: string): string[] {
   const files: string[] = []
   const walk = (dir: string): void => {
@@ -347,6 +386,127 @@ const FAILURE_LABELS: Record<MirrorFailure, string> = {
 }
 
 /**
+ * Mirrors ONE record, in place: read it, download what its `image.src` points at,
+ * and — with `write` — save the bytes under `public/img/events/` and rewrite the
+ * `image` block to point at them. The single-file path the CLI and the ingest
+ * share, so "mirroring" means exactly one thing in this repository.
+ *
+ * Never throws for a refusal: the record staying remote is an outcome
+ * (`status`, `failure`), not an error. A path that cannot be read does throw.
+ */
+export async function mirrorEventFile(
+  path: string,
+  context: MirrorFileContext = {},
+): Promise<MirrorFileOutcome> {
+  const root = context.root ?? REPO_ROOT
+  const write = context.write === true
+  const log = context.log ?? ((line: string) => console.log(line))
+  const fetchImage = context.fetchImage ?? createImageFetcher({
+    fetchImpl: context.fetchImpl,
+    throttleMs: context.throttleMs,
+    maxBytes: context.maxBytes,
+  })
+
+  const absolutePath = resolve(root, path)
+  const file = relative(root, absolutePath).split(sep).join('/')
+  const source = readFileSync(absolutePath, 'utf8')
+
+  let parsed: { data: Record<string, unknown>, body: string } | null
+  try {
+    parsed = parseMarkdownFrontmatter(source)
+  }
+  catch {
+    parsed = null
+  }
+  if (!parsed) {
+    const outcome: MirrorFileOutcome = {
+      status: 'unreadable',
+      file,
+      url: '',
+      downloadUrl: '',
+      failure: 'frontmatter',
+    }
+    log(warning('frontmatter', outcome))
+    return outcome
+  }
+
+  const data = parsed.data
+  const image = asRecord(data.image)
+  const src = typeof image?.src === 'string' ? image.src.trim() : ''
+  if (!image || !src) return { status: 'no-image', file, url: '', downloadUrl: '' }
+
+  const downloadUrl = transformImageUrl(src)
+
+  // `/img/...` is already this repository (or a hand-placed asset); nothing to
+  // download, and re-running must not touch the record.
+  if (src.startsWith('/img/')) {
+    return { status: 'already-local', file, url: src, downloadUrl: src }
+  }
+
+  const fetched = await fetchImage(downloadUrl)
+  if (!fetched.ok) {
+    const outcome: MirrorFileOutcome = {
+      status: 'skipped',
+      file,
+      url: src,
+      downloadUrl,
+      failure: fetched.failure,
+      detail: fetched.detail,
+    }
+    log(warning(fetched.failure, outcome))
+    return outcome
+  }
+
+  const target = `${LOCAL_IMAGE_PREFIX}${imageFileName(fetched.bytes, fetched.extension)}`
+  const nextData = { ...data, image: { ...image, src: target, origin: src } }
+  const markdown = renderEventFile(nextData as unknown as EventFrontmatter, parsed.body)
+
+  // The renderer rewrites the whole file. Prove it touched only `image`
+  // before keeping the result: a dropped key here is a silent data loss.
+  const rewritten = parseMarkdownFrontmatter(markdown)
+  const drifted = rewritten
+    ? [
+        ...driftFields(data, rewritten.data),
+        ...imageDrift(image, asRecord(rewritten.data.image) ?? {}, { src: target, origin: src }),
+      ]
+    : ['(frontmatter)']
+  if (!rewritten || drifted.length > 0 || rewritten.body !== parsed.body) {
+    const detail = drifted.length > 0
+      ? `o renderer alteraria: ${drifted.join(', ')}`
+      : 'o renderer alteraria o corpo do arquivo'
+    const outcome: MirrorFileOutcome = {
+      status: 'skipped',
+      file,
+      url: src,
+      downloadUrl,
+      target,
+      bytes: fetched.bytes.byteLength,
+      failure: 'render-drift',
+      detail,
+    }
+    log(warning('render-drift', outcome))
+    return outcome
+  }
+
+  if (write) {
+    const destination = join(root, IMAGE_DIR, target.slice(LOCAL_IMAGE_PREFIX.length))
+    mkdirSync(dirname(destination), { recursive: true })
+    // Content-addressed: two events sharing a banner write the same bytes.
+    if (!existsSync(destination)) writeFileSync(destination, fetched.bytes)
+    writeFileSync(absolutePath, markdown, 'utf8')
+  }
+
+  return {
+    status: 'mirrored',
+    file,
+    url: src,
+    downloadUrl,
+    target,
+    bytes: fetched.bytes.byteLength,
+  }
+}
+
+/**
  * Reads every record with an `image.src`, downloads what is still remote, and —
  * with `write` — saves the image and rewrites the record to point at it.
  */
@@ -371,100 +531,31 @@ export async function mirrorImages(options: MirrorOptions = {}): Promise<MirrorR
   }
 
   for (const absolutePath of listEventFiles(root)) {
-    const file = relative(root, absolutePath).split(sep).join('/')
-    const source = readFileSync(absolutePath, 'utf8')
-
-    let parsed: { data: Record<string, unknown>, body: string } | null
-    try {
-      parsed = parseMarkdownFrontmatter(source)
-    }
-    catch {
-      parsed = null
-    }
-    if (!parsed) {
-      const result: MirrorResult = { file, url: '', downloadUrl: '', failure: 'frontmatter' }
+    const outcome = await mirrorEventFile(absolutePath, {
+      root,
+      write,
+      fetchImage,
+      log,
+    })
+    const { status, ...result } = outcome
+    if (status === 'unreadable') {
+      // Not an image record: it was never part of the denominator.
       report.skipped.push(result)
-      log(warning('frontmatter', result))
       continue
     }
-
-    const data = parsed.data
-    const image = asRecord(data.image)
-    const src = typeof image?.src === 'string' ? image.src.trim() : ''
-    if (!image || !src) continue
+    if (status === 'no-image') continue
 
     report.total += 1
-    const downloadUrl = transformImageUrl(src)
-
-    // `/img/...` is already this repository (or a hand-placed asset); nothing to
-    // download, and re-running must not touch the record.
-    if (src.startsWith('/img/')) {
-      report.alreadyLocal.push({ file, url: src, downloadUrl: src })
+    if (status === 'already-local') {
+      report.alreadyLocal.push(result)
       continue
     }
-
-    const fetched = await fetchImage(downloadUrl)
-    if (!fetched.ok) {
-      const result: MirrorResult = {
-        file,
-        url: src,
-        downloadUrl,
-        failure: fetched.failure,
-        detail: fetched.detail,
-      }
+    if (status === 'skipped') {
       report.skipped.push(result)
-      log(warning(fetched.failure, result))
       continue
-    }
-
-    const target = `${LOCAL_IMAGE_PREFIX}${imageFileName(fetched.bytes, fetched.extension)}`
-    const nextData = { ...data, image: { ...image, src: target, origin: src } }
-    const markdown = renderEventFile(nextData as unknown as EventFrontmatter, parsed.body)
-
-    // The renderer rewrites the whole file. Prove it touched only `image`
-    // before keeping the result: a dropped key here is a silent data loss.
-    const rewritten = parseMarkdownFrontmatter(markdown)
-    const drifted = rewritten
-      ? [
-          ...driftFields(data, rewritten.data),
-          ...imageDrift(image, asRecord(rewritten.data.image) ?? {}, { src: target, origin: src }),
-        ]
-      : ['(frontmatter)']
-    if (!rewritten || drifted.length > 0 || rewritten.body !== parsed.body) {
-      const detail = drifted.length > 0
-        ? `o renderer alteraria: ${drifted.join(', ')}`
-        : 'o renderer alteraria o corpo do arquivo'
-      const result: MirrorResult = {
-        file,
-        url: src,
-        downloadUrl,
-        target,
-        bytes: fetched.bytes.byteLength,
-        failure: 'render-drift',
-        detail,
-      }
-      report.skipped.push(result)
-      log(warning('render-drift', result))
-      continue
-    }
-
-    if (write) {
-      const destination = join(root, IMAGE_DIR, target.slice(LOCAL_IMAGE_PREFIX.length))
-      mkdirSync(dirname(destination), { recursive: true })
-      // Content-addressed: two events sharing a banner write the same bytes.
-      if (!existsSync(destination)) writeFileSync(destination, fetched.bytes)
-      writeFileSync(absolutePath, markdown, 'utf8')
-    }
-
-    const result: MirrorResult = {
-      file,
-      url: src,
-      downloadUrl,
-      target,
-      bytes: fetched.bytes.byteLength,
     }
     report.mirrored.push(result)
-    report.bytes += fetched.bytes.byteLength
+    report.bytes += result.bytes ?? 0
   }
 
   report.biggest = [...report.mirrored]

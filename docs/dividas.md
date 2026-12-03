@@ -44,16 +44,22 @@ mesmo objeto.
 **O que fecharia:** uma checagem de coerência entre `country` e a UF: cidade brasileira com
 `country` diferente de `BR` é contradição, não dado.
 
-### 4. Imagens são hotlink
+### 4. Imagens: resolvido para os novos, bônus para o acervo velho
 
-1.008 dos 1.217 eventos não têm imagem, e as que têm apontam para o servidor do organizador. O
-banner do Python Brasil 2025 já morreu uma vez e o card ficou sem capa.
+As imagens eram hotlink, e o banner do Python Brasil 2025 já morreu uma vez, deixando o card
+sem capa.
 
-**Evidência:** `image.src` em `content/events/**` aponta para domínios externos, e
-`app/components/EventCard.vue` cai no fallback quando o arquivo some.
+**Resolvido em 2026-12-02.** `scripts/mirror-images.ts` baixa cada imagem para
+`public/img/events/`, com nome derivado do hash do conteúdo, e guarda a URL do organizador em
+`image.origin`. 209 das 210 imagens existentes estão locais, em 196 arquivos, 16,9 MB no total,
+contra os 65 MB que uma cópia no tamanho original custaria. O espelhamento passou a fazer parte
+da escrita: `runIngest --write` espelha o que acabou de gravar e o caminho de submissão por
+issue espelha antes de abrir o PR, então a dívida não se reconstrói.
 
-**O que fecharia:** baixar a imagem no ingest e commitar em `public/img/events/`, com hash no
-nome. Custa alguns MB por rodada e resolve o link morto de vez.
+**O que continua de fora, de propósito:** 1.013 eventos não têm imagem nenhuma, e achar imagem
+para eles é busca por evento, não script. Decisão do operador: imagem é requisito para evento
+novo e bônus para o acervo antigo. Uma imagem de 1,7 MB ficou remota por estourar o teto de
+1,5 MB do script.
 
 ## Ingestão
 

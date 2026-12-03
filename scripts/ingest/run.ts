@@ -4,8 +4,10 @@
  * The only side-effecting module in `scripts/ingest/`: it runs the adapters,
  * funnels every candidate through one plan (so two adapters finding the same
  * event collide once, not twice) and prints what it did. Default is `--dry-run`;
- * `--write` only ever creates files under `content/events/<year>/`, and a PR is
- * still the curation decision (ADR 003).
+ * `--write` creates files under `content/events/<year>/` and mirrors their
+ * banners into `public/img/events/` (the same `mirrorEventFile` the CLI and the
+ * submit form use), so a fresh record never hotlinks the organiser's server. A
+ * PR is still the curation decision (ADR 003).
  */
 
 import { existsSync } from 'node:fs'
@@ -26,6 +28,7 @@ import { campuspartyAdapter } from './adapters/campusparty'
 import { sessionizeAdapter } from './adapters/sessionize'
 import { symplaAdapter } from './adapters/sympla'
 import { findOfficialLink, type LinkFinderStats } from './link-finder'
+import { createImageFetcher, mirrorEventFile, type MirrorResult } from '../mirror-images'
 import { planIngest, writePlannedEvents } from './normalize'
 import { verifyCandidate } from './verify'
 import type { AdapterWarning, CandidateEvent, SourceAdapter } from './types'
@@ -76,6 +79,10 @@ export interface RunReport {
   verification: { name: string; decision: string; url: string | null; note: string }[]
   /** Present only when `--find-links` ran: a silent zero looks like success. */
   linkFinder?: LinkFinderStats
+  /** Images localised after the write: one row per record that had a src. */
+  mirrored: MirrorResult[]
+  /** Records that stayed remote; each row is also printed by `formatReport`. */
+  imageWarnings: MirrorResult[]
   written: string[]
   notes: string[]
 }
@@ -99,6 +106,17 @@ export interface RunOptions {
    * the official link it lists. Off by default: it is one extra request per
    * social-only candidate. */
   findLinks?: boolean
+  /** `fetch` injection point for every adapter and for the image downloads;
+   * tests pass a fake so no run touches the network. */
+  fetchImpl?: typeof fetch
+  /** Per-host spacing forwarded to the adapters and to the image fetcher. */
+  throttleMs?: number
+  /**
+   * Mirror the images of the files this run wrote. On by default; ignored in a
+   * dry run, where there is no file to point at a local image. A refusal is a
+   * warning and the record keeps the organiser's URL.
+   */
+  mirror?: boolean
 }
 
 /**
@@ -130,6 +148,8 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
       limit: options.limit,
       includePast: options.includePast,
       since: options.since ?? null,
+      fetchImpl: options.fetchImpl,
+      throttleMs: options.throttleMs,
     })
     for (const candidate of result.candidates) {
       owner.set(candidate, adapter.name)
@@ -218,6 +238,8 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
     past: plan.past.map(entry => ({ name: entry.candidate.name, reason: entry.reason })),
     verification,
     ...(linkFinder ? { linkFinder } : {}),
+    mirrored: [],
+    imageWarnings: [],
     written: [],
     notes: plan.notes.map(note => `${note.candidate}: ${note.message}`),
   }
@@ -244,6 +266,30 @@ export async function runIngest(options: RunOptions): Promise<RunReport> {
       const source = owner.get(event.candidate)
       const target = source ? perSource.get(source) : undefined
       if (target) target.written += 1
+    }
+
+    // The record is on disk now, so its `image.src` is a path that can be made
+    // local. One downloader for the whole run keeps the per-host throttle
+    // shared, and no refusal aborts the run: the file is already written and a
+    // broken banner must not cost the event.
+    if (options.mirror !== false) {
+      const fetchImage = createImageFetcher({
+        fetchImpl: options.fetchImpl,
+        throttleMs: options.throttleMs,
+      })
+      for (const event of plan.planned) {
+        const outcome = await mirrorEventFile(event.absolutePath, {
+          root: options.root,
+          write: true,
+          fetchImage,
+          // The report is printed once, at the end; a warning belongs there.
+          log: () => {},
+        })
+        if (outcome.status === 'mirrored') report.mirrored.push(outcome)
+        else if (outcome.status === 'skipped' || outcome.status === 'unreadable') {
+          report.imageWarnings.push(outcome)
+        }
+      }
     }
   }
 
@@ -291,6 +337,12 @@ export function formatReport(report: RunReport): string[] {
   )
 
   for (const entry of report.planned) lines.push(`  + ${entry.path} (${entry.name})`)
+  for (const image of report.mirrored) lines.push(`  i imagem ${image.target} (${image.file})`)
+  for (const image of report.imageWarnings) {
+    lines.push(
+      `  !! imagem ${image.file}: ${image.failure ?? 'falhou'} em ${image.url} — o registro mantém a URL remota${image.detail ? ` (${image.detail})` : ''}`,
+    )
+  }
   for (const entry of report.duplicates) lines.push(`  = duplicate ${entry.name}: ${entry.reason}`)
   for (const entry of report.invalid) lines.push(`  ! invalid ${entry.name}: ${entry.reason}`)
   for (const entry of report.past) lines.push(`  - past ${entry.name}: ${entry.reason}`)
@@ -320,6 +372,7 @@ const USAGE = `Usage: jiti scripts/ingest/run.ts [options]
   --since <YYYY-MM-DD> backfill window: ignore events that ended before this day
   --skip-verify        write provider facts without opening the organiser page
   --find-links         read the social page of an event with no site and adopt the official link it lists
+  --no-mirror          write the event but keep the organiser's image URL
   --limit <n>          cap candidates per adapter (default: the adapter's own cap)
   --dry-run            plan only, write nothing (default)
   --write              create the planned files under content/events/<year>/
@@ -332,13 +385,22 @@ interface CliArgs {
   since: string | null
   skipVerify: boolean
   findLinks: boolean
+  mirror: boolean
   limit?: number
   sources?: string[]
   help: boolean
 }
 
 export function parseArgs(argv: string[]): CliArgs | { error: string } {
-  const args: CliArgs = { dryRun: true, includePast: false, since: null, skipVerify: false, findLinks: false, help: false }
+  const args: CliArgs = {
+    dryRun: true,
+    includePast: false,
+    since: null,
+    skipVerify: false,
+    findLinks: false,
+    mirror: true,
+    help: false,
+  }
   let explicitMode = false
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -377,6 +439,10 @@ export function parseArgs(argv: string[]): CliArgs | { error: string } {
     }
     if (arg === '--find-links') {
       args.findLinks = true
+      continue
+    }
+    if (arg === '--no-mirror') {
+      args.mirror = false
       continue
     }
     if (arg === '--limit') {
@@ -432,6 +498,7 @@ async function main(): Promise<number> {
       since: parsed.since,
       verify: !parsed.skipVerify,
       findLinks: parsed.findLinks,
+      mirror: parsed.mirror,
       limit: parsed.limit,
       sources: parsed.sources,
     })

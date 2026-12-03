@@ -25,6 +25,10 @@
  *    not a submission.
  * 5. **A source or nothing.** The form requires a URL proving the event, and it
  *    is the only thing that goes into `sources[]`.
+ * 6. **The banner comes with the event.** The submitted image is downloaded by
+ *    `mirrorEventFile` before the script reports success, so a pull request from
+ *    the form never carries a hotlinked cover. A download that fails is a note
+ *    in the summary and the pull request body, not a lost submission.
  *
  * What the form cannot express is said out loud instead of invented: `notes[]`
  * carries the answers that have no field in the file, and the pull request body
@@ -52,6 +56,7 @@ import {
   type CanonicalCategory,
 } from '../shared/taxonomy'
 import { issueSections, loadIssueFormTemplate, type IssueFormTemplate } from './apply-issue-edit'
+import { createImageFetcher, mirrorEventFile } from './mirror-images'
 import {
   buildFrontmatterInput,
   eventPath,
@@ -510,6 +515,15 @@ export interface PrepareOptions {
   /** Template path; defaults to the repo's `new_event.yml`. */
   templatePath?: string
   now?: Date
+  /**
+   * Mirror the submitted image before reporting success. Default true; a dry run
+   * never mirrors, because it writes nothing for the image path to point into.
+   */
+  mirror?: boolean
+  /** `fetch` injection point for the download; tests pass a fake. */
+  fetchImpl?: typeof fetch
+  /** Per-host spacing, default 1000 ms. */
+  throttleMs?: number
 }
 
 /**
@@ -585,12 +599,56 @@ export function writeNewEvent(event: NewEvent): NewEvent {
   return event
 }
 
-/** Issue body -> validated file on disk. */
-export function applyNewEvent(options: PrepareOptions): NewEvent {
-  return writeNewEvent(prepareNewEvent(options))
+/**
+ * The submitted banner, localised in place. The file is already on disk, so this
+ * runs the same `mirrorEventFile` the ingest runs and updates the in-memory copy
+ * the summary and the pull request body are built from. A refusal keeps the
+ * remote URL and becomes a note: the submission itself is never lost to a 404.
+ */
+async function mirrorSubmittedImage(event: NewEvent, options: PrepareOptions): Promise<NewEvent> {
+  if (options.mirror === false) return event
+
+  const outcome = await mirrorEventFile(event.absolutePath, {
+    root: event.root,
+    write: true,
+    fetchImage: createImageFetcher({
+      fetchImpl: options.fetchImpl,
+      throttleMs: options.throttleMs,
+    }),
+    // The warnings are notes here: the summary and the PR body print them once.
+    log: () => {},
+  })
+
+  if (outcome.status === 'mirrored' && outcome.target) {
+    event.markdown = readFileSync(event.absolutePath, 'utf8')
+    event.frontmatter = {
+      ...event.frontmatter,
+      image: { ...event.frontmatter.image, src: outcome.target, origin: outcome.url },
+    }
+    return event
+  }
+
+  if (outcome.status === 'skipped' || outcome.status === 'unreadable') {
+    event.notes.push(
+      `imagem: não foi possível espelhar ${outcome.url || event.absolutePath} (${outcome.failure}${outcome.detail ? `: ${outcome.detail}` : ''}); o arquivo mantém a URL remota`,
+    )
+  }
+  return event
+}
+
+/** Issue body -> validated file on disk, banner included. */
+export async function applyNewEvent(options: PrepareOptions): Promise<NewEvent> {
+  return await mirrorSubmittedImage(writeNewEvent(prepareNewEvent(options)), options)
 }
 
 /** The readable summary the CLI prints: what would be written, and what was left out. */
+/** `image.src`, and where it came from once it is a local copy. */
+function imageSummary(frontmatter: EventFrontmatter): string {
+  const image = frontmatter.image
+  if (!image?.src) return '(sem imagem)'
+  return image.origin ? `${image.src} (baixada de ${image.origin})` : image.src
+}
+
 export function renderSummary(event: NewEvent): string {
   const { frontmatter } = event
   const place = [frontmatter.city, frontmatter.venue].filter(Boolean).join(', ')
@@ -609,6 +667,7 @@ export function renderSummary(event: NewEvent): string {
     `  links:      ${frontmatter.links.length}`,
     `  tickets:    ${frontmatter.tickets ? 'sim' : 'não'}`,
     `  c4p:        ${frontmatter.c4p ? 'sim' : 'não'}`,
+    `  imagem:     ${imageSummary(frontmatter)}`,
   ]
   if (event.notes.length > 0) {
     lines.push('  avisos:')
@@ -640,6 +699,7 @@ export function buildPrBody(context: PrBodyContext): string {
     `- **Formato:** ${frontmatter.format} — o formulário não pergunta o formato; presencial é a única leitura possível de uma submissão com cidade obrigatória`,
     `- **Categorias:** ${frontmatter.categories.join(', ')}`,
     `- **Fonte:** ${(frontmatter.sources ?? []).map(source => `${source.url} (${source.provider})`).join('; ')}`,
+    `- **Imagem:** ${imageSummary(frontmatter)}`,
     '',
     'O arquivo foi montado por `buildFrontmatterInput` + `renderEventFile`, o mesmo caminho do',
     'ingest: mesmo slug, mesma ordem de chaves e o corpo que `renderBody` escreve a partir dos',
@@ -778,7 +838,7 @@ function isDirectRun(): boolean {
   }
 }
 
-function main(argv: string[]): number {
+async function main(argv: string[]): Promise<number> {
   let options: CliOptions | undefined
   try {
     options = parseArgs(argv)
@@ -791,7 +851,7 @@ function main(argv: string[]): number {
           title: readTitle(options),
           number: issueNumber,
         })
-      : applyNewEvent({
+      : await applyNewEvent({
           root: options.root ?? undefined,
           body,
           title: readTitle(options),
@@ -839,5 +899,10 @@ function main(argv: string[]): number {
 }
 
 if (isDirectRun()) {
-  process.exitCode = main(process.argv.slice(2))
+  main(process.argv.slice(2)).then((code) => {
+    process.exitCode = code
+  }, (error: unknown) => {
+    console.error(`apply-issue-new-event: internal: ${messageOf(error)}`)
+    process.exitCode = 1
+  })
 }

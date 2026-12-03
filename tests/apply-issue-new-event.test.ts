@@ -7,10 +7,10 @@
  * stopped offering fails this suite instead of failing silently in a workflow.
  */
 
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { afterAll, describe, expect, it } from 'vitest'
+import { afterAll, describe, expect, it, vi } from 'vitest'
 
 import { loadIssueFormTemplate } from '../scripts/apply-issue-edit'
 import {
@@ -21,6 +21,7 @@ import {
   renderSummary,
 } from '../scripts/apply-issue-new-event'
 import { parseMarkdownFrontmatter } from '../scripts/events-validate'
+import { imageFileName } from '../scripts/mirror-images'
 import { eventFrontmatterStrictSchema } from '../shared/event-schema'
 import { CATEGORY_LABELS } from '../shared/taxonomy'
 
@@ -30,6 +31,8 @@ const SLUG = 'devopsdays-recife-2026'
 const FILE = `content/events/2026/${SLUG}.md`
 const SOURCE = 'https://devopsdays.org/events/2026-recife/'
 const NOW = new Date('2026-01-05T12:00:00.000Z')
+const BANNER = 'https://res.cloudinary.com/demo/image/upload/c_scale,w_2560/devopsdays-recife-2026.jpg'
+const IMAGE_BYTES = new Uint8Array([0xFF, 0xD8, 0xFF, 0xE0, 4, 5, 6, 7])
 
 const roots: string[] = []
 afterAll(() => {
@@ -84,9 +87,13 @@ function issueBody(overrides: Partial<Record<string, string>> = {}): string {
     .join('\n')
 }
 
-function errorOf(run: () => unknown): NewEventError {
+/**
+ * `applyNewEvent` writes the file and then the banner, so a refusal arrives as a
+ * rejected promise; every case awaits it instead of the old synchronous throw.
+ */
+async function errorOf(run: () => Promise<unknown>): Promise<NewEventError> {
   try {
-    run()
+    await run()
   }
   catch (error) {
     if (error instanceof NewEventError) return error
@@ -96,9 +103,9 @@ function errorOf(run: () => unknown): NewEventError {
 }
 
 describe('applyNewEvent', () => {
-  it('writes a file the strict schema accepts, in the year folder of the start date', () => {
+  it('writes a file the strict schema accepts, in the year folder of the start date', async () => {
     const root = fixtureRoot()
-    const event = applyNewEvent({ root, body: issueBody(), now: NOW })
+    const event = await applyNewEvent({ root, body: issueBody(), now: NOW })
 
     expect(event.file).toBe(FILE)
     expect(renderSummary(event)).toMatch(/diff:\s+novo arquivo \(\+\d+ linhas\)/)
@@ -143,17 +150,17 @@ describe('applyNewEvent', () => {
     expect(notes).toContain('Descrição do evento')
   })
 
-  it('refuses a submission with no source and writes nothing', () => {
+  it('refuses a submission with no source and writes nothing', async () => {
     const root = fixtureRoot()
-    const error = errorOf(() => applyNewEvent({ root, body: issueBody({ source: '' }), now: NOW }))
+    const error = await errorOf(() => applyNewEvent({ root, body: issueBody({ source: '' }), now: NOW }))
 
     expect(error.code).toBe('invalid-submission')
     expect(error.problems.join('\n')).toContain(FORM.labelById[ISSUE_FIELDS.source]!)
     expect(() => readFileSync(join(root, FILE), 'utf8')).toThrow()
   })
 
-  it('refuses a non-canonical category', () => {
-    const error = errorOf(() =>
+  it('refuses a non-canonical category', async () => {
+    const error = await errorOf(() =>
       applyNewEvent({ root: fixtureRoot(), body: issueBody({ category: 'cloud' }), now: NOW }),
     )
 
@@ -162,8 +169,8 @@ describe('applyNewEvent', () => {
     expect(error.problems.join('\n')).toContain('não é uma categoria canônica')
   })
 
-  it('refuses a malformed date', () => {
-    const error = errorOf(() =>
+  it('refuses a malformed date', async () => {
+    const error = await errorOf(() =>
       applyNewEvent({
         root: fixtureRoot(),
         body: issueBody({ startDate: '12/12/2026' }),
@@ -176,8 +183,8 @@ describe('applyNewEvent', () => {
     expect(error.problems.join('\n')).toContain('ISO 8601')
   })
 
-  it('refuses a date the schema rejects even when the shape is right', () => {
-    const error = errorOf(() =>
+  it('refuses a date the schema rejects even when the shape is right', async () => {
+    const error = await errorOf(() =>
       applyNewEvent({
         root: fixtureRoot(),
         body: issueBody({ endDate: '2026-12-01T18:00:00-03:00' }),
@@ -189,17 +196,70 @@ describe('applyNewEvent', () => {
     expect(error.problems.join('\n')).toContain('endDate')
   })
 
-  it('refuses to overwrite an existing event file', () => {
+  it('refuses to overwrite an existing event file', async () => {
     const root = fixtureRoot()
     const absolute = join(root, FILE)
     mkdirSync(dirname(absolute), { recursive: true })
     writeFileSync(absolute, '---\nname: Já existe\n---\n', 'utf8')
 
-    const error = errorOf(() => applyNewEvent({ root, body: issueBody(), now: NOW }))
+    const error = await errorOf(() => applyNewEvent({ root, body: issueBody(), now: NOW }))
     expect(error.code).toBe('already-exists')
     expect(error.problems.join('\n')).toContain(FILE)
     // The existing file is untouched: a submission is never an edit.
     expect(readFileSync(absolute, 'utf8')).toContain('Já existe')
+  })
+
+  it('downloads the submitted banner before reporting success', async () => {
+    const root = fixtureRoot()
+    const fetchImpl = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response(IMAGE_BYTES as Uint8Array<ArrayBuffer>, {
+        status: 200,
+        headers: { 'content-type': 'image/jpeg' },
+      }))
+
+    const event = await applyNewEvent({
+      root,
+      body: issueBody({ image: BANNER }),
+      now: NOW,
+      fetchImpl,
+      throttleMs: 0,
+    })
+
+    const name = imageFileName(IMAGE_BYTES, 'jpg')
+    const parsed = parseMarkdownFrontmatter(readFileSync(join(root, FILE), 'utf8'))
+    expect(parsed!.data.image).toMatchObject({
+      src: `/img/events/${name}`,
+      origin: BANNER,
+      alt: 'DevOpsDays Recife 2026',
+    })
+    expect(readdirSync(join(root, 'public', 'img', 'events'))).toEqual([name])
+    // The summary and the PR body are built from the record as it is on disk.
+    expect(event.markdown).toBe(readFileSync(join(root, FILE), 'utf8'))
+    // The summary and the pull request say where the cover came from.
+    expect(renderSummary(event)).toContain(`/img/events/${name} (baixada de ${BANNER})`)
+    // The stored 2560 px original is never what lands in the repository.
+    expect(String(fetchImpl.mock.calls[0]?.[0])).toContain('c_fill,w_800,h_450')
+  })
+
+  it('keeps the remote URL and says so when the banner cannot be downloaded', async () => {
+    const root = fixtureRoot()
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('gone', { status: 404 }))
+
+    const event = await applyNewEvent({
+      root,
+      body: issueBody({ image: BANNER }),
+      now: NOW,
+      fetchImpl,
+      throttleMs: 0,
+    })
+
+    const parsed = parseMarkdownFrontmatter(readFileSync(join(root, FILE), 'utf8'))
+    expect((parsed!.data.image as Record<string, unknown>).src).toBe(BANNER)
+    expect(event.notes.join('\n')).toContain('não foi possível espelhar')
+    // The reviewer reads the failure where the decision is made.
+    expect(renderSummary(event)).toContain('não foi possível espelhar')
+    expect(() => readdirSync(join(root, 'public', 'img', 'events'))).toThrow()
   })
 })
 
