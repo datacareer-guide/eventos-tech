@@ -26,8 +26,9 @@ c4p: null
 categories:
   - mobile
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/forums/events/Gemini_Generated_Image_qj945wqj945wqj94_ZRepl1S.png
+  src: /img/events/2771b91662aa.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-passo-fundo-presents-workshop-discussao-sobre-o-mercado-de-trabalho-atual/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/forums/events/Gemini_Generated_Image_qj945wqj945wqj94_ZRepl1S.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-passo-fundo-presents-workshop-discussao-sobre-o-mercado-de-trabalho-atual/

@@ -21,9 +21,10 @@ c4p: null
 categories:
   - web
 image:
-  src: https://guild.host/i/2c7fc11f-462f-424c-861b-07aca68ad029/webp
+  src: /img/events/614b3a2431bd.webp
   alt: Card de Meetup PHPRio
   credit: https://guild.host/events/meetup-phprio-308549415
+  origin: https://guild.host/i/2c7fc11f-462f-424c-861b-07aca68ad029/webp
 sources:
   - provider: PHPRio
     url: https://guild.host/events/meetup-phprio-308549415

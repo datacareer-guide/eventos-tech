@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://guild.host/i/f9acda1e-c812-4871-b114-f6a844535f8d/jpeg
+  src: /img/events/fa85c191c797.jpg
   alt: Card de 17º Meetup Elug CE (Cancelado)
   credit: https://guild.host/events/17-meetup-elug-ce-cancelado-s391uy
+  origin: https://guild.host/i/f9acda1e-c812-4871-b114-f6a844535f8d/jpeg
 sources:
   - provider: Elug CE
     url: https://guild.host/events/17-meetup-elug-ce-cancelado-s391uy

@@ -342,6 +342,7 @@ function frontmatterToYaml(frontmatter: EventFrontmatter): string {
     'c4p',
     'categories',
     'image',
+    'submitter',
     'sources',
     'verifiedAt',
   ] as const

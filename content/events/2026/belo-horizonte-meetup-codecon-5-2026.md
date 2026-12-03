@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/dmslsrxjq/image/upload/v1795698655/codecon-events/events/qz8bfsdqsnasluxlegrx.jpg
+  src: /img/events/9aad33580d09.jpg
   alt: "Banner do Belo Horizonte - Meetup Codecon - #5"
   credit: https://eventos.codecon.dev/eventos/belo-horizonte-meetup-codecon-5
+  origin: https://res.cloudinary.com/dmslsrxjq/image/upload/v1795698655/codecon-events/events/qz8bfsdqsnasluxlegrx.jpg
 sources:
   - provider: eventos.codecon.dev
     url: https://eventos.codecon.dev/eventos/belo-horizonte-meetup-codecon-5

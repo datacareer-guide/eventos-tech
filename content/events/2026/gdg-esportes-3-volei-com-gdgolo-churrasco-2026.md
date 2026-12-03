@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_CDNzGMV
+  src: /img/events/50df7f3029d5.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-gdg-esportes-3-volei-com-gdgolo-churrasco/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_CDNzGMV
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-gdg-esportes-3-volei-com-gdgolo-churrasco/

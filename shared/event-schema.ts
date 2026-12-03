@@ -101,6 +101,8 @@ export const eventImageSchema = z
     src: imageSrcSchema.nullable().optional(),
     alt: z.string().min(1).optional(),
     credit: z.string().min(1).optional(),
+    /** The remote URL a mirrored `/img/...` copy came from, so it can be re-checked. */
+    origin: httpUrlSchema.optional(),
   })
   .nullable()
   .optional()

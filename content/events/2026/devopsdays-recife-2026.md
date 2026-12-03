@@ -16,12 +16,12 @@ price: null
 links:
   - title: Website
     url: https://devopsdays.org/events/2026-recife/welcome/
-  - title: "Linktree"
-    url: "https://linktr.ee/dodrec"
-  - title: "Programação"
-    url: "https://devopsdays.org/events/2026-recife/program"
-  - title: "Palestrantes"
-    url: "https://devopsdays.org/events/2026-recife/speakers/"
+  - title: Linktree
+    url: https://linktr.ee/dodrec
+  - title: Programação
+    url: https://devopsdays.org/events/2026-recife/program
+  - title: Palestrantes
+    url: https://devopsdays.org/events/2026-recife/speakers/
 tickets:
   url: https://www.even3.com.br/devopsdays-recife-770771/
 c4p:
@@ -31,8 +31,9 @@ c4p:
 categories:
   - devops
 image:
-  src: "https://www.devopsdays.org/events/2026-recife/background.jpg"
-  alt: "Imagem de abertura do DevOpsDays Recife 2026"
+  src: /img/events/d33f95bda3a3.jpg
+  alt: Imagem de abertura do DevOpsDays Recife 2026
+  origin: https://www.devopsdays.org/events/2026-recife/background.jpg
 sources:
   - provider: devopsdays.org
     url: https://raw.githubusercontent.com/devopsdays/devopsdays-web/main/data/events/2026/recife/main.yml

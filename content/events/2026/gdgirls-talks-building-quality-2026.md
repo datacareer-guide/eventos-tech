@@ -27,8 +27,9 @@ categories:
   - ai
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_XjzUhhs
+  src: /img/events/ecec454f3db0.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-porto-alegre-presents-gdgirls-talks-building-quality/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_XjzUhhs
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-porto-alegre-presents-gdgirls-talks-building-quality/

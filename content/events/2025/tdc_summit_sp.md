@@ -1,33 +1,27 @@
 ---
 name: TDC Summit SP 2025
+status: confirmed
 startDate: "2025-03-26T09:00:00-03:00"
 endDate: "2025-03-27T19:00:00-03:00"
 format: in-person
-status: confirmed
 city: São Paulo
 state: SP
 venue: Centro de Convenções Rebouças
 isFree: false
 price: null
-categories:
-  - ai
-  - data
-image:
-  src: "https://cdn.thedevconf.com.br/2025/img/banners/summit-sao-paulo/banner-topo-summit-sao-paulo.png"
-  alt: "Banner do TDC Summit SP 2025"
 links:
-  - title: "Website"
-    url: "https://thedevconf.com/tdc/2025/summit-sao-paulo/"
-    icon: "GlobeAltIcon"
-  - title: "Instagram"
-    url: "https://www.instagram.com/thedevconf/"
-    icon: "ChatBubbleLeftIcon"
-  - title: "Twitter"
-    url: "https://twitter.com/thedevconf"
-    icon: "ChatBubbleLeftIcon"
-  - title: "LinkedIn"
-    url: "https://www.linkedin.com/company/the-developer's-conference"
-    icon: "GlobeAltIcon"
+  - title: Website
+    url: https://thedevconf.com/tdc/2025/summit-sao-paulo/
+    icon: GlobeAltIcon
+  - title: Instagram
+    url: https://www.instagram.com/thedevconf/
+    icon: ChatBubbleLeftIcon
+  - title: Twitter
+    url: https://twitter.com/thedevconf
+    icon: ChatBubbleLeftIcon
+  - title: LinkedIn
+    url: https://www.linkedin.com/company/the-developer's-conference
+    icon: GlobeAltIcon
 tickets:
   url: https://inscricoes.thedevconf.com/congressista/modalidadesTDCSummit.gc?insc=550669
   startDate: "2024-12-01T00:00:00-03:00"
@@ -36,12 +30,9 @@ tickets:
     from: 445
     currency: BRL
   available: true
-submitter:
-  github: 1cadumagalhaes
-verifiedAt: "2025-12-01"
 c4p:
   url: https://cfp-summit-sp.thedevconf.com.br
-  description: "Para estas trilhas do evento, estamos aceitando submissões de palestras, em português ou em inglês, visto que são direcionadas ao público brasileiro."
+  description: Para estas trilhas do evento, estamos aceitando submissões de palestras, em português ou em inglês, visto que são direcionadas ao público brasileiro.
   suggestions:
     - DataScience, BigData, NoSQL e Dados
     - I.A. aplicado a Agile, Pessoas, Produtos, Experiência, Ética e Acessibilidade
@@ -52,6 +43,16 @@ c4p:
     - "Tecnologias emergentes: Blockchain, Quântica e outras"
   startDate: "2024-11-18T00:00:00-03:00"
   endDate: "2025-01-06T23:59:00-03:00"
+categories:
+  - ai
+  - data
+image:
+  src: /img/events/f9defae25699.png
+  alt: Banner do TDC Summit SP 2025
+  origin: https://cdn.thedevconf.com.br/2025/img/banners/summit-sao-paulo/banner-topo-summit-sao-paulo.png
+submitter:
+  github: 1cadumagalhaes
+verifiedAt: "2025-12-01"
 ---
 
 ## O que é The Developer’s Conference?

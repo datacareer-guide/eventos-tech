@@ -27,8 +27,9 @@ categories:
   - ai
   - frontend
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%2520May%252018%252C%25202026%2520at%252002_12_57%2520PM_aunatdZ.png
+  src: /img/events/1c003aa69760.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-campinas-presents-do-legado-ao-moderno-amp-o-padrao-gringo-amp-o-wordpress-nao-e-lento/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%2520May%252018%252C%25202026%2520at%252002_12_57%2520PM_aunatdZ.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-campinas-presents-do-legado-ao-moderno-amp-o-padrao-gringo-amp-o-wordpress-nao-e-lento/

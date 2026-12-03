@@ -29,8 +29,9 @@ categories:
   - mobile
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/C%25C3%25B3pia%2520de%2520BWAI26-LinkedInBanner_RVA5GuT.png
+  src: /img/events/bbc79a07aaed.png
   credit: https://gdg.community.dev/events/details/google-gdg-americana-presents-build-with-ai-fatec-americana-2/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/C%25C3%25B3pia%2520de%2520BWAI26-LinkedInBanner_RVA5GuT.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-americana-presents-build-with-ai-fatec-americana-2/

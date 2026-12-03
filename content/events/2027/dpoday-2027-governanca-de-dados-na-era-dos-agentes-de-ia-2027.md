@@ -23,9 +23,10 @@ categories:
   - ai
   - data
 image:
-  src: https://images.sympla.com.br/6a47cb9c5fcf1-lg.jpg
+  src: /img/events/baaaa000a07a.jpg
   alt: "Capa de DPOday 2027: Governança de Dados na Era dos Agentes de IA"
   credit: https://www.sympla.com.br/evento/dpoday-2027-governanca-de-dados-na-era-dos-agentes-de-ia/3469269
+  origin: https://images.sympla.com.br/6a47cb9c5fcf1-lg.jpg
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=2&sort=date

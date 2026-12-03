@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-02-16%2520at%252007.21.02_Fwbc7DV.jpeg
+  src: /img/events/7c61c713d6de.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-itumbiara-presents-womens-tech-lideranca-feminina-em-software-e-sistemas/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-02-16%2520at%252007.21.02_Fwbc7DV.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-itumbiara-presents-womens-tech-lideranca-feminina-em-software-e-sistemas/

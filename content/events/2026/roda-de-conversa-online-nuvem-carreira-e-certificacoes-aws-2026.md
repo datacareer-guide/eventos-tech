@@ -21,9 +21,10 @@ c4p: null
 categories:
   - cloud-native
 image:
-  src: https://github.com/user-attachments/assets/7cca8c1e-61f6-47e0-90ac-c19a91a895b0
+  src: /img/events/12fc7edde698.jpg
   alt: "Banner de Roda de Conversa Online: Nuvem, Carreira e Certificações AWS"
   credit: https://github.com/agenda-tech-brasil/agenda-tech-brasil/pull/1637.diff
+  origin: https://github.com/user-attachments/assets/7cca8c1e-61f6-47e0-90ac-c19a91a895b0
 sources:
   - provider: agenda-tech-brasil
     url: https://github.com/agenda-tech-brasil/agenda-tech-brasil/pull/1637.diff

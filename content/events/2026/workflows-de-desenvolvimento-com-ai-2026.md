@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_lMDnD3l
+  src: /img/events/456ea2a9591c.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-sinop-presents-workflows-de-desenvolvimento-com-ai/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_lMDnD3l
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-sinop-presents-workflows-de-desenvolvimento-com-ai/

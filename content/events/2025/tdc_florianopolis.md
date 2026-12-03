@@ -49,8 +49,9 @@ categories:
   - ai
   - data
 image:
-  src: https://cdn.thedevconf.com.br/2025/img/banners/Card-TDCFloripa.jpg
+  src: /img/events/209f6ed09aff.jpg
   alt: Card do TDC Floripa 2025
+  origin: https://cdn.thedevconf.com.br/2025/img/banners/Card-TDCFloripa.jpg
 sources:
   - provider: agenda-tech-brasil
     url: https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json

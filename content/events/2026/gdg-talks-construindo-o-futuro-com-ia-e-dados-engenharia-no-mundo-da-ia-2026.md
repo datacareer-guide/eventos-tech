@@ -28,8 +28,9 @@ categories:
   - data
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/2_dfqFlAP.jpg
+  src: /img/events/c9e31c8a53d9.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-campinas-presents-gdg-talks-construindo-o-futuro-com-ia-e-dados-engenharia-no-mundo-da-ia/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/2_dfqFlAP.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-campinas-presents-gdg-talks-construindo-o-futuro-com-ia-e-dados-engenharia-no-mundo-da-ia/

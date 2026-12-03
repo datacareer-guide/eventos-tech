@@ -16,12 +16,12 @@ price: null
 links:
   - title: Website
     url: https://devopsdays.org/events/2027-vitoria/welcome/
-  - title: "Instagram"
-    url: "https://www.instagram.com/devopsdaysvix/"
-  - title: "LinkedIn"
-    url: "https://www.linkedin.com/company/devopsdays-vitoria"
-  - title: "X"
-    url: "https://twitter.com/devopsdaysvix"
+  - title: Instagram
+    url: https://www.instagram.com/devopsdaysvix/
+  - title: LinkedIn
+    url: https://www.linkedin.com/company/devopsdays-vitoria
+  - title: X
+    url: https://twitter.com/devopsdaysvix
 tickets:
   url: https://tickets.devopsdays.org/devopsdays-vitoria/vix-2027/
 c4p:
@@ -31,8 +31,9 @@ c4p:
 categories:
   - devops
 image:
-  src: "https://devopsdays.org/events/2027-vitoria/logo_hu_5529ba3567ffc44a.webp"
-  alt: "Logo do DevOpsDays Vitória 2027"
+  src: /img/events/594eb30e59ca.webp
+  alt: Logo do DevOpsDays Vitória 2027
+  origin: https://devopsdays.org/events/2027-vitoria/logo_hu_5529ba3567ffc44a.webp
 sources:
   - provider: devopsdays.org
     url: https://raw.githubusercontent.com/devopsdays/devopsdays-web/main/data/events/2027/vitoria/main.yml

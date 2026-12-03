@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/5511981013703_s_whatsapp_net-3EB07083D574CEB1BE60AA_HsAQDTL.jpg
+  src: /img/events/a4776d81a7f8.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-porto-alegre-presents-elefantes-projetam-peixes-dourados-revisam-desenvolvimento-agentico-sem-baguncar-o-repositorio/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/5511981013703_s_whatsapp_net-3EB07083D574CEB1BE60AA_HsAQDTL.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-porto-alegre-presents-elefantes-projetam-peixes-dourados-revisam-desenvolvimento-agentico-sem-baguncar-o-repositorio/

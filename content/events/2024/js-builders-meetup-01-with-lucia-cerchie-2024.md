@@ -22,9 +22,10 @@ categories:
   - frontend
   - web
 image:
-  src: https://guild.host/i/74493189-701a-4f25-ab2c-3aee78c43c86/png
+  src: /img/events/dce7668da74f.png
   alt: "Card de JS Builders meetup #01 with Lucia Cerchie"
   credit: https://guild.host/events/js-builders-meetup-01-rfg19p
+  origin: https://guild.host/i/74493189-701a-4f25-ab2c-3aee78c43c86/png
 sources:
   - provider: JS Builders by Webcrumbs
     url: https://guild.host/events/js-builders-meetup-01-rfg19p

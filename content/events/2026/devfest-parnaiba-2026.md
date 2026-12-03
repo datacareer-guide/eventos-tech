@@ -28,8 +28,9 @@ categories:
   - mobile
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_vCXORAc
+  src: /img/events/4abce07afd4d.png
   credit: https://gdg.community.dev/events/details/google-gdg-parnaiba-presents-devfest-parnaiba-2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_vCXORAc
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-parnaiba-presents-devfest-parnaiba-2026/

@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%2520May%25208%252C%25202026%252C%252008_34_21%2520PM_TqM68JT.png
+  src: /img/events/e81fc4d0b238.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-code-amp-pajamas/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%2520May%25208%252C%25202026%252C%252008_34_21%2520PM_TqM68JT.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-code-amp-pajamas/

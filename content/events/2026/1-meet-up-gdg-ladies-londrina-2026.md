@@ -26,8 +26,9 @@ categories:
   - ai
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/69dfc811872bb-lg_bvrwJ4U.jpg
+  src: /img/events/458b28a52d51.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-londrina-presents-1o-meet-up-gdg-ladies-londrina/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/69dfc811872bb-lg_bvrwJ4U.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-londrina-presents-1o-meet-up-gdg-ladies-londrina/

@@ -1,34 +1,35 @@
 ---
 name: TDC Floripa 2027
+status: announced
 startDate: "2027-09-28"
 endDate: "2027-09-29"
 timezone: America/Sao_Paulo
 allDay: true
 format: in-person
-status: announced
 city: Florianópolis
 state: SC
-venue: null
 country: BR
+venue: null
 isFree: false
 price: null
+links:
+  - title: Website
+    url: https://thedevconf.com/tdc/2027/
+  - title: Call4Papers
+    url: https://thedevconf.com/call4papers
+tickets: null
+c4p:
+  url: https://thedevconf.com/call4papers
 categories:
   - ai
   - data
 image:
-  src: "https://cdn.thedevconf.com.br/2027/img/site/miniatura-2027.jpg"
-  alt: "Imagem da temporada TDC 2027"
-links:
-  - title: "Website"
-    url: "https://thedevconf.com/tdc/2027/"
-  - title: "Call4Papers"
-    url: "https://thedevconf.com/call4papers"
-tickets: null
-c4p:
-  url: https://thedevconf.com/call4papers
+  src: /img/events/a4503e59e808.jpg
+  alt: Imagem da temporada TDC 2027
+  origin: https://cdn.thedevconf.com.br/2027/img/site/miniatura-2027.jpg
 sources:
-  - provider: "thedevconf.com"
-    url: "https://thedevconf.com/tdc/2027/"
+  - provider: thedevconf.com
+    url: https://thedevconf.com/tdc/2027/
     fetchedAt: "2026-12-02"
 verifiedAt: "2026-12-02"
 ---

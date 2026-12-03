@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://github.com/user-attachments/assets/d80e251f-24a4-4533-8bea-9f9f700e6eef
+  src: /img/events/41e31eccf797.jpg
   alt: Banner de Tech Woman
   credit: https://github.com/agenda-tech-brasil/agenda-tech-brasil/pull/1628.diff
+  origin: https://github.com/user-attachments/assets/d80e251f-24a4-4533-8bea-9f9f700e6eef
 sources:
   - provider: agenda-tech-brasil
     url: https://github.com/agenda-tech-brasil/agenda-tech-brasil/pull/1628.diff

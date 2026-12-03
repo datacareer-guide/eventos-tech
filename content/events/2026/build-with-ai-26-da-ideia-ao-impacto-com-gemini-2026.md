@@ -30,8 +30,9 @@ categories:
   - ux
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_C5C2MdC
+  src: /img/events/e27c574af69c.png
   credit: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-build-with-ai26-da-ideia-ao-impacto-com-gemini/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_C5C2MdC
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-build-with-ai26-da-ideia-ao-impacto-com-gemini/

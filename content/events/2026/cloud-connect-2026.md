@@ -27,8 +27,9 @@ categories:
   - security
   - architecture
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/testeira-bevy_6cUekj9_rQUGN7p.png
+  src: /img/events/7e22be251e26.png
   credit: https://gdg.community.dev/events/details/google-gdg-americana-presents-cloud-connect/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/testeira-bevy_6cUekj9_rQUGN7p.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-americana-presents-cloud-connect/

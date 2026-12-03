@@ -26,8 +26,9 @@ categories:
   - ai
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Networking%2520Edition%25202026%2520-%2520Abril_Uf8taxF.jpg
+  src: /img/events/4b36563223e3.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-londrina-presents-gdg-londrina-meetup-abril2026-networking-edition/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Networking%2520Edition%25202026%2520-%2520Abril_Uf8taxF.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-londrina-presents-gdg-londrina-meetup-abril2026-networking-edition/

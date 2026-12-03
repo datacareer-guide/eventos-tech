@@ -21,9 +21,10 @@ c4p: null
 categories:
   - security
 image:
-  src: https://guild.host/i/19f91ce9-330d-41fa-b8b5-5df166c4236a/webp
+  src: /img/events/e15e86bfeec5.webp
   alt: Card de Boteco PHP
   credit: https://guild.host/events/boteco-php-306719432
+  origin: https://guild.host/i/19f91ce9-330d-41fa-b8b5-5df166c4236a/webp
 sources:
   - provider: PHPRio
     url: https://guild.host/events/boteco-php-306719432

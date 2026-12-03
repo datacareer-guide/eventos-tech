@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Group%25201000006263_8ZgqQ8v.png
+  src: /img/events/52a9c2549865.png
   credit: https://gdg.community.dev/events/details/google-gdg-uberlandia-presents-build-with-ai-wtm-uberlandia/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Group%25201000006263_8ZgqQ8v.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-uberlandia-presents-build-with-ai-wtm-uberlandia/

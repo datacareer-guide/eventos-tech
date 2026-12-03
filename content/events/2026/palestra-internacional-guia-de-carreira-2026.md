@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_dXirwgw
+  src: /img/events/2d206892b9c6.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-sao-joao-da-boa-vista-presents-palestra-internacional-guia-de-carreira/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_dXirwgw
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-sao-joao-da-boa-vista-presents-palestra-internacional-guia-de-carreira/

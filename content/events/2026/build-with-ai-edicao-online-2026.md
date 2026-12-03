@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Untitled%2520design_ESNXEwB.png
+  src: /img/events/83d2dc9928c7.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-build-with-ai-edicao-online/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Untitled%2520design_ESNXEwB.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-build-with-ai-edicao-online/

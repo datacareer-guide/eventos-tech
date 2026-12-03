@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/unnamed_ROJ01tm.png
+  src: /img/events/c8783f38a305.png
   credit: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-iwd-sao-jose-dos-campos-2026-international-womens-day-women-techmakers/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/unnamed_ROJ01tm.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-iwd-sao-jose-dos-campos-2026-international-womens-day-women-techmakers/

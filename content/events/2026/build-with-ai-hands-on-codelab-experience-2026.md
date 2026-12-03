@@ -27,8 +27,9 @@ categories:
   - ai
   - ux
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_4gIUTOG
+  src: /img/events/1019af4c7fb4.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-lauro-de-freitas-presents-build-with-ai-hands-on-codelab-experience/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_4gIUTOG
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-lauro-de-freitas-presents-build-with-ai-hands-on-codelab-experience/

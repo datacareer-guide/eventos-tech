@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/WhatsApp%2520Image%25202026-02-22%2520at%252008.56.30_CA5Qfku.jpeg
+  src: /img/events/392cfb97053c.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-esquenta-iwd-gemini-extensions-transformando-seu-workshop-em-centro-de-comand/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/WhatsApp%2520Image%25202026-02-22%2520at%252008.56.30_CA5Qfku.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-esquenta-iwd-gemini-extensions-transformando-seu-workshop-em-centro-de-comand/

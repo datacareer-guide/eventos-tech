@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-05-07%2520at%252020.37.23_p7Sn5Ji.jpeg
+  src: /img/events/0caa5ff68f77.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-build-with-ai-colab-fatec-campinas/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-05-07%2520at%252020.37.23_p7Sn5Ji.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-build-with-ai-colab-fatec-campinas/

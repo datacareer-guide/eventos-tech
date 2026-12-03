@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Build%2520with%2520Ai%25202026_ZmX9OM2.jpg
+  src: /img/events/697d42ed4c6d.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-build-with-ai-sao-jose-dos-campos-manha-1/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Build%2520with%2520Ai%25202026_ZmX9OM2.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-build-with-ai-sao-jose-dos-campos-manha-1/

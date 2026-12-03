@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_giQvmLT
+  src: /img/events/658690a451d1.png
   credit: https://gdg.community.dev/events/details/google-gdg-londrina-presents-gdg-londrina-meetup-julho2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_giQvmLT
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-londrina-presents-gdg-londrina-meetup-julho2026/

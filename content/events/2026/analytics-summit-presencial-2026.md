@@ -22,9 +22,10 @@ c4p: null
 categories:
   - data
 image:
-  src: https://images.sympla.com.br/6a7508ed7155f-lg.png
+  src: /img/events/56b82624d5ad.png
   alt: Capa de Analytics Summit Presencial 2026
   credit: https://www.sympla.com.br/evento/analytics-summit-presencial-2026/3530346
+  origin: https://images.sympla.com.br/6a7508ed7155f-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=1&sort=date

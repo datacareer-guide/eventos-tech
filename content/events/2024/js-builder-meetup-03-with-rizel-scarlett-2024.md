@@ -22,9 +22,10 @@ categories:
   - frontend
   - web
 image:
-  src: https://guild.host/i/cb044974-c3d7-4fa7-b872-a51e555dce25/png
+  src: /img/events/4fba98bb0df1.png
   alt: "Card de JS Builder meetup #03 with Rizel Scarlett "
   credit: https://guild.host/events/js-builder-meetup-03-rp4f8n
+  origin: https://guild.host/i/cb044974-c3d7-4fa7-b872-a51e555dce25/png
 sources:
   - provider: JS Builders by Webcrumbs
     url: https://guild.host/events/js-builder-meetup-03-rp4f8n

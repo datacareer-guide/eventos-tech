@@ -27,8 +27,9 @@ categories:
   - mobile
   - architecture
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_iiKAZcP
+  src: /img/events/df2cc0af1ca5.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-eagle-eye-detectando-violacoes-de-arquitetura-em-dart/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_iiKAZcP
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-eagle-eye-detectando-violacoes-de-arquitetura-em-dart/

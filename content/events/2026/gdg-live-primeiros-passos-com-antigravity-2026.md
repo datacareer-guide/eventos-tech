@@ -22,8 +22,9 @@ categories:
   - ai
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/gdg-americana-live-testeira_2560x650px_PJwupqf_UACz6LE.png
+  src: /img/events/6ce22ef1b3e3.png
   credit: https://gdg.community.dev/events/details/google-gdg-americana-presents-gdg-live-primeiros-passos-com-antigravity/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/gdg-americana-live-testeira_2560x650px_PJwupqf_UACz6LE.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-americana-presents-gdg-live-primeiros-passos-com-antigravity/

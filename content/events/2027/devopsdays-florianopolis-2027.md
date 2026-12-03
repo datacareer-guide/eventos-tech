@@ -16,19 +16,20 @@ price: null
 links:
   - title: Website
     url: https://devopsdays.org/events/2027-florianopolis/welcome/
-  - title: "Instagram"
-    url: "https://www.instagram.com/devopsdaysfln"
-  - title: "LinkedIn"
-    url: "https://www.linkedin.com/company/devopsdaysfln/"
-  - title: "YouTube"
-    url: "https://www.youtube.com/@devopsdaysfloripa"
+  - title: Instagram
+    url: https://www.instagram.com/devopsdaysfln
+  - title: LinkedIn
+    url: https://www.linkedin.com/company/devopsdaysfln/
+  - title: YouTube
+    url: https://www.youtube.com/@devopsdaysfloripa
 tickets: null
 c4p: null
 categories:
   - devops
 image:
-  src: "https://devopsdays.org/events/2027-florianopolis/logo_hu_9f6ce6ac6698dcbf.webp"
-  alt: "Logo do DevOpsDays Florianópolis 2027"
+  src: /img/events/f0ffc7f799ca.webp
+  alt: Logo do DevOpsDays Florianópolis 2027
+  origin: https://devopsdays.org/events/2027-florianopolis/logo_hu_9f6ce6ac6698dcbf.webp
 sources:
   - provider: devopsdays.org
     url: https://raw.githubusercontent.com/devopsdays/devopsdays-web/main/data/events/2027/florianopolis/main.yml

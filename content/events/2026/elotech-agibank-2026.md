@@ -28,8 +28,9 @@ categories:
   - frontend
   - mobile
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-07-13%2520at%252012.03.40%2520%25281%2529_5CzlRKw.jpeg
+  src: /img/events/533c83e73e8a.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-campinas-presents-elotech-agibank/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-07-13%2520at%252012.03.40%2520%25281%2529_5CzlRKw.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-campinas-presents-elotech-agibank/

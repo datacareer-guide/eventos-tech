@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_vrzd2td
+  src: /img/events/c65b0e8a4407.png
   credit: https://gdg.community.dev/events/details/google-gdg-lauro-de-freitas-presents-international-womens-day-lauro-de-freitas-break-the-pattern-women-techmakers/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_vrzd2td
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-lauro-de-freitas-presents-international-womens-day-lauro-de-freitas-break-the-pattern-women-techmakers/

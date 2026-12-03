@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://github.com/user-attachments/assets/fe525a62-14d7-45c5-8cdb-764db5554350
+  src: /img/events/e4ea97dfed3a.png
   alt: Banner de Cria.Edu
   credit: https://github.com/agenda-tech-brasil/agenda-tech-brasil/pull/1630.diff
+  origin: https://github.com/user-attachments/assets/fe525a62-14d7-45c5-8cdb-764db5554350
 sources:
   - provider: agenda-tech-brasil
     url: https://github.com/agenda-tech-brasil/agenda-tech-brasil/pull/1630.diff

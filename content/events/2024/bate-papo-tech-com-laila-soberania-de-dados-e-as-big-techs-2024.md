@@ -21,9 +21,10 @@ c4p: null
 categories:
   - data
 image:
-  src: https://guild.host/i/d5a47d7f-9702-4c18-8d3b-57571a7ee4ca/png
+  src: /img/events/2e03216fcc7d.png
   alt: "Card de Bate-Papo Tech com Laila: Soberania de Dados e as Big Techs "
   credit: https://guild.host/events/batepapo-tech-com-laila-nfzjin
+  origin: https://guild.host/i/d5a47d7f-9702-4c18-8d3b-57571a7ee4ca/png
 sources:
   - provider: Sociedade Pinguim
     url: https://guild.host/events/batepapo-tech-com-laila-nfzjin

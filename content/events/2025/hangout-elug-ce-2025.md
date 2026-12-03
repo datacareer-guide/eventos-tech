@@ -21,9 +21,10 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://guild.host/i/31b4cc53-d107-4ff5-8169-a1e5d7c3b87f/jpeg
+  src: /img/events/2b657898cbaf.jpg
   alt: Card de Hangout Elug CE
   credit: https://guild.host/events/hangout-elug-ce-nuv916
+  origin: https://guild.host/i/31b4cc53-d107-4ff5-8169-a1e5d7c3b87f/jpeg
 sources:
   - provider: Elug CE
     url: https://guild.host/events/hangout-elug-ce-nuv916

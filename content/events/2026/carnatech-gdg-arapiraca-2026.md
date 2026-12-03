@@ -21,8 +21,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/GDG%2520Logo_1iKibES.png
+  src: /img/events/7ef5363df5db.png
   credit: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-carnatech-gdg-arapiraca-1/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/GDG%2520Logo_1iKibES.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-carnatech-gdg-arapiraca-1/

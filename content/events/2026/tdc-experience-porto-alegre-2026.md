@@ -1,37 +1,38 @@
 ---
 name: TDC Experience Porto Alegre 2026
+status: confirmed
 startDate: "2026-12-09"
 endDate: "2026-12-10"
 timezone: America/Sao_Paulo
 allDay: true
 format: in-person
-status: confirmed
 city: Porto Alegre
 state: RS
-venue: Multiplan Hall - Barra Shopping Sul
 country: BR
+venue: Multiplan Hall - Barra Shopping Sul
 isFree: false
 price: null
-categories:
-  - ai
-  - data
-image:
-  src: "https://cdn.thedevconf.com.br/2026/img/site/site-image-2026.jpg"
-  alt: "Imagem oficial do TDC 2026"
 links:
-  - title: "Website"
-    url: "https://tdcxpoa.com.br/"
-  - title: "Ingressos"
-    url: "https://www.sympla.com.br/evento/tdc-experience-porto-alegre-2026/3531744"
-  - title: "Datas e locais 2026"
-    url: "https://thedevconf.com/tdc/2026/datas-e-locais"
+  - title: Website
+    url: https://tdcxpoa.com.br/
+  - title: Ingressos
+    url: https://www.sympla.com.br/evento/tdc-experience-porto-alegre-2026/3531744
+  - title: Datas e locais 2026
+    url: https://thedevconf.com/tdc/2026/datas-e-locais
 tickets:
   url: https://www.sympla.com.br/evento/tdc-experience-porto-alegre-2026/3531744
   available: true
 c4p: null
+categories:
+  - ai
+  - data
+image:
+  src: /img/events/4dc2fb79507b.jpg
+  alt: Imagem oficial do TDC 2026
+  origin: https://cdn.thedevconf.com.br/2026/img/site/site-image-2026.jpg
 sources:
-  - provider: "tdcxpoa.com.br"
-    url: "https://tdcxpoa.com.br/"
+  - provider: tdcxpoa.com.br
+    url: https://tdcxpoa.com.br/
     fetchedAt: "2026-12-02"
 verifiedAt: "2026-12-02"
 ---

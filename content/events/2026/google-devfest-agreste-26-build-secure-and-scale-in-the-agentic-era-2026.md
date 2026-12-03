@@ -29,8 +29,9 @@ categories:
   - ux
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/C%25C3%25B3pia%2520de%2520DF26-Bevy-Header-2560-Editable_Vxpsimw.png
+  src: /img/events/4fbcff1e0eaf.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-google-devfest-agreste26-build-secure-and-scale-in-the-agentic-era/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/C%25C3%25B3pia%2520de%2520DF26-Bevy-Header-2560-Editable_Vxpsimw.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-google-devfest-agreste26-build-secure-and-scale-in-the-agentic-era/

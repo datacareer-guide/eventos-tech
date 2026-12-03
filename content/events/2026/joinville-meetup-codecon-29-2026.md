@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/dmslsrxjq/image/upload/v1795461577/codecon-events/events/pwdu6gvpaznctut6mg5o.jpg
+  src: /img/events/2372018a5f3e.jpg
   alt: "Banner do Joinville - Meetup Codecon - #29"
   credit: https://eventos.codecon.dev/eventos/joinville-meetup-codecon-29
+  origin: https://res.cloudinary.com/dmslsrxjq/image/upload/v1795461577/codecon-events/events/pwdu6gvpaznctut6mg5o.jpg
 sources:
   - provider: eventos.codecon.dev
     url: https://eventos.codecon.dev/eventos/joinville-meetup-codecon-29

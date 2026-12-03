@@ -21,8 +21,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/gdg-americana-live-testeira_2560x650px_cZQ9RDr.png
+  src: /img/events/60c041d1ee23.png
   credit: https://gdg.community.dev/events/details/google-gdg-americana-presents-gdg-live-o-padrao-gringo-introducao-ao-mulesoft-e-construcao-de-apis-com-anypoint-platform/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/gdg-americana-live-testeira_2560x650px_cZQ9RDr.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-americana-presents-gdg-live-o-padrao-gringo-introducao-ao-mulesoft-e-construcao-de-apis-com-anypoint-platform/

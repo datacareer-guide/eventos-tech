@@ -22,9 +22,10 @@ c4p: null
 categories:
   - data
 image:
-  src: https://images.sympla.com.br/6ab5806d15817-lg.png
+  src: /img/events/e2209bd77a17.png
   alt: Capa de Data Literacy Talks Summit 2027
   credit: https://www.sympla.com.br/evento/data-literacy-talks-summit-2027/3593642
+  origin: https://images.sympla.com.br/6ab5806d15817-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=2&sort=date

@@ -29,8 +29,9 @@ categories:
   - mobile
   - ux
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_aWqMaCg
+  src: /img/events/30cfccdf4bc4.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-natal-presents-22o-edicao-wtadswinfo/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_aWqMaCg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-natal-presents-22o-edicao-wtadswinfo/

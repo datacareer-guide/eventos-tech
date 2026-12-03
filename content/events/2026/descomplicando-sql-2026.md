@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_39n0kX8
+  src: /img/events/87d0fa2b9e17.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-descomplicando-sql/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_39n0kX8
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-descomplicando-sql/

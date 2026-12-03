@@ -24,9 +24,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/dmslsrxjq/image/upload/v1786388391/codecon-events/events/lj74dn5ldwljhszv1ucx.png
+  src: /img/events/d90a7a35b9b4.jpg
   alt: Banner do Codecon Summit 27
   credit: https://eventos.codecon.dev/eventos/codecon-summit-27
+  origin: https://res.cloudinary.com/dmslsrxjq/image/upload/v1786388391/codecon-events/events/lj74dn5ldwljhszv1ucx.png
 sources:
   - provider: eventos.codecon.dev
     url: https://eventos.codecon.dev/eventos/codecon-summit-27

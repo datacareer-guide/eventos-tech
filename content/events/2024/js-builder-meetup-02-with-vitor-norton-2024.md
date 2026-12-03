@@ -22,9 +22,10 @@ categories:
   - frontend
   - web
 image:
-  src: https://guild.host/i/0370c2b6-7af7-4d4a-8490-5871400d0a87/png
+  src: /img/events/daa68d716fde.png
   alt: "Card de JS Builder meetup #02 with Vitor Norton"
   credit: https://guild.host/events/js-builder-meetup-02-cg99m3
+  origin: https://guild.host/i/0370c2b6-7af7-4d4a-8490-5871400d0a87/png
 sources:
   - provider: JS Builders by Webcrumbs
     url: https://guild.host/events/js-builder-meetup-02-cg99m3

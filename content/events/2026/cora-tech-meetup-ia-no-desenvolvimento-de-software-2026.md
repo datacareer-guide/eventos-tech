@@ -22,9 +22,10 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://images.sympla.com.br/6b09e79e819ad-lg.png
+  src: /img/events/6160958bba73.png
   alt: "Capa de Cora Tech Meetup: IA no Desenvolvimento de Software"
   credit: https://www.sympla.com.br/evento/cora-tech-meetup-ia-no-desenvolvimento-de-software/3668578
+  origin: https://images.sympla.com.br/6b09e79e819ad-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=1&sort=date

@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%2520Apr%252027%252C%25202026%252C%252009_29_07%2520PM_RYawUEB.png
+  src: /img/events/3bd24e0a3d31.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-esquenta-build-with-ai/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%2520Apr%252027%252C%25202026%252C%252009_29_07%2520PM_RYawUEB.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-esquenta-build-with-ai/

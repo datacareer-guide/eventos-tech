@@ -31,8 +31,9 @@ categories:
   - ux
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-10-21%2520at%252019.25.42_JCTVr3V.jpeg
+  src: /img/events/fc582a9a449d.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-campinas-presents-da-estatistica-aos-agentes-de-ia-dados-e-blockchain-na-pratica/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-10-21%2520at%252019.25.42_JCTVr3V.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-campinas-presents-da-estatistica-aos-agentes-de-ia-dados-e-blockchain-na-pratica/

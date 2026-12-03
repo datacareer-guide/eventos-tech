@@ -26,8 +26,9 @@ categories:
   - ai
   - cloud-native
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_15JvqA8
+  src: /img/events/598a1f1d1241.png
   credit: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-cloud-lab-bh-2/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_15JvqA8
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-cloud-lab-bh-2/

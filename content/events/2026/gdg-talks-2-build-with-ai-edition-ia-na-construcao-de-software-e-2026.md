@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_x6TMpsF
+  src: /img/events/1826323219ec.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-belem-presents-gdg-talks-2-build-with-ai-edition-ia-na-construcao-de-software-e-melhores-praticas-de-ciberseguranca/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_x6TMpsF
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-belem-presents-gdg-talks-2-build-with-ai-edition-ia-na-construcao-de-software-e-melhores-praticas-de-ciberseguranca/

@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_eRAPbNf
+  src: /img/events/bfd6628a9016.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-aracaju-presents-google-io-expanded-em-aracaju-inovacoes-da-era-agentica/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_eRAPbNf
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-aracaju-presents-google-io-expanded-em-aracaju-inovacoes-da-era-agentica/

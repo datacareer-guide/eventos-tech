@@ -22,9 +22,10 @@ c4p: null
 categories:
   - backend
 image:
-  src: https://images.sympla.com.br/6ae16fb927d02-lg.png
+  src: /img/events/f44d43b4e3f9.png
   alt: Capa de Tropical on Rails 2027
   credit: https://www.sympla.com.br/evento/tropical-on-rails-2027/3609103
+  origin: https://images.sympla.com.br/6ae16fb927d02-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=2&sort=date

@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_oAbLd60
+  src: /img/events/56a2f30d7ba7.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-pelotas-presents-devfest-pelotas-2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_oAbLd60
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-pelotas-presents-devfest-pelotas-2026/

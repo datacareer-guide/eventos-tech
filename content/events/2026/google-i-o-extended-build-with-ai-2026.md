@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_b8XW63S
+  src: /img/events/783699138c23.png
   credit: https://gdg.community.dev/events/details/google-gdg-uberlandia-presents-google-io-extended-build-with-ai-2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_b8XW63S
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-uberlandia-presents-google-io-extended-build-with-ai-2026/

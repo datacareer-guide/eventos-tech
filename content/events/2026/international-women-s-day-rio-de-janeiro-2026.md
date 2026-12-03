@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/evento-285216-banner_V9GyIik.jpeg
+  src: /img/events/8301ddb8c24a.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-rio-de-janeiro-presents-international-womens-day-rio-de-janeiro-1/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/evento-285216-banner_V9GyIik.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-rio-de-janeiro-presents-international-womens-day-rio-de-janeiro-1/

@@ -22,9 +22,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://images.sympla.com.br/6b0498a6c33ec-lg.jpg
+  src: /img/events/97ee4e4f78f7.jpg
   alt: Capa de InovaHack Rio 2026 · Hackathon de Inovação Inclusiva em Niterói
   credit: https://www.sympla.com.br/evento/inovahack-rio-2026-hackathon-de-inovacao-inclusiva-em-niteroi/3636300
+  origin: https://images.sympla.com.br/6b0498a6c33ec-lg.jpg
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/rio-de-janeiro-rj/tecnologia?page=1&sort=date

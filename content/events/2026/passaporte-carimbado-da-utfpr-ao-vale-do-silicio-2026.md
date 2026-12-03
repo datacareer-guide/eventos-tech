@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_JgBR1FR
+  src: /img/events/d06c76a1f49f.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-passo-fundo-presents-passaporte-carimbado-da-utfpr-ao-vale-do-silicio/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/blob_JgBR1FR
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-passo-fundo-presents-passaporte-carimbado-da-utfpr-ao-vale-do-silicio/

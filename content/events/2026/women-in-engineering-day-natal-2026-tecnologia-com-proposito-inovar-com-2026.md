@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_Wl1gE8r
+  src: /img/events/f70cd784377a.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-natal-presents-women-in-engineering-day-natal-2026-tecnologia-com-proposito-inovar-com-responsabilidade-inspirar-globalmente-liderar-com-integridade/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_Wl1gE8r
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-natal-presents-women-in-engineering-day-natal-2026-tecnologia-com-proposito-inovar-com-responsabilidade-inspirar-globalmente-liderar-com-integridade/

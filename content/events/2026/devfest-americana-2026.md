@@ -28,8 +28,9 @@ categories:
   - mobile
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/testeira-bevy-devfest2026_tvbyHnJ.png
+  src: /img/events/e296e7ab3280.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-americana-presents-devfest-americana-2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/testeira-bevy-devfest2026_tvbyHnJ.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-americana-presents-devfest-americana-2026/

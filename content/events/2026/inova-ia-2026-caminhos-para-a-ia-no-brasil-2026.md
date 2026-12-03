@@ -22,9 +22,10 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://images.sympla.com.br/6af32923979d0-lg.png
+  src: /img/events/64ee12cb4fdd.png
   alt: Capa de INOVA IA 2026 - Caminhos para a IA no Brasil
   credit: https://www.sympla.com.br/evento/inova-ia-2026-caminhos-para-a-ia-no-brasil/3649115
+  origin: https://images.sympla.com.br/6af32923979d0-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/rio-de-janeiro-rj/tecnologia?page=1&sort=date

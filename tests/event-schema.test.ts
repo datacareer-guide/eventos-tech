@@ -139,7 +139,9 @@ describe('content/events/2025 fixtures', () => {
 
   it('keeps a verified banner on one fixture and a null image on another', () => {
     const florianopolis = frontmatter(join(eventsDir, 'tdc_florianopolis.md'))
-    expect(florianopolis.image?.src).toMatch(/^https:\/\/cdn\.thedevconf\.com\.br\/.+\.jpg$/)
+    // The banner is mirrored into the repo now, with the organiser URL kept.
+    expect(florianopolis.image?.src).toMatch(/^\/img\/events\/[a-f0-9]+\.(jpg|png|webp)$/)
+    expect(florianopolis.image?.origin).toMatch(/^https:\/\/cdn\.thedevconf\.com\.br\/.+\.jpg$/)
     expect(florianopolis.categories).toEqual(['ai', 'data'])
 
     // Python Brasil publishes a white wordmark on transparency, unusable on a
@@ -235,6 +237,20 @@ describe('eventFrontmatterStrictSchema edge cases', () => {
       status: 'tbd',
       image: { src: '/img/evento.png', alt: 'Cartaz' },
     })).toEqual([])
+  })
+
+  it('keeps the remote URL of a mirrored banner in image.origin', () => {
+    const source = 'https://res.cloudinary.com/demo/image/upload/v1/banner.png'
+    expect(strictErrors({
+      ...base,
+      status: 'tbd',
+      image: { src: '/img/events/0123456789ab.png', origin: source },
+    })).toEqual([])
+    expect(strictErrors({
+      ...base,
+      status: 'tbd',
+      image: { src: '/img/events/0123456789ab.png', origin: 'TBD' },
+    })).not.toEqual([])
   })
 
   it('rejects an unknown category', () => {

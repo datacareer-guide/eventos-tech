@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/exec-3a222873-fe22-411f-8632-439796689ea6_RnRsi8K.png
+  src: /img/events/94a95eabd54e.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-campinas-presents-devfest-campinas-2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/exec-3a222873-fe22-411f-8632-439796689ea6_RnRsi8K.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-campinas-presents-devfest-campinas-2026/

@@ -22,9 +22,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://images.sympla.com.br/6abc199bc822a-lg.jpg
+  src: /img/events/9c4b82085908.jpg
   alt: Capa de DevFest Santos 2026
   credit: https://www.sympla.com.br/evento/devfest-santos-2026/3599768
+  origin: https://images.sympla.com.br/6abc199bc822a-lg.jpg
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=1&sort=date

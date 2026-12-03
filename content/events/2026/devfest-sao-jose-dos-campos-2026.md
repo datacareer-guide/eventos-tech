@@ -22,9 +22,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://images.sympla.com.br/6a6bf58653d05-lg.png
+  src: /img/events/388246667f28.png
   alt: Capa de DevFest São José dos Campos 2026
   credit: https://www.sympla.com.br/evento/devfest-sao-jose-dos-campos-2026/3523450
+  origin: https://images.sympla.com.br/6a6bf58653d05-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=1&sort=date

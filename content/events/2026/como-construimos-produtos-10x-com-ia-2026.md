@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/GDG%2520%25282560%2520x%2520650%2520px%2529%2520%25281%2529_yaKXeLf.jpg
+  src: /img/events/8d00ed5eb5cd.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-curitiba-presents-como-construimos-produtos-10x-com-ia/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/GDG%2520%25282560%2520x%2520650%2520px%2529%2520%25281%2529_yaKXeLf.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-curitiba-presents-como-construimos-produtos-10x-com-ia/

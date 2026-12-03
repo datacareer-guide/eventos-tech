@@ -21,9 +21,10 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://guild.host/i/e2698a41-e138-4741-a3fe-247ecd189de1/webp
+  src: /img/events/a6d1d15ded06.webp
   alt: Card de Aplicação de Técnicas de IA para Testes Unitários em Clojure - Raíssa Barreira
   credit: https://guild.host/events/aplicao-de-tcnicas-de-308109054
+  origin: https://guild.host/i/e2698a41-e138-4741-a3fe-247ecd189de1/webp
 sources:
   - provider: Clojure BR
     url: https://guild.host/events/aplicao-de-tcnicas-de-308109054

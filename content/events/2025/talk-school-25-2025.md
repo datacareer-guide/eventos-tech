@@ -25,8 +25,9 @@ categories:
   - ux
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/TalkaSchool%2520Bevy%2520head_sJDUARA.png
+  src: /img/events/8cdeedb91c2e.png
   credit: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-talkschool25-2025-06-14/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/TalkaSchool%2520Bevy%2520head_sJDUARA.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-talkschool25-2025-06-14/

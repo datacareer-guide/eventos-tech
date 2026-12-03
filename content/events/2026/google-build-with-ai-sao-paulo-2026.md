@@ -21,9 +21,10 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://services.google.com/fh/files/events/bwai26_logo_lockup_stacked_gcl26.jpg
+  src: /img/events/751b95de4c84.jpg
   alt: Build with AI - Google Cloud Labs 26
   credit: https://rsvp.withgoogle.com/events/bwai-sao
+  origin: https://services.google.com/fh/files/events/bwai26_logo_lockup_stacked_gcl26.jpg
 sources:
   - provider: rsvp.withgoogle.com
     url: https://rsvp.withgoogle.com/events/bwai-sao

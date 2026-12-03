@@ -25,8 +25,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/C%25C3%25B3pia%2520de%2520BwAI26-GDG%2520Event%2520Platform%2520Banner%2520-%2520Background%2520Image%2520-%25202560x650_OUsGag5.png
+  src: /img/events/c36d6ab0b636.png
   credit: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-build-with-ai-colab/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/C%25C3%25B3pia%2520de%2520BwAI26-GDG%2520Event%2520Platform%2520Banner%2520-%2520Background%2520Image%2520-%25202560x650_OUsGag5.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-build-with-ai-colab/

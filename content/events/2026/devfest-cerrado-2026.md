@@ -29,8 +29,9 @@ categories:
   - ux
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_C8POE5u
+  src: /img/events/12b8310af02b.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-goiania-presents-devfest-cerrado-2026/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_C8POE5u
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-goiania-presents-devfest-cerrado-2026/

@@ -22,9 +22,10 @@ c4p: null
 categories:
   - python
 image:
-  src: https://images.sympla.com.br/6b04cdaab06ed-lg.jpg
+  src: /img/events/2fdd37e0b30e.jpg
   alt: "Capa de PyLadies São Paulo apresenta: Wokshop: Automatizando tarefas com Python"
   credit: https://www.sympla.com.br/evento/pyladies-sao-paulo-apresenta-wokshop-automatizando-tarefas-com-python/3664530
+  origin: https://images.sympla.com.br/6b04cdaab06ed-lg.jpg
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/sao-paulo-sp/tecnologia?page=1&sort=date

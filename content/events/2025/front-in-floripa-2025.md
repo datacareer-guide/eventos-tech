@@ -24,9 +24,10 @@ c4p: null
 categories:
   - frontend
 image:
-  src: https://frontin.floripa.br/social.png
+  src: /img/events/bb878969fbe2.png
   alt: Front in Floripa 2025
   credit: https://2025.frontin.floripa.br/
+  origin: https://frontin.floripa.br/social.png
 sources:
   - provider: frontin.floripa.br
     url: https://2025.frontin.floripa.br/

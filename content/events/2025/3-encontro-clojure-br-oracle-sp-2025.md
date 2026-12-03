@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://guild.host/i/fad04c63-e361-40f9-978b-b82c4013ce8c/webp
+  src: /img/events/9e67d01f85eb.webp
   alt: "Card de #3 Encontro Clojure BR - Oracle/SP"
   credit: https://guild.host/events/3-encontro-clojure-br-310150786
+  origin: https://guild.host/i/fad04c63-e361-40f9-978b-b82c4013ce8c/webp
 sources:
   - provider: Clojure BR
     url: https://guild.host/events/3-encontro-clojure-br-310150786

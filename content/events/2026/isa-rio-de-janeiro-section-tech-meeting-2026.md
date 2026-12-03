@@ -22,9 +22,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://images.sympla.com.br/6af5dad3c40e8-lg.png
+  src: /img/events/7ee426ae2b71.png
   alt: Capa de ISA Rio de Janeiro Section Tech Meeting 2026
   credit: https://www.sympla.com.br/evento/isa-rio-de-janeiro-section-tech-meeting-2026/3653294
+  origin: https://images.sympla.com.br/6af5dad3c40e8-lg.png
 sources:
   - provider: sympla.com.br
     url: https://www.sympla.com.br/eventos/rio-de-janeiro-rj/tecnologia?page=1&sort=date

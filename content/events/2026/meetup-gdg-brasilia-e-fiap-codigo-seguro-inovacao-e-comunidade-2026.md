@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_X5CZ72m
+  src: /img/events/132c0fb41ae2.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-brasilia-presents-meetup-gdg-brasilia-e-fiap-codigo-seguro-inovacao-e-comunidade/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_X5CZ72m
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-brasilia-presents-meetup-gdg-brasilia-e-fiap-codigo-seguro-inovacao-e-comunidade/

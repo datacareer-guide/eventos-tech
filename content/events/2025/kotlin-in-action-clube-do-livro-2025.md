@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://guild.host/i/34f7c823-7741-402c-ad55-3af8f15b9387/webp
+  src: /img/events/969dd5f56ef7.webp
   alt: Card de Kotlin in Action - Clube do Livro
   credit: https://guild.host/events/kotlin-in-action-clube-ljtfqtyhcjbhc
+  origin: https://guild.host/i/34f7c823-7741-402c-ad55-3af8f15b9387/webp
 sources:
   - provider: Devs JavaGirl
     url: https://guild.host/events/kotlin-in-action-clube-ljtfqtyhcjbhc

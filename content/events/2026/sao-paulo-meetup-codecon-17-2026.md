@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/dmslsrxjq/image/upload/v1795460641/codecon-events/events/v4dhydde8jzll0inyltu.jpg
+  src: /img/events/9b39e4da1bbc.jpg
   alt: "Banner do São Paulo - Meetup Codecon - #17"
   credit: https://eventos.codecon.dev/eventos/sao-paulo-meetup-codecon-17
+  origin: https://res.cloudinary.com/dmslsrxjq/image/upload/v1795460641/codecon-events/events/v4dhydde8jzll0inyltu.jpg
 sources:
   - provider: eventos.codecon.dev
     url: https://eventos.codecon.dev/eventos/sao-paulo-meetup-codecon-17

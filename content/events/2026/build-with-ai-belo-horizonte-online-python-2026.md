@@ -27,8 +27,9 @@ categories:
   - ai
   - python
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_oCx2jXp
+  src: /img/events/65e4550e3fdb.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-build-with-ai-belo-horizonte-online-python/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_oCx2jXp
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-build-with-ai-belo-horizonte-online-python/

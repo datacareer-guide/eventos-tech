@@ -21,9 +21,10 @@ c4p: null
 categories:
   - frontend
 image:
-  src: https://guild.host/i/54379e70-6f56-4660-96b7-125b9ba0277a/webp
+  src: /img/events/9cbdce1541b3.webp
   alt: "Card de #ReactGO08​ - Empreendedorismo e Desenvolvimento com GraphQL"
   credit: https://guild.host/events/reactgo08-empreendedorismo-301132836
+  origin: https://guild.host/i/54379e70-6f56-4660-96b7-125b9ba0277a/webp
 sources:
   - provider: React Goiânia
     url: https://guild.host/events/reactgo08-empreendedorismo-301132836

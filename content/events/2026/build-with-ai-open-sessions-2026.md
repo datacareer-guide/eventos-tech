@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Gemini_Generated_Image_43h30943h30943h3_ogYim7V.png
+  src: /img/events/b44af916db87.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-nova-lima-presents-build-with-ai-open-sessions/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/Gemini_Generated_Image_43h30943h30943h3_ogYim7V.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-nova-lima-presents-build-with-ai-open-sessions/

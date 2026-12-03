@@ -25,8 +25,9 @@ c4p: null
 categories:
   - architecture
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%25204%2520de%2520set.%2520de%25202026%252C%252009_13_25_UDf3pjG.png
+  src: /img/events/7c86712df2a3.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-next-level-java-edition/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/ChatGPT%2520Image%25204%2520de%2520set.%2520de%25202026%252C%252009_13_25_UDf3pjG.png
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-cloud-sao-paulo-presents-next-level-java-edition/

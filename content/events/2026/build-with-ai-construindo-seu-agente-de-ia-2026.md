@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_mN8Ny7d
+  src: /img/events/73c01f63dcfe.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-lauro-de-freitas-presents-build-with-ai-construindo-seu-agente-de-ia/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_mN8Ny7d
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-lauro-de-freitas-presents-build-with-ai-construindo-seu-agente-de-ia/

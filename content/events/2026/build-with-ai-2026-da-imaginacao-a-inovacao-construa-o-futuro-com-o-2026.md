@@ -28,8 +28,9 @@ categories:
   - mobile
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_S4oTyOR
+  src: /img/events/e27c574af69c.png
   credit: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-build-with-ai-2026-da-imaginacao-a-inovacao-construa-o-futuro-com-o-gemini/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_S4oTyOR
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-build-with-ai-2026-da-imaginacao-a-inovacao-construa-o-futuro-com-o-gemini/

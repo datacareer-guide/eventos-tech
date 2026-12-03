@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_EviruhE
+  src: /img/events/294a7406ae19.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-curitiba-presents-onde-mulheres-desenvolvedoras-crescem-se-conectam-e-florescem/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_EviruhE
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-curitiba-presents-onde-mulheres-desenvolvedoras-crescem-se-conectam-e-florescem/

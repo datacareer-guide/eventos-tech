@@ -29,8 +29,9 @@ categories:
   - ux
   - web
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_8lG1yQo
+  src: /img/events/c3a3fb307c79.png
   credit: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-google-bwai-agreste26-beyond-the-frontiers-of-ai/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_8lG1yQo
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-arapiraca-presents-google-bwai-agreste26-beyond-the-frontiers-of-ai/

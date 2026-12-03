@@ -26,8 +26,9 @@ c4p: null
 categories:
   - community
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/forums/events/blob_ODSqlxv
+  src: /img/events/04ddb8683406.png
   credit: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-international-womens-day-belo-horizonte-2/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/events/forums/events/blob_ODSqlxv
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-belo-horizonte-presents-international-womens-day-belo-horizonte-2/

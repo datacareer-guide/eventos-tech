@@ -875,3 +875,15 @@ describe('parseArgs: --since', () => {
     expect(parseArgs(['--since'])).toEqual({ error: '--since expects YYYY-MM-DD' })
   })
 })
+
+describe('renderEventFile: fields a rewrite must not drop', () => {
+  it('keeps submitter, which the schema allows and the writer used to lose', () => {
+    const frontmatter = eventFrontmatterStrictSchema.parse({
+      ...buildFrontmatterInput(candidate(), { slug: 'devopsdays-recife-2026', verifiedAt: '2026-12-02' }),
+      submitter: { github: 'curadoria', name: 'Curadoria' },
+    })
+
+    const parsed = parseMarkdownFrontmatter(renderEventFile(frontmatter, 'Corpo.'))
+    expect(parsed?.data.submitter).toEqual({ github: 'curadoria', name: 'Curadoria' })
+  })
+})

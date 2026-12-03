@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_DQAbLoq
+  src: /img/events/f9ae01b2e82a.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-barueri-presents-reagendado-iniciando-com-ia-bate-papo-tecnologico/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_DQAbLoq
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-barueri-presents-reagendado-iniciando-com-ia-bate-papo-tecnologico/

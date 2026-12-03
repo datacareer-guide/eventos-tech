@@ -26,8 +26,9 @@ categories:
   - ai
   - data
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/1772900548493_rGRePVN.jpg
+  src: /img/events/b348683cf006.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-esquenta-iwd-sjc-evento-online-exclusivo-para-mulheres/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/1772900548493_rGRePVN.jpg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-sao-jose-dos-campos-presents-esquenta-iwd-sjc-evento-online-exclusivo-para-mulheres/

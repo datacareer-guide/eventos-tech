@@ -27,8 +27,9 @@ categories:
   - frontend
   - mobile
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-06-24%2520at%252017.54.26_UHP9UQe.jpeg
+  src: /img/events/d398c6e0b767.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-americana-presents-google-io-extended-2026-build-with-ai/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/WhatsApp%2520Image%25202026-06-24%2520at%252017.54.26_UHP9UQe.jpeg
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-americana-presents-google-io-extended-2026-build-with-ai/

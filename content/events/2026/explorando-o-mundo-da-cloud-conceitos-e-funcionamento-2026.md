@@ -26,8 +26,9 @@ c4p: null
 categories:
   - ai
 image:
-  src: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_MsZ6PSs
+  src: /img/events/07bebd95c19c.jpg
   credit: https://gdg.community.dev/events/details/google-gdg-barueri-presents-explorando-o-mundo-da-cloud-conceitos-e-funcionamento/
+  origin: https://res.cloudinary.com/startup-grind/image/upload/c_fill,dpr_2,f_auto,g_center,q_auto:good/v1/gcs/platform-data-goog/event_banners/blob_MsZ6PSs
 sources:
   - provider: gdg.community.dev
     url: https://gdg.community.dev/events/details/google-gdg-barueri-presents-explorando-o-mundo-da-cloud-conceitos-e-funcionamento/

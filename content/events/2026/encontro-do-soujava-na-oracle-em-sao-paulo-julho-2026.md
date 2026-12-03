@@ -23,9 +23,10 @@ categories:
   - security
   - architecture
 image:
-  src: https://guild.host/i/4dc147af-3b3c-450d-8c79-5b797ead4bd6/jpeg
+  src: /img/events/e45babc17925.jpg
   alt: Card de Encontro do SouJava na Oracle em São Paulo - Julho/2026
   credit: https://guild.host/events/encontro-do-soujava-6b5726
+  origin: https://guild.host/i/4dc147af-3b3c-450d-8c79-5b797ead4bd6/jpeg
 sources:
   - provider: SouJava
     url: https://guild.host/events/encontro-do-soujava-6b5726
