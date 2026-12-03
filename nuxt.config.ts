@@ -1,6 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
+import { citySlug } from './shared/city-slug'
+import { normalizeCategory } from './shared/taxonomy'
 
 /**
  * Every event page and every year hub, read from the content directory.
@@ -32,8 +34,50 @@ function readContentRoutes(): string[] {
 
 /** Frontmatter only: an event without a start date has no calendar file. */
 function isDated(file: string): boolean {
-  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? ''
-  return /^startDate:[ \t]*["']?\d{4}-\d{2}-\d{2}/m.test(frontmatter)
+  return /^startDate:[ \t]*["']?\d{4}-\d{2}-\d{2}/m.test(frontmatterOf(file))
+}
+
+/** The YAML block between the opening and closing `---`, without the fences. */
+function frontmatterOf(file: string): string {
+  return /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? ''
+}
+
+/**
+ * The filtered feeds: one `.ics` per city and one per canonical category.
+ *
+ * Derived from the archive rather than from `crawlLinks`: the crawler does not
+ * follow `.ics` links, and a category nobody wrote an event in should not
+ * produce a dead URL. `BRASÍLIA`, `Brasília` and `Brasilia` collapse onto one
+ * city slug, so the list matches what the feed route serves.
+ */
+function readFeedRoutes(): string[] {
+  const root = resolve(__dirname, 'content/events')
+  if (!existsSync(root)) return []
+
+  const cities = new Set<string>()
+  const categories = new Set<string>()
+
+  for (const year of readdirSync(root).filter(entry => /^\d{4}$/.test(entry))) {
+    for (const file of readdirSync(resolve(root, year))) {
+      if (!file.endsWith('.md')) continue
+      const frontmatter = frontmatterOf(resolve(root, year, file))
+
+      const city = /^city:[ \t]*["']?([^"'\r\n]+?)["']?[ \t]*$/m.exec(frontmatter)?.[1]
+      const slug = citySlug(city)
+      if (slug) cities.add(slug)
+
+      const block = /^categories:[ \t]*\r?\n((?:[ \t]+-[^\r\n]*(?:\r?\n|$))+)/m.exec(frontmatter)?.[1] ?? ''
+      for (const item of block.matchAll(/^[ \t]+-[ \t]*["']?(.+?)["']?[ \t]*$/gm)) {
+        const canonical = normalizeCategory(item[1] ?? '')
+        if (canonical) categories.add(canonical)
+      }
+    }
+  }
+
+  return [
+    ...[...cities].sort().map(city => `/ics/cidade/${city}.ics`),
+    ...[...categories].sort().map(category => `/ics/tema/${category}.ics`),
+  ]
 }
 
 const SITE_URL = 'https://palco.dev.br'
@@ -125,6 +169,7 @@ export default defineNuxtConfig({
         '/calendario',
         '/sem-data',
         ...readContentRoutes(),
+        ...readFeedRoutes(),
         '/sitemap.xml',
         '/calendar.ics',
         '/rss.xml',

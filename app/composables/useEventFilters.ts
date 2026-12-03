@@ -15,11 +15,13 @@ export const EVENT_VIEW_MODES = ['grid', 'list'] as const
 export type EventViewMode = (typeof EVENT_VIEW_MODES)[number]
 
 const DEFAULT_VIEW_MODE: EventViewMode = 'grid'
-const FILTER_KEYS = ['q', 'cat', 'format', 'cfp', 'free', 'view'] as const
+const FILTER_KEYS = ['q', 'cat', 'cidade', 'format', 'cfp', 'free', 'view'] as const
 
 interface FilterValues {
   query: string
   category: string
+  /** City slug, so the URL (and the feed behind it) is addressable. */
+  city: string
   format: EventFilterFormat | ''
   onlyCfp: boolean
   onlyFree: boolean
@@ -49,6 +51,7 @@ function readValues(source: LocationQuery): FilterValues {
   return {
     query: readString(source.q),
     category: readString(source.cat),
+    city: readString(source.cidade),
     format: readFormat(source.format),
     onlyCfp: readString(source.cfp) === '1',
     onlyFree: readString(source.free) === '1',
@@ -63,6 +66,7 @@ function toQuery(values: FilterValues): LocationQuery {
   const term = values.query.trim()
   if (term) next.q = term
   if (values.category) next.cat = values.category
+  if (values.city) next.cidade = values.city
   if (values.format) next.format = values.format
   if (values.onlyCfp) next.cfp = '1'
   if (values.onlyFree) next.free = '1'
@@ -85,6 +89,7 @@ export function useEventFilters() {
 
   const query = ref(initial.query)
   const category = ref(initial.category)
+  const city = ref(initial.city)
   const format = ref<EventFilterFormat | ''>(initial.format)
   const onlyCfp = ref(initial.onlyCfp)
   const onlyFree = ref(initial.onlyFree)
@@ -94,6 +99,7 @@ export function useEventFilters() {
     return {
       query: query.value.trim(),
       category: category.value,
+      city: city.value,
       format: format.value,
       onlyCfp: onlyCfp.value,
       onlyFree: onlyFree.value,
@@ -114,7 +120,7 @@ export function useEventFilters() {
     return serialize(toQuery(readValues(route.query))) === serialize(toQuery(values))
   }
 
-  watch([query, category, format, onlyCfp, onlyFree, viewMode], () => {
+  watch([query, category, city, format, onlyCfp, onlyFree, viewMode], () => {
     const values = currentValues()
     if (urlMatches(values)) return
     void router.replace({ query: toQuery(values) })
@@ -126,6 +132,7 @@ export function useEventFilters() {
     const values = readValues(next)
     if (values.query !== query.value) query.value = values.query
     if (values.category !== category.value) category.value = values.category
+    if (values.city !== city.value) city.value = values.city
     if (values.format !== format.value) format.value = values.format
     if (values.onlyCfp !== onlyCfp.value) onlyCfp.value = values.onlyCfp
     if (values.onlyFree !== onlyFree.value) onlyFree.value = values.onlyFree
@@ -135,11 +142,12 @@ export function useEventFilters() {
   function reset(): void {
     query.value = ''
     category.value = ''
+    city.value = ''
     format.value = ''
     onlyCfp.value = false
     onlyFree.value = false
     viewMode.value = DEFAULT_VIEW_MODE
   }
 
-  return { query, category, format, onlyCfp, onlyFree, viewMode, reset }
+  return { query, category, city, format, onlyCfp, onlyFree, viewMode, reset }
 }

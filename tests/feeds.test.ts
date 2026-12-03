@@ -116,3 +116,74 @@ describe('calendar.ics: a multi-day event keeps its last day', () => {
     expect(ics).toContain('DTEND;VALUE=DATE:20270101')
   })
 })
+
+describe('calendar.ics: per-VEVENT DTSTAMP, SEQUENCE and STATUS', () => {
+  /** `20261202T120000Z` back to an instant, to prove the stamp is readable. */
+  function parseStamp(value: string): number {
+    const iso = value.replace(
+      /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$/,
+      '$1-$2-$3T$4:$5:$6Z',
+    )
+    return Date.parse(iso)
+  }
+
+  it('stamps every VEVENT with the build clock in UTC compact form', () => {
+    const ics = renderCalendar([allDay, timed], { siteUrl: SITE, now: NOW })
+    const stamps = ics.split('\r\n').filter(line => line.startsWith('DTSTAMP:'))
+
+    // One per VEVENT: Outlook rejects or never refreshes an event without it.
+    expect(stamps).toHaveLength(2)
+    for (const line of stamps) {
+      expect(line).toBe('DTSTAMP:20261202T120000Z')
+      expect(parseStamp(line.slice('DTSTAMP:'.length))).toBe(NOW.getTime())
+    }
+  })
+
+  it('writes an integer SEQUENCE per VEVENT', () => {
+    const ics = renderCalendar([allDay], { siteUrl: SITE, now: NOW })
+    const lines = ics.split('\r\n').filter(line => line.startsWith('SEQUENCE:'))
+
+    expect(lines).toHaveLength(1)
+    const value = Number(lines[0]!.slice('SEQUENCE:'.length))
+    expect(Number.isInteger(value)).toBe(true)
+    expect(value).toBeGreaterThanOrEqual(1)
+  })
+
+  it('raises SEQUENCE when the file was updated later', () => {
+    const older = renderCalendar([allDay], {
+      siteUrl: SITE,
+      now: NOW,
+      dates: { [allDay.path]: { addedAt: '2026-11-01', updatedAt: '2026-12-02' } },
+    })
+    const newer = renderCalendar([allDay], {
+      siteUrl: SITE,
+      now: NOW,
+      dates: { [allDay.path]: { addedAt: '2026-11-01', updatedAt: '2026-12-03' } },
+    })
+
+    function sequenceOf(ics: string): number {
+      const line = ics.split('\r\n').find(entry => entry.startsWith('SEQUENCE:'))
+      return Number(line?.slice('SEQUENCE:'.length))
+    }
+
+    expect(sequenceOf(older)).toBe(336)
+    expect(sequenceOf(newer)).toBe(337)
+    expect(sequenceOf(newer)).toBeGreaterThan(sequenceOf(older))
+  })
+
+  it('marks a cancelled event instead of dropping it', () => {
+    const ics = renderCalendar([{ ...allDay, status: 'cancelled' }], { siteUrl: SITE, now: NOW })
+    expect(ics).toContain('STATUS:CANCELLED')
+    expect(ics).toContain(`UID:${allDay.path}@eventos.cadumagalhaes.dev`)
+  })
+
+  it('keeps a postponed event CONFIRMED with the archive dates', () => {
+    const ics = renderCalendar([{ ...allDay, status: 'postponed', startDate: '2027-01-20', endDate: '2027-01-20' }], {
+      siteUrl: SITE,
+      now: NOW,
+    })
+    expect(ics).toContain('STATUS:CONFIRMED')
+    expect(ics).toContain('DTSTART;VALUE=DATE:20270120')
+    expect(ics).not.toContain('STATUS:CANCELLED')
+  })
+})

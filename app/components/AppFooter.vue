@@ -34,7 +34,7 @@
               href="/calendar.ics"
               class="inline-flex min-h-6 items-center rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
-              Calendário
+              Assinar a agenda (.ics)
             </a>
           </li>
           <li>

@@ -71,6 +71,21 @@
         </label>
 
         <label class="flex flex-col gap-1">
+          <span class="font-body text-sm font-semibold text-ink">Cidade</span>
+          <select
+            v-model="city"
+            class="min-h-10 rounded-[2px] border border-border-strong bg-surface px-3 py-2 font-body text-base text-ink"
+          >
+            <option value="">
+              Todas as cidades
+            </option>
+            <option v-for="option in cityOptions" :key="option.slug" :value="option.slug">
+              {{ option.label }}
+            </option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
           <span class="font-body text-sm font-semibold text-ink">Formato</span>
           <select
             v-model="format"
@@ -113,6 +128,20 @@
           Gratuito
         </button>
       </div>
+
+      <!-- One static feed per city and per category: offered only when the
+           current filter is exactly one of them, so the link always matches a
+           file that exists. -->
+      <p v-if="subscribeFeed" class="font-body text-sm text-ink-muted">
+        <a
+          :href="subscribeFeed.href"
+          class="inline-flex min-h-6 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline"
+        >
+          <BrandIcon name="calendar" :size="16" />
+          Assinar no calendário
+        </a>
+        <span> — {{ subscribeFeed.label }}</span>
+      </p>
 
     </div>
 
@@ -163,7 +192,8 @@ import {
 import type { TechEvent } from '~/types/event'
 import { useEventFilters } from '~/composables/useEventFilters'
 import { weekDays, weekStart } from '~/utils/calendar-grid'
-import { normalizeCategoryKey } from '#shared/taxonomy'
+import { citySlug } from '#shared/city-slug'
+import { getCategoryLabel, normalizeCategory, normalizeCategoryKey } from '#shared/taxonomy'
 import { isC4pActive } from '~/utils/event-time'
 
 const SITE_URL = 'https://palco.dev.br'
@@ -178,7 +208,7 @@ const VIEWS = [
 
 type View = typeof VIEWS[number]['value']
 
-const { query, category, format, onlyCfp, onlyFree } = useEventFilters()
+const { query, category, city, format, onlyCfp, onlyFree } = useEventFilters()
 
 /**
  * `useState` carries the build's clock into the payload, which a static site
@@ -221,11 +251,47 @@ const visibleEvents = computed(() => {
       const matches = (event.categories ?? []).some(value => normalizeCategoryKey(value) === category.value)
       if (!matches) return false
     }
+    if (city.value && citySlug(event.city) !== city.value) return false
     if (format.value && event.format !== format.value) return false
     if (onlyCfp.value && !isC4pActive(event.c4p, now.value)) return false
     if (onlyFree.value && !(event.isFree === true || event.price?.from === 0)) return false
     return true
   })
+})
+
+/** Every city present in the archive, by slug, with one display spelling. */
+const cityOptions = computed(() => {
+  const bySlug = new Map<string, string>()
+  for (const event of events.value ?? []) {
+    if (!event.startDate) continue
+    const slug = citySlug(event.city)
+    if (!slug || bySlug.has(slug)) continue
+    bySlug.set(slug, String(event.city).trim())
+  }
+  return [...bySlug].map(([slug, label]) => ({ slug, label }))
+    .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
+})
+
+/**
+ * The feed matching the current filter, or nothing.
+ *
+ * Only a single city or a single category maps onto a published `.ics`; with no
+ * filter, or with both at once, there is no file to point at and a link would
+ * promise something that does not exist.
+ */
+const subscribeFeed = computed(() => {
+  const selected = [city.value, category.value].filter(Boolean)
+  if (selected.length !== 1) return null
+
+  if (city.value) {
+    const option = cityOptions.value.find(entry => entry.slug === city.value)
+    if (!option) return null
+    return { href: `/ics/cidade/${option.slug}.ics`, label: option.label }
+  }
+
+  const canonical = normalizeCategory(category.value)
+  if (!canonical) return null
+  return { href: `/ics/tema/${canonical}.ics`, label: getCategoryLabel(canonical) }
 })
 
 /** Every day an event occupies, so a multi-day event shows on each of them. */
