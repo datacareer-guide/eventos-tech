@@ -4,8 +4,8 @@
  * A photo banner should fill the slot, but a wordmark or a portrait logo loses
  * its text when cropped, and event art is full of wide title strips. The ratio
  * is read from the decoded image, so the rule needs no extra field in the
- * content schema: moderate banners (2.4:1 up to 4.5:1) and portrait logos (1:1
- * and below) are letterboxed, everything else is cropped to fill. Past 4.5:1,
+ * content schema: moderate banners (2.4:1 and up) and portrait logos (1:1 and
+ * below) are letterboxed, everything else is cropped to fill. Past 4.5:1,
  * letterboxing a LinkedIn strip would leave a sliver on a 2:1 slot, so that
  * case keeps the crop and the card shows the centre of the artwork.
  *
@@ -28,7 +28,9 @@ export function useImageFit() {
 
   const letterboxed = computed(() => {
     const r = ratio.value
-    return r > 0 && ((r >= 2.4 && r <= 4.5) || r <= 1)
+    // The approved direction contains anything that is not a normal banner:
+    // a very wide strip of type is a logo, and cropping cuts letters off.
+    return r > 0 && (r >= 2.4 || r <= 1)
   })
 
   return {

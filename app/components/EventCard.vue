@@ -60,6 +60,10 @@
         {{ note }}
       </p>
 
+      <p v-if="statusNote" class="font-body text-sm font-semibold text-accent">
+        {{ statusNote }}
+      </p>
+
       <span class="mt-auto inline-flex items-center gap-1 font-body text-sm font-semibold text-accent">
         Ver evento
         <ArrowRightIcon class="size-4 shrink-0" aria-hidden="true" />
@@ -98,6 +102,18 @@ const props = defineProps<{
 }>()
 
 const imageFailed = ref(false)
+
+/**
+ * A cancelled or postponed event must not look like a normal one in the grid.
+ * The card carries no badge slot by design, so the state is a line of text, not
+ * a chip: `Cancelado` or `Adiado`, in accent, above the summary.
+ */
+const statusNote = computed(() => {
+  const status = props.event.status
+  if (status === 'cancelled') return 'Cancelado'
+  if (status === 'postponed') return 'Adiado'
+  return null
+})
 const { imgEl, onImageLoad, letterboxed, fitClass } = useImageFit()
 
 // A remote banner that already failed before hydration never fires @error, so

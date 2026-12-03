@@ -98,7 +98,7 @@ function isDateOnly(value?: string | null): boolean {
 }
 
 /**
- * True when the event has no calendar slot at all (ADR 003: "Anunciados").
+ * True when the event has no calendar slot at all (ADR 003: sem data confirmada).
  *
  * `status: tbd` is not this: a dated event whose organiser page we could not
  * read belongs in the agenda with its date, and pushing it to the announced
@@ -301,7 +301,7 @@ export function sanitizeExternalUrl(value?: string | null): string | null {
 
 /**
  * Listing order: what is happening or about to happen, then what has no date
- * yet (ADR 003 "Anunciados"), then the archive newest first.
+ * yet (ADR 003: sem data confirmada), then the archive newest first.
  */
 export function sortEventsForListing<T extends EventTiming>(
   events: readonly T[],

@@ -46,7 +46,7 @@ Contrast: ≥ 4.5:1 for body text, ≥ 3:1 for large text and UI boundaries, mea
 
 ## 2. Component decisions
 
-- **Status badge** — one component, one shape, one size. Icon + text label, never colour alone. Badge vocabulary is fixed: `Gratuito`, `CFP aberto`, `Ingressos à venda`, `Anunciado`, `Adiado`, `Cancelado`, `Evento passado`.
+- **Status badge** — one component, one shape, one size. Icon + text label, never colour alone. Vocabulary is fixed: `Gratuito`, `CFP aberto`, `Ingressos à venda`, `Adiado`, `Cancelado`, `Evento passado`. There is no `Anunciado` badge: an event with no confirmed date says `Com datas a confirmar` in the date line and nothing else. The event card carries no badge slot at all; the CFP is a tag on its own row, and the card's states live in the date and place lines.
 - **Card** — flat, editorial, not a floating panel: 1–1.5 px `--border` edge, radius 2–4 px concentric with inner padding (inner = outer − padding − border), zero heavy drop shadows. Hover changes border colour and accent, not elevation.
 - **List row** — dense single line: date block, title, city, status badge. Whole row is the link target; hover tint on `--surface-raised`.
 - **Event timeline** — sticky within the event page column, offset below the header, never overlapping content on narrow widths.

@@ -4,8 +4,8 @@ import { isEventTbd, type EventTiming } from '../app/utils/event-time'
 
 /**
  * The detail page's `datePending` decides whether the page prints
- * "Anunciado, com datas a confirmar", hides the ticket block and shows the
- * "Anunciado" badge. It used to treat `status: tbd` as "no date", which made a
+ * "Com datas a confirmar", hides the ticket block and shows the pending state.
+ * It used to treat `status: tbd` as "no date", which made a
  * dated conference (GTS 41 / GTER 55, 7–8 December 2026) look dateless while
  * the calendar placed it correctly. The page now delegates to `isEventTbd`, so
  * these cases pin the rule the page actually renders.
