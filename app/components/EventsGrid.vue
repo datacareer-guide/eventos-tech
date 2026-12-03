@@ -153,7 +153,7 @@ interface CollectionSection {
   groups: MonthGroup[]
 }
 
-const TBD_GROUP_LABEL = 'Data a definir'
+const TBD_GROUP_LABEL = 'Sem data confirmada'
 
 const props = withDefaults(
   defineProps<{
@@ -163,7 +163,7 @@ const props = withDefaults(
     retry?: () => void
     /** The archive lives on its own page on the home listing; year hubs keep it. */
     showArchive?: boolean
-    /** Events whose date is not confirmed live on /anunciados instead of the listing. */
+    /** Events whose date is not confirmed live on /sem-data instead of the listing. */
     hideTbd?: boolean
   }>(),
   {
@@ -272,7 +272,7 @@ const sections = computed<CollectionSection[]>(() => {
   if (archiveGroups.value.length && props.showArchive) {
     list.push({
       key: 'archive',
-      heading: 'Eventos por ano',
+      heading: 'Eventos passados',
       count: archiveEvents.value.length,
       groups: archiveGroups.value,
     })

@@ -119,7 +119,7 @@ export default defineNuxtConfig({
         '/sobre',
         '/arquivo',
         '/calendario',
-        '/anunciados',
+        '/sem-data',
         // PROTOTYPE (throwaway): the page only exists while the brand work is
         // uncommitted, so the route is prerendered only when the file is there.
         // Without this guard the static build fails on a route with no page.

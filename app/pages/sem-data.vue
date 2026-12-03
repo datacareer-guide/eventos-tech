@@ -88,13 +88,13 @@ useSeoMeta({
   ogSiteName: 'Eventos Tech',
   ogTitle: `${TITLE} · Eventos Tech`,
   ogDescription: DESCRIPTION,
-  ogUrl: `${SITE_URL}/anunciados`,
+  ogUrl: `${SITE_URL}/sem-data`,
   ogImage: `${SITE_URL}/img/og-default.png`,
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
 })
 
 useHead({
-  link: [{ rel: 'canonical', href: `${SITE_URL}/anunciados` }],
+  link: [{ rel: 'canonical', href: `${SITE_URL}/sem-data` }],
 })
 </script>

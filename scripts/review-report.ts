@@ -126,7 +126,7 @@ if (report.warnings.length > 0) {
 }
 
 if (dateless.length > 0) {
-  lines.push('## Sem data (ficam em `/anunciados`)', '')
+  lines.push('## Sem data (ficam em `/sem-data`)', '')
   for (const row of dateless) lines.push(`- ${row.name} — ${row.path}`)
   lines.push('')
 }

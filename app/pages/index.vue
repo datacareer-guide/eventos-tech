@@ -56,7 +56,7 @@
         </NuxtLink>
         <NuxtLink
           v-if="stats.announced"
-          to="/anunciados"
+          to="/sem-data"
           class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
         >
           {{ stats.announced }} por confirmar

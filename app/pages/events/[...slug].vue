@@ -416,7 +416,7 @@ const relativeLabel = computed(() => {
 })
 
 const dateLabel = computed(() => {
-  if (datePending.value) return 'Com datas a confirmar'
+  if (datePending.value) return 'Datas a confirmar'
   const event = page.value
   if (!event) return 'Data a definir'
   return formatDateRange(event.startDate, event.endDate, event.timezone ?? undefined)
