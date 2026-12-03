@@ -5,8 +5,8 @@
         Sobre o Eventos Tech
       </h1>
       <p class="font-body text-base text-ink-muted">
-        Uma agenda colaborativa de eventos de tecnologia no Brasil, curada pela
-        comunidade e versionada em pull request.
+        Uma agenda de eventos de tecnologia no Brasil, revisada em pull request pela
+        comunidade.
       </p>
     </header>
 
@@ -19,7 +19,7 @@
 <script setup lang="ts">
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
 const DESCRIPTION
-  = 'Como funciona o Eventos Tech: curadoria da comunidade, verificação de datas e ingressos, e como enviar ou atualizar um evento por formulário ou pull request.'
+  = 'Como o Eventos Tech é curado, como as datas e os ingressos são verificados, e como enviar ou corrigir um evento por formulário ou pull request.'
 
 const { data: page } = await useAsyncData('page:sobre', () =>
   queryCollection('pages').path('/sobre').first(),
@@ -40,7 +40,7 @@ useSeoMeta({
   ogTitle: 'Sobre o Eventos Tech',
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/sobre`,
-  ogImage: `${SITE_URL}/img/og-default.png`,
+  ogImage: `${SITE_URL}/og/home-light.png`,
   ogImageAlt: 'Eventos Tech, agenda de eventos de tecnologia no Brasil',
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
