@@ -120,8 +120,10 @@ export default defineNuxtConfig({
         '/arquivo',
         '/calendario',
         '/anunciados',
-        // PROTOTYPE (throwaway): remove before merge to main
-        '/prototype/brand',
+        // PROTOTYPE (throwaway): the page only exists while the brand work is
+        // uncommitted, so the route is prerendered only when the file is there.
+        // Without this guard the static build fails on a route with no page.
+        ...(existsSync('app/pages/prototype/brand.vue') ? ['/prototype/brand'] : []),
         ...readContentRoutes(),
         '/sitemap.xml',
         '/calendar.ics',
