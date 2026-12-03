@@ -49,9 +49,9 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   fonts: {
     families: [
+      // The brand direction uses IBM Plex Mono for body and metadata; the two
+      // families the prototypes explored are gone, so their woff2 stop shipping.
       { name: 'IBM Plex Mono', weights: [400, 500, 600, 700], styles: ['normal'], global: true },
-      { name: 'JetBrains Mono', weights: [400, 500, 600, 700], styles: ['normal'], global: true },
-      { name: 'Space Mono', weights: [400, 700], styles: ['normal'], global: true },
     ],
   },
   vite: {
@@ -92,7 +92,7 @@ export default defineNuxtConfig({
         { property: 'og:locale', content: 'pt_BR' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:image', content: `${SITE_URL}/img/og-default.png` },
-        { name: 'theme-color', content: '#0369A1' },
+        { name: 'theme-color', content: '#B81D38' },
       ],
     },
   },

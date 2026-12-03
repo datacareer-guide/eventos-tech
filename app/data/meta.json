@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-02",
+  "generatedAt": "2026-12-03",
   "repo": {
     "url": "https://github.com/datacareer-guide/eventos-tech",
     "stars": 3,
-    "pushedAt": "2026-12-02"
+    "pushedAt": "2026-12-03"
   },
   "events": {
     "/events/2022/accenture-2022": {
@@ -34,11 +34,27 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2022/campus-party-boa-vista-2022-cpboavista-2022": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2022/campus-party-brasil-2021-cpbr14-2022": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2022/campus-party-brasil-2022": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2022/campus-party-brasilia-2022-cpbsb4-2022": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2022/codecon-2022": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2022/cpgoias2-2022-campus-party-2022": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -254,6 +270,10 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2023/campus-party-brasil-2023-cpbr15-2023": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2023/campus-party-brasil-2023": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -275,6 +295,18 @@
       "updatedAt": "2026-12-02"
     },
     "/events/2023/conferencia-css-brasil-2023-code-in-the-dark-2023": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2023/cpamazonia-campus-party-amazonia-2023": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2023/cpbsb5-2023": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2023/cpgoias3-2023": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -582,6 +614,10 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2024/bate-papo-tech-com-laila-soberania-de-dados-e-as-big-techs-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2024/bbdw-banco-do-brasil-digital-week-2024": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -699,6 +735,38 @@
       "updatedAt": "2026-12-02"
     },
     "/events/2024/confloss-24-conferencia-de-free-libre-e-open-source-software-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpamazonia2-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpbr16-campus-party-brasil-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpbsb6-campus-party-brasilia-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpdaycaruaru-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpdaypetrolina-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpgoias4-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpnordeste-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/cpweekendpiaui-campus-weekend-piaui-2024": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -1054,6 +1122,10 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2024/hack-in-rio-meetup-outubro-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2024/hack-in-sul-ajude-as-vitimas-das-chuvas-no-sul-do-brasil-2024": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -1129,6 +1201,18 @@
     "/events/2024/jornada-criajogos-arapiraca-2024": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2024/js-builder-meetup-02-with-vitor-norton-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2024/js-builder-meetup-03-with-rizel-scarlett-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2024/js-builders-meetup-01-with-lucia-cerchie-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2024/jssp-21-2024": {
       "addedAt": "2026-12-02",
@@ -1247,6 +1331,10 @@
       "updatedAt": "2026-12-02"
     },
     "/events/2024/meetup-thasfin-18-fcamara-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2024/meetup-virtual-hack-in-rio-novembro-2024": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -1381,6 +1469,10 @@
     "/events/2024/quality-house-2024": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2024/reactgo08-empreendedorismo-e-desenvolvimento-com-graphql-2024": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2024/rec-n-play-2024": {
       "addedAt": "2026-12-02",
@@ -1642,9 +1734,21 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2025/17-meetup-elug-ce-cancelado-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2025/2-hangout-elug-ce-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2025/2o-meetup-devparana-cascavel-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2025/3-encontro-clojure-br-oracle-sp-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2025/3o-meetup-devparana-cascavel-2025": {
       "addedAt": "2026-12-02",
@@ -1681,6 +1785,10 @@
     "/events/2025/ano-novo-do-soujava-na-oracle-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2025/aplicacao-de-tecnicas-de-ia-para-testes-unitarios-em-clojure-raissa-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2025/aracomp-2025": {
       "addedAt": "2026-12-02",
@@ -1746,6 +1854,14 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2025/bootcamp-de-cloud-menina-de-cybersec-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/boteco-php-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2025/brazil-js-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -1803,6 +1919,14 @@
       "updatedAt": "2026-12-02"
     },
     "/events/2025/cloud-native-day-sao-paulo-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/clube-do-livro-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/clube-do-livro-clojure-brain-teasers-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -1878,7 +2002,23 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2025/cpbr17-campus-party-brasil-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/cpgoias5-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2025/cpgoias5-campus-party-goias-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/cpweekendaracaju-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/cpweekendpiaui2-campus-party-weekend-piaui-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -2294,6 +2434,10 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2025/front-in-floripa-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2025/front-uber-simulando-a-entrevista-de-depth-in-specialization-de-front-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -2430,6 +2574,10 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2025/hangout-elug-ce-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2025/ia-conference-brasil-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -2496,7 +2644,11 @@
     },
     "/events/2025/kcd_rio_de_janeiro": {
       "addedAt": "2025-01-03",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2025/kotlin-in-action-clube-do-livro-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2025/latinoware-2025": {
       "addedAt": "2026-12-02",
@@ -2567,6 +2719,14 @@
       "updatedAt": "2026-12-02"
     },
     "/events/2025/meetup-linuxtips-local-sao-paulo-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2025/meetup-phprio-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2025/meetup-presencial-15-05-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -2902,6 +3062,10 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2025/talk-school-25-2025": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2025/tdc-sp-2025": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -2912,11 +3076,11 @@
     },
     "/events/2025/tdc_florianopolis": {
       "addedAt": "2025-01-03",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2025/tdc_summit_sp": {
       "addedAt": "2025-01-03",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2025/tech-hub-conf-jf-2025": {
       "addedAt": "2026-12-02",
@@ -2982,13 +3146,41 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/01-meetup-fevereiro-2026-gdguberlandia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/0b11-maratona-de-programacao-layers-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/1-edicao-do-meetup-codigo-e-pizza-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/1-gdg-lightning-talks-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/1-meet-up-gdg-ladies-londrina-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/1-meetup-gdg-tech-day-blumenau-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/17-bitdevs-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/2-meetup-gdg-rio-preto-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/22-edicao-wtads-winfo-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/307-temporary-security-conference-2026": {
       "addedAt": "2026-12-02",
@@ -2998,9 +3190,21 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/a-sair-com-devs-conexoes-reais-fora-do-codigo-0001-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/a-tecnologia-como-meio-de-solucao-para-negocios-world-creativity-day-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/ace-summit-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/agentes-data-go-aquece-devfest-porto-alegre-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/agile-trends-nordeste-2026": {
       "addedAt": "2026-12-02",
@@ -3018,9 +3222,21 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/analytics-summit-presencial-2026": {
+    "/events/2026/alem-do-campus-construindo-uma-carreira-sem-fronteiras-2-feira-de-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/alem-do-codigo-criatividade-games-e-o-futuro-das-carreiras-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/analise-de-dados-com-inteligencia-artificial-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/analytics-summit-presencial-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/apix-api-experience-2026": {
       "addedAt": "2026-12-02",
@@ -3046,6 +3262,18 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/bahia-tech-experience-btx26-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/bate-papo-sobre-carreira-tech-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/belo-horizonte-meetup-codecon-5-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/bhack-conference-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -3058,13 +3286,221 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/build-com-ai-recife-explorando-o-futuro-da-tecnologia-com-inteligencia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-1-hackathon-cidade-sustentavel-gdg-porto-velho-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-2026-da-imaginacao-a-inovacao-construa-o-futuro-com-o-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-26-a-era-agentica-com-gemini-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-26-da-ideia-ao-impacto-com-gemini-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-belo-horizonte-online-cloud-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-belo-horizonte-online-flutter-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-belo-horizonte-online-python-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-belo-horizonte-presencial-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-bh-go-online-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-caraguatatuba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-colab-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-colab-fatec-campinas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-colab-gdg-americana-caragua-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-colab-gdg-santos-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-construa-aplicacoes-reais-com-antigravity-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-construindo-aplicacoes-com-a-ide-antigravity-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-construindo-seu-agente-de-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-definindo-o-problema-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-definindo-o-problema-lp-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-desenvolva-uma-aplicacao-completa-com-ia-usando-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-desenvolvendo-interfaces-modernas-e-integracao-de-apis-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-do-problema-ao-mvp-com-notebooklm-e-gemini-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-edicao-online-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-etica-inovacao-na-web-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-fatec-americana-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-feat-dasi-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-fortaleza-2026-ia-na-pratica-com-expert-google-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-gdg-nova-lima-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-gdg-nova-lima-construindo-aplicacoes-reais-com-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-hands-on-codelab-experience-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-hands-on-ifce-maracanau-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-hands-on-uniari-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-ifro-launchpad-kickoff-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-ii-save-the-date-25-05-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-iii-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-marilia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-open-sessions-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-pelotas-virtual-edition-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-rio-de-janeiro-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-salvador-2026-edicao-presencial-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-sao-jose-dos-campos-manha-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-sao-jose-dos-campos-online-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/build-with-ai-sao-jose-dos-campos-tarde-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-webtech-days-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ai-wtm-uberlandia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/build-with-ia-product-blueprint-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/business-lab-as-10-vulnerabilidades-mais-comuns-no-vibe-coding-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/cafe-e-inteligencia-artificial-na-pratica-experiencias-do-cotidiano-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/caminhos-pra-carreira-internacional-em-cloud-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/caravana-bwai-gdg-rec-hands-on-com-google-cloud-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/carnatech-gdg-arapiraca-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/carreira-delas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/case-2026": {
       "addedAt": "2026-12-02",
@@ -3078,6 +3514,42 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/ci-cd-na-pratica-com-mobile-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/ciberseguranca-muito-alem-do-hacking-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/cloud-connect-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/cloud-lab-bh-1-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/cloud-lab-bh-2-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/cloud-native-night-rio-uma-noite-no-cluster-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/cloud-native-rio-is-back-desvendando-o-ecossistema-kubernetes-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/code-beer-gdg-uberlandia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/code-pajamas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/codecon-summit-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -3086,7 +3558,31 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/codigo-cafe-ia-inteligencia-artificial-e-tecnologias-quanticas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/coffee-talk-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/comecando-com-aws-general-immersion-day-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/community-build-iniciativa-hands-on-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/como-construimos-produtos-10x-com-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/computacao-em-nuvem-e-desafios-da-carreira-meetup-gdg-brasilia-e-oracle-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/conecta-pthi-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3106,17 +3602,33 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/construindo-ia-em-escala-da-engenharia-ao-impacto-no-cliente-2026": {
+    "/events/2026/conexao-com-o-mercado-desenvolvedores-em-vitoria-da-conquista-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/conexao-game-jam-fatec-sao-sebastiao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/confraternizacao-das-comunidades-tech-do-rio-fechamento-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/construindo-ia-em-escala-da-engenharia-ao-impacto-no-cliente-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/cora-tech-meetup-ia-no-desenvolvimento-de-software-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/cpwpiaui3-2026-campus-weekend-piaui-3-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
     "/events/2026/cria-edu-2026": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/cs4ca-latam-2026": {
       "addedAt": "2026-12-02",
@@ -3130,6 +3642,14 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/da-estatistica-aos-agentes-de-ia-dados-e-blockchain-na-pratica-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/da-preparacao-a-uma-carreira-relevante-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/databricks-data-ai-world-tour-sao-paulo-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -3138,15 +3658,139 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/descomplicando-mensageria-com-apache-kafka-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/descomplicando-sql-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/desenvolvendo-com-flutter-marionette-flutter-mcp-pre-evento-devfest-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/design-com-ia-explorando-as-ferramentas-google-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/despedida-bwai-26-06-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/despedida-bwai-29-06-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/despedida-bwai-30-06-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/desvendando-o-hardware-conheca-seu-computador-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/dev-carreira-alem-do-obvio-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devconverge-latam-her-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-americana-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-belem-2026-inovacao-na-amazonia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/devfest-belo-horizonte-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-brasilia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-campinas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-caraguatatuba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-cerrado-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-ctba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-floripa-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-fortaleza-2026-ampliando-horizonte-conhecimentos-inovacao-e-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-joao-pessoa-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-lauro-de-freitas-2026-the-agentic-era-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-macapa-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-marilia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-nortao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-nova-lima-2026-da-ideia-a-aplicacao-com-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-para-carajas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-parnaiba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-pelotas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/devfest-porto-alegre-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/devfest-presidente-prudente-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/devfest-recife-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devfest-rio-de-janeiro-2026-inovacao-e-tecnologia-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3154,11 +3798,19 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/devfest-santos-2026": {
+    "/events/2026/devfest-salvador-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/devfest-santos-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/devfest-sao-jose-dos-campos-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/devfest-the-developer-s-life-weekend-edicao-campo-mourao-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3196,11 +3848,15 @@
     },
     "/events/2026/devopsdays-recife-2026": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/devopsdays-salvador-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/devtalk-carreira-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/dexconf-2026": {
       "addedAt": "2026-12-02",
@@ -3210,15 +3866,131 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/do-flutter-create-a-producao-aprendizados-reais-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/do-legado-ao-moderno-o-padrao-gringo-o-wordpress-nao-e-lento-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/docker-birthday-antigravity-party-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/dominando-o-antigravity-e-as-ferramentas-de-banco-de-dados-e-deploy-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/dos-dados-a-decisao-desenvolvendo-um-sistema-de-recomendacao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/dunasec-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/eagle-eye-detectando-violacoes-de-arquitetura-em-dart-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/elefantes-projetam-peixes-dourados-revisam-desenvolvimento-agentico-sem-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/elixir-carajas-meetup-006-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/elotech-agibank-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/emtech-brasil-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/encontro-do-soujava-na-oracle-em-sao-paulo-julho-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/esquenta-agile-brazil-by-devparana-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/esquenta-build-with-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/esquenta-devfest-cerrado-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/esquenta-gdg-na-campus-party-brasil-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/esquenta-hacktoberfest-sjc-decodificando-o-gemma-4-o-proximo-salto-da-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/esquenta-iwd-gemini-extensions-transformando-seu-workshop-em-centro-de-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/esquenta-iwd-sjc-evento-online-exclusivo-para-mulheres-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/esquenta-jsconf-brasil-algoritmos-de-escalonamento-e-otimizacao-para-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/esquenta-jsconf-brasil-desmistificando-agentes-o-que-sao-para-que-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/esquenta-jsconf-brasil-dinheiro-nao-perdoa-erro-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/esquenta-jsconf-brasil-os-impactos-por-tras-do-codigo-que-nos-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/esquenta-unicoder-summit-palestra-com-pablo-lacerda-staff-technical-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/estrategia-de-protecao-de-inovacoes-na-era-digital-direitos-autorais-e-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/estudos-e-carreira-o-que-mudou-e-como-se-adaptar-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/explorando-agents-subagents-e-harness-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/explorando-https-e-a-revolucao-da-ia-agentica-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/explorando-o-futuro-da-ia-perspectivas-e-potenciais-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/explorando-o-futuro-da-tecnologia-imaginacao-e-inovacao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/explorando-o-mundo-da-cloud-conceitos-e-funcionamento-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/explorando-o-poder-dos-modelos-open-source-com-ollama-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3234,11 +4006,15 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/front-in-floripa-2026": {
+    "/events/2026/flutter-ia-weekly-meetup-01-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/frontin-floripa-2026": {
+    "/events/2026/flutter-roadmap-2026-o-que-vem-por-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/front-in-floripa-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3249,6 +4025,118 @@
     "/events/2026/gambiconf-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gcp-study-group-sessao-01-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gdg-bh-esportes-volei-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-bh-meet-2-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-coding-jam-de-halloween-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-esportes-3-volei-com-gdgolo-churrasco-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-happy-hour-tech-edicao-especial-na-aces-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-lauro-de-freitas-virtual-office-hours-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gdg-live-o-padrao-gringo-introducao-ao-mulesoft-e-construcao-de-apis-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-live-primeiros-passos-com-antigravity-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-londrina-meetup-abril-2026-networking-edition-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-londrina-meetup-agosto-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-londrina-meetup-fevereiro-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-londrina-meetup-julho-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-londrina-meetup-junho-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-londrina-meetup-maio-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-maceio-reborn-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gdg-maceio-reborn-meetup-26-11-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gdg-natal-meetup-janeiro-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-natal-meetup-maio-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gdg-porto-velho-itinerante-edicao-pimenta-bueno-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/gdg-sao-joao-no-19-engrene-ia-flutter-e-gestao-de-software-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-start-planejamento-estrategico-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-talks-2-build-with-ai-edition-ia-na-construcao-de-software-e-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-talks-build-with-ai-edition-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdg-talks-construindo-o-futuro-com-ia-e-dados-engenharia-no-mundo-da-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdgirls-day-1-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdgirls-talks-building-quality-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/gdgirls-talks-de-fim-de-ano-olhar-para-dentro-planejar-2027-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/gdgirls-talks-de-fim-de-ano-presencial-2026": {
       "addedAt": "2026-12-02",
@@ -3262,7 +4150,51 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/google-build-with-ai-agreste-26-kickoff-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/google-build-with-ai-sao-paulo-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-bwai-agreste-26-beyond-the-frontiers-of-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/google-cloud-infrastructure-for-aws-professionals-webinar-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/google-devfest-agreste-26-build-secure-and-scale-in-the-agentic-era-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-extended-i-o-rio-de-janeiro-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/google-i-o-expanded-em-aracaju-inovacoes-da-era-agentica-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-i-o-extended-2026-build-with-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-i-o-extended-belo-horizonte-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-i-o-extended-build-with-ai-2026-natal-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-i-o-extended-build-with-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/google-i-o-extended-joao-pessoa-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3276,9 +4208,13 @@
     },
     "/events/2026/grok-bot-workshop-sao-paulo-2026": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/gts-41-gter-55-semana-de-infraestrutura-da-internet-nic-br-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/hackacloud-build-with-ai-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3286,7 +4222,15 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/hacking-aquece-devfest-porto-alegre-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/hacking-club-workshop-pratico-introducao-ao-pentest-em-ambientes-linux-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/hacktoberfest-hack-day-sao-jose-dos-campos-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3297,6 +4241,10 @@
     "/events/2026/ia-conference-brasil-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/ia-na-pratica-bigquery-rag-e-multi-agentes-no-gcp-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/ia-network-summit-2026": {
       "addedAt": "2026-12-02",
@@ -3310,13 +4258,17 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/inauguracao-do-gdg-petrolina-networking-e-inovacao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/inova-ia-2026-caminhos-para-a-ia-no-brasil-2026": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/inovahack-rio-2026-hackathon-de-inovacao-inclusiva-em-niteroi-2026": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/inovatech-executive-summit-2026": {
       "addedAt": "2026-12-02",
@@ -3326,9 +4278,53 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/isa-rio-de-janeiro-section-tech-meeting-2026": {
+    "/events/2026/inteligencia-artificial-na-pratica-tecnologia-negocios-e-educacao-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/international-women-s-day-belo-horizonte-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/international-women-s-day-lauro-de-freitas-break-the-pattern-women-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/international-women-s-day-rio-de-janeiro-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/introducao-a-site-reliability-engineering-sre-com-o-google-cloud-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/introducao-ao-design-thinking-no-contexto-do-ifro-launchpad-build-with-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/isa-rio-de-janeiro-section-tech-meeting-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/it-works-on-my-machine-programmer-s-day-edition-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/iwd-2026-breakthepattern-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/iwd-sao-jose-dos-campos-2026-international-women-s-day-women-techmakers-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/iwd-uberlandia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/joinville-meetup-codecon-29-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/jsconf-brasil-2026": {
       "addedAt": "2026-12-02",
@@ -3338,6 +4334,14 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/kickoff-2026-google-docker-hashicorp-stack-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/kubernetes-para-quem-ja-desenvolve-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/laboratorio-hacker-de-campinas-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -3346,9 +4350,37 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/live-coding-building-agents-with-langchain-langgraph-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/meetup-2-tech-day-do-gdg-blumenau-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/meetup-entre-o-deploy-e-hype-dentsu-world-services-gdgpoa-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/meetup-gdg-brasilia-e-fiap-codigo-seguro-inovacao-e-comunidade-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/meetup-gdg-sou-java-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/meetup-mulheres-em-foco-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/meetup-organizando-o-codigo-com-package-by-component-c4-structurizr-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/memoria-agentica-como-agentes-de-ia-lembram-esquecem-e-usam-contexto-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/mercado-livre-experience-2026": {
       "addedAt": "2026-12-02",
@@ -3378,6 +4410,14 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/nasa-space-apps-uberlandia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/next-level-java-edition-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/noss-2026-nosso-open-source-summit-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
@@ -3386,9 +4426,57 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/o-arquiteto-de-ia-por-que-entender-e-o-novo-programar-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/o-futuro-da-profissao-do-dev-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/o-futuro-dos-devs-na-era-da-ia-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/o-lado-b-da-ia-erros-de-prompts-e-a-sintonia-tecnico-pedagogico-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/o-lado-da-ia-que-ninguem-fala-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/o-ultimo-gdgolo-do-ano-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/oficina-do-nerd-maos-a-obra-com-gdg-dse-rfec-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/onde-mulheres-desenvolvedoras-crescem-se-conectam-e-florescem-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/one-day-gdg-cm-ideas-hub-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/palestra-internacional-guia-de-carreira-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/papo-sobre-agno-e-o-incidente-openai-x-hugging-face-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/paraibajs-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/passaporte-carimbado-da-utfpr-ao-vale-do-silicio-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/pgconf-brasil-2026": {
       "addedAt": "2026-12-02",
@@ -3406,13 +4494,37 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/pint-of-science-gdg-campo-mourao-tecnologia-de-alto-nivel-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/platformcon-sao-paulo-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/presencial-meetup-gdg-joao-pessoa-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/presencial-nerdzao-241-spec-driven-development-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/primeiro-meetup-gdg-ia-rio-preto-de-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/product-camp-pcamp-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/profissoes-do-futuro-conectando-comunidades-tech-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
     "/events/2026/pyladies-sao-paulo-apresenta-wokshop-automatizando-tarefas-com-python-2026": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/python-brasil-2026": {
       "addedAt": "2026-12-02",
@@ -3422,17 +4534,37 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/quinzenal-grupo-de-estudos-networking-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/reagendado-iniciando-com-ia-bate-papo-tecnologico-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/rec-n-play-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/recife-data-saturday-6-edicao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/recrutamento-e-carreira-na-era-das-ias-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/recrutatech-9-edicao-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/roda-de-conversa-online-nuvem-carreira-e-certificacoes-aws-2026": {
+    "/events/2026/remarcado-explorando-o-futuro-da-tecnologia-imaginacao-e-inovacao-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/roda-de-conversa-online-nuvem-carreira-e-certificacoes-aws-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/rogadx-2026": {
       "addedAt": "2026-12-02",
@@ -3442,7 +4574,15 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/sao-paulo-meetup-codecon-17-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/sbbd-2026-simposio-brasileiro-de-banco-de-dados-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/seinfo-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3458,13 +4598,29 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/semana-tecnologica-eep-piracicaba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/semana-tecnologica-etec-sbo-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/semcomp-2026-semana-de-computacao-de-salvador-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/serving-layer-pra-features-de-modelos-de-machine-learning-em-tempo-real-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
     "/events/2026/siara-tech-summit-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/silicon-drinkabout-belo-horizonte-gdg-bh-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/simposio-brasileiro-de-ciberseguranca-2026": {
       "addedAt": "2026-12-02",
@@ -3494,9 +4650,29 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
-    "/events/2026/tdc-experience-porto-alegre-2026": {
+    "/events/2026/sustentabilidade-e-tecnologia-caminhos-para-um-green-future-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/talk-ai-futuro-da-inteligencia-artificial-na-educacao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/talk-and-cheers-2-edicao-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/talk-and-cheers-3-edicao-10-anos-de-wtm-sjc-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/talk-ideias-inovadoras-em-acessibilidade-digital-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/tdc-experience-porto-alegre-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/tdc-experience-rio-innovation-week-pier-maua-2026": {
       "addedAt": "2026-12-02",
@@ -3518,11 +4694,43 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/tech-elas-encontro-cadeia-produtiva-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/tech-made-in-brazil-01-magalu-cloud-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/tech-sul-e-sudeste-para-maraba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/tech-sul-e-sudeste-para-paraupebas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/tech-talks-carreira-desenvolvimento-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/tech-woman-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/terraform-do-zero-com-google-cloud-um-primeiro-passo-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/test-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/the-developer-s-life-weekend-edicao-curitiba-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/the-developer-s-life-weekend-edicao-maringa-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
@@ -3534,9 +4742,21 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/unimar-tech-summit-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/uso-consciente-de-ia-da-construcao-de-carreira-a-analise-de-dados-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
     "/events/2026/uxconf-br-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
+    },
+    "/events/2026/warm-up-build-with-ai-sjc-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2026/web-summit-rio-2026": {
       "addedAt": "2026-12-02",
@@ -3546,49 +4766,125 @@
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
+    "/events/2026/when-rag-can-t-be-wrong-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/women-in-engineering-day-natal-2026-tecnologia-com-proposito-inovar-com-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/women-s-tech-lideranca-feminina-em-software-e-sistemas-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
     "/events/2026/wordcamp-brasil-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workflows-de-desenvolvimento-com-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/workshop-build-with-ai-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-build-with-ai-do-perfil-profissional-a-selecao-inteligente-com-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-build-with-ai-gdg-jobs-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-devops-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-discussao-sobre-o-mercado-de-trabalho-atual-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/workshop-do-figma-ao-codigo-gdg-poa-alura-fiap-fof-poa-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/workshop-enterprise-genai-com-java-construindo-arquiteturas-rag-em-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/workshop-online-ferramenta-gratuitas-do-gemini-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-pratico-construindo-aplicacoes-web-com-event-sourcing-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/workshop-pratico-construindo-aplicacoes-web-com-event-sourcing-segunda-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2026/workshop-seu-primeiro-site-no-ar-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-sobre-tecnicas-de-conectividade-para-dispositivos-moveis-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-social-tech-criacao-e-estrutura-de-projetos-2026": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-02"
+    },
+    "/events/2026/workshop-validacao-de-mercado-para-produtos-com-ia-2026": {
       "addedAt": "2026-12-02",
       "updatedAt": "2026-12-02"
     },
     "/events/2027/ai-executive-summit-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
+    },
+    "/events/2027/codecon-summit-27-2027": {
+      "addedAt": "2026-12-02",
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/data-literacy-talks-summit-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/devopsdays-belo-horizonte-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/devopsdays-curitiba-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/devopsdays-florianopolis-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/devopsdays-vitoria-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/dpoday-2027-governanca-de-dados-na-era-dos-agentes-de-ia-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/tdc-floripa-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/tdc-sao-paulo-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/tdc-summit-ia-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     },
     "/events/2027/trends-gov-2027": {
       "addedAt": "2026-12-02",
@@ -3600,7 +4896,7 @@
     },
     "/events/2027/tropical-on-rails-2027": {
       "addedAt": "2026-12-02",
-      "updatedAt": "2026-12-02"
+      "updatedAt": "2026-12-03"
     }
   }
 }

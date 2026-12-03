@@ -4,7 +4,7 @@
     :class="tone.classes"
   >
     <component :is="tone.icon" class="size-4 shrink-0" aria-hidden="true" />
-    <span>{{ label ?? tone.label }}</span>
+    <span>{{ tone.label }}<template v-if="detail"> até {{ detail }}</template></span>
   </span>
 </template>
 
@@ -18,7 +18,6 @@ import type { Component } from 'vue'
 import {
   ArchiveBoxIcon,
   ArrowsRightLeftIcon,
-  BellIcon,
   CheckCircleIcon,
   ClockIcon,
   ExclamationTriangleIcon,
@@ -34,7 +33,6 @@ type BadgeKind =
   | 'cfp'
   | 'cfp-closed'
   | 'tickets'
-  | 'announced'
   | 'postponed'
   | 'cancelled'
   | 'past'
@@ -68,11 +66,6 @@ const TONES: Record<BadgeKind, BadgeTone> = {
     label: 'Ingressos à venda',
     icon: TicketIcon,
     classes: 'border-accent bg-surface text-accent',
-  },
-  announced: {
-    label: 'Anunciado',
-    icon: BellIcon,
-    classes: 'border-border-strong bg-surface-raised text-ink-muted',
   },
   postponed: {
     label: 'Adiado',
@@ -110,7 +103,13 @@ const props = defineProps<{
   kind: BadgeKind
   /** Overrides the fixed vocabulary label. */
   label?: string
+  /**
+   * The fact that turns a state into something the reader can act on, appended
+   * after the label — today only the CFP deadline (`09/12/2026`). An open call
+   * without its closing date asks the reader to go and find out.
+   */
+  detail?: string | null
 }>()
 
-const tone = computed(() => TONES[props.kind] ?? TONES.announced)
+const tone = computed(() => TONES[props.kind] ?? TONES['in-person'])
 </script>

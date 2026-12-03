@@ -20,15 +20,10 @@
     >
 
     <div class="flex flex-1 flex-col gap-3 p-4">
-      <ul v-if="badges.length" class="flex list-none flex-wrap gap-1.5">
-        <li v-for="badge in badges" :key="badge">
-          <EventBadge :kind="badge" />
-        </li>
-      </ul>
+      <BrandSeal :size="32" decorative />
 
       <h3
-        class="font-pixel font-bold leading-6 break-words text-ink group-hover:text-accent"
-        :class="showImage ? 'text-xl' : 'text-2xl'"
+        class="font-pixel text-xl font-bold leading-6 break-words text-ink group-hover:text-accent"
       >
         {{ event.name }}
       </h3>
@@ -46,6 +41,10 @@
           <span>{{ placeLabel }}</span>
         </p>
       </div>
+
+      <p v-if="cfpTag">
+        <EventTag :label="cfpTag" tone="accent" />
+      </p>
 
       <ul v-if="categoryTags.length" class="flex list-none flex-wrap gap-1">
         <li v-for="tag in categoryTags" :key="tag">
@@ -73,23 +72,26 @@
 /**
  * Flat editorial card (DESIGN.md §2). The whole card is one link.
  *
+ * The card is read top to bottom as one record: banner, seal, name, date,
+ * place, the open CFP, categories, summary. There is no badge shape inside it:
+ * a card is not a status board, and the only chip it carries is the CFP tag,
+ * because that is the single fact the reader can act on.
+ *
  * With a banner the card is a picture card. Without one it is a text card: no
- * empty banner, a larger title, an accent rule, and the same facts the picture
- * card shows plus one extra. Both cards lead with the date, then the city and
- * state, so a reader scanning a column compares the same two facts every time.
+ * empty banner, an accent rule, and one extra fact at the foot. Both cards lead
+ * with the date, then the city and state, so a reader scanning a column
+ * compares the same two facts every time.
  */
 import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/vue/16/solid'
-import type { EventFormat, TechEvent } from '~/types/event'
+import type { TechEvent } from '~/types/event'
 import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
 import {
   formatDateRange,
   formatPrice,
   getTicketStatus,
   isC4pActive,
-  isEventPast,
+  formatNumericDate,
 } from '~/utils/event-time'
-
-type CardBadge = 'free' | 'cfp' | 'tickets' | 'announced' | 'postponed' | 'cancelled' | 'past' | EventFormat
 
 const props = defineProps<{
   event: TechEvent
@@ -115,12 +117,22 @@ const dateLabel = computed(() =>
 
 const startDate = computed(() => props.event.startDate ?? undefined)
 
-/** A text card fills its space with the event's own prose. The opening
- * paragraph repeats the name, date and city the card already shows, and the
- * last line credits the source, so both are skipped. */
-const excerpt = computed(() => {
-  if (showImage.value) return ''
+/** The tag says what the reader can do and until when: an open call without
+ * its closing date asks them to go and find out. Numeric and nowrap, so it
+ * never takes a second line in the card's narrow column. */
+const cfpTag = computed(() => {
+  const c4p = props.event.c4p
+  if (!c4p || !isC4pActive(c4p)) return null
+  const deadline = c4p.endDate
+    ? formatNumericDate(c4p.endDate, props.event.timezone ?? undefined)
+    : ''
+  return deadline ? `CFP aberto até ${deadline}` : 'CFP aberto'
+})
 
+/** The summary fills the foot of the card. The opening paragraph repeats the
+ * name, date and city the card already shows, and the last line credits the
+ * source, so both are skipped. */
+const excerpt = computed(() => {
   const body = (props.event as TechEvent & { body?: unknown }).body
   const name = props.event.name.toLowerCase()
   const useful = mdcParagraphs(body).filter((paragraph) => {
@@ -157,11 +169,6 @@ const categoryTags = computed(() => {
 const note = computed(() => {
   if (showImage.value) return null
 
-  const c4p = props.event.c4p
-  if (c4p && isC4pActive(c4p) && c4p.endDate) {
-    return `CFP aberto até ${formatDateRange(c4p.endDate, c4p.endDate, props.event.timezone ?? undefined)}`
-  }
-
   if (props.event.isFree === true || props.event.price?.from === 0) return 'Entrada gratuita'
 
   const price = formatPrice(props.event)
@@ -170,25 +177,5 @@ const note = computed(() => {
   if (getTicketStatus(props.event) === 'available') return 'Ingressos à venda'
 
   return null
-})
-
-const badges = computed<CardBadge[]>(() => {
-  const event = props.event
-  const kinds: CardBadge[] = []
-
-  if (event.status === 'cancelled') kinds.push('cancelled')
-  else if (event.status === 'postponed') kinds.push('postponed')
-
-  // Format is a tag of its own: presencial, online or híbrido changes how a
-  // reader plans, and it is the first filter people apply.
-  if (event.format) kinds.push(event.format)
-
-  if (event.isFree === true || event.price?.from === 0) kinds.push('free')
-  if (isC4pActive(event.c4p)) kinds.push('cfp')
-  if (getTicketStatus(event) === 'available') kinds.push('tickets')
-  if (isEventPast(event)) kinds.push('past')
-
-  // Density guard: the card carries at most four badges, most important first.
-  return kinds.slice(0, 4)
 })
 </script>

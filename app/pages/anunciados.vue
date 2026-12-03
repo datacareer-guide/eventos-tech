@@ -2,7 +2,7 @@
   <div class="flex flex-col gap-8">
     <header class="flex max-w-prose flex-col gap-2">
       <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
-        Eventos anunciados
+        Eventos sem data confirmada
       </h1>
       <p class="font-body text-base text-ink-muted">
         Edições que já foram anunciadas mas cuja data o organizador ainda não publicou, ou cuja
@@ -53,7 +53,7 @@ import type { TechEvent } from '~/types/event'
 import { isEventTbd } from '~/utils/event-time'
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
-const TITLE = 'Eventos anunciados'
+const TITLE = 'Eventos sem data confirmada'
 const DESCRIPTION
   = 'Edições de eventos de tecnologia já anunciadas no Brasil que ainda não têm data ou local confirmados.'
 

@@ -17,15 +17,26 @@ Durable visual contract for eventos-tech. Amend here before deviating; implement
 
 | Token | Light | Dark | Rule |
 |---|---|---|---|
-| `--accent` | `#0369A1` | `#38BDF8` | interactive, links, active states |
-| `--accent-strong` | `#1D4ED8` | `#60A5FA` | pressed / emphasis |
-| `--surface` | `#FFFFFF` | `#111827` | page and card base |
-| `--surface-raised` | `#F8FAFC` | `#1F2937` | list rows, inset panels |
-| `--ink` | `#111827` | `#F9FAFB` | primary text |
-| `--ink-muted` | `#4B5563` | `#9CA3AF` | secondary text |
-| `--border` | `#E5E7EB` | `#374151` | hairlines and card edges |
-| `--border-strong` | `#64748B` | `#6B7280` | boundaries that must survive the 3:1 non-text minimum (4.76:1 on white, 3.76:1 on `#111827`) |
+| `--accent` | `#B81D38` | `#FF6B81` | interactive, links, active states, and the wordmark block |
+| `--accent-strong` | `#8F142A` | `#FF4764` | pressed / emphasis |
+| `--surface` | `#FAFAFA` | `#111113` | page base (the Farol ground) |
+| `--surface-raised` | `#EFEFF1` | `#1B1B1F` | list rows, inset panels, badge field |
+| `--surface-deep` | `#E2E2E6` | `#26262C` | recessed planes and the badge's second step |
+| `--ink` | `#111113` | `#F9FAFB` | primary text and the seal's `E` |
+| `--ink-muted` | `#46464F` | `#A6A6B2` | secondary text |
+| `--on-accent` | `#FAFAFA` | `#111113` | text over a filled accent |
+| `--border` | `#E2E2E6` | `#26262C` | hairlines and card edges |
+| `--border-strong` | `#767680` | `#7D7D88` | boundaries that must survive the 3:1 non-text minimum (4.31:1 on ground, 3.91:1 on raised, 3.48:1 on deep) |
 | status info / success / warning / error | as existing pairs | as existing pairs | always paired with an icon + label |
+
+Palette name: **Farol** (Farol Carmim). The brand direction is the badge (Crachá): PixelOperator for
+display, IBM Plex Mono for body and metadata, one square accent block closing the wordmark, and the
+ET seal at 16/24/32/64/256.
+
+**Type scale** — closed, eight steps: `13 · 16 · 20 · 24 · 32 · 46 · 52 · 112`, exposed as
+`--text-13` … `--text-112`. Body is 16px, metadata 13px, card title 20px, section h2 `clamp(28px, 3.2vw, 46px)`,
+page h1 `clamp(40px, 7.8vw, 112px)`. PixelOperator always carries
+`-webkit-font-smoothing: none` and `font-variant-ligatures: none`.
 
 Contrast: ≥ 4.5:1 for body text, ≥ 3:1 for large text and UI boundaries, measured against the surface actually behind the element.
 

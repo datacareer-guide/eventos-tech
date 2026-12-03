@@ -2,10 +2,10 @@
   <div class="flex flex-col gap-8">
     <header class="flex max-w-prose flex-col gap-2">
       <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
-        Eventos passados
+        Eventos por ano
       </h1>
       <p class="font-body text-base text-ink-muted">
-        O histórico da agenda, por ano. Cada ano abre a lista completa, do mais recente ao
+        A agenda, ano por ano. Cada ano abre a lista completa, do mais recente ao
         mais antigo.
       </p>
       <p>
@@ -46,9 +46,9 @@ import type { TechEvent } from '~/types/event'
 import { isEventPast } from '~/utils/event-time'
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
-const TITLE = 'Eventos passados'
+const TITLE = 'Eventos por ano'
 const DESCRIPTION
-  = 'Histórico da agenda de eventos de tecnologia no Brasil, ano a ano, com local, programação e links oficiais de cada edição.'
+  = 'Agenda de eventos de tecnologia no Brasil, ano a ano, com local, programação e links oficiais de cada edição.'
 
 const now = useState<Date>('events:listing-now', () => new Date())
 

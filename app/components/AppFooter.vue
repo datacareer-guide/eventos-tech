@@ -13,7 +13,7 @@
           <li>
             <a
               :href="site.repo.url"
-              class="inline-flex items-center gap-1 rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+              class="inline-flex min-h-6 items-center gap-1 rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
               GitHub
               <span v-if="site.repo.stars !== null" class="tabular-nums" :aria-label="`${site.repo.stars} estrelas no GitHub`">
@@ -24,7 +24,7 @@
           <li>
             <NuxtLink
               to="/sobre"
-              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+              class="inline-flex min-h-6 items-center rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
               Sobre
             </NuxtLink>
@@ -32,7 +32,7 @@
           <li>
             <a
               href="/calendar.ics"
-              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+              class="inline-flex min-h-6 items-center rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
               Calendário
             </a>
@@ -40,7 +40,7 @@
           <li>
             <a
               href="/rss.xml"
-              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+              class="inline-flex min-h-6 items-center rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
               RSS
             </a>
@@ -48,7 +48,7 @@
           <li>
             <a
               href="https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml"
-              class="rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
+              class="inline-flex min-h-6 items-center rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
               Submeter evento
             </a>

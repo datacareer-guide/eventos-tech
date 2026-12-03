@@ -209,6 +209,29 @@ function formatterFor(timezone: string): Intl.DateTimeFormat {
   })
 }
 
+function numericFormatterFor(timezone: string): Intl.DateTimeFormat {
+  return new Intl.DateTimeFormat(LOCALE, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: timezone,
+  })
+}
+
+/** `09/12/2026` — the short form a badge can carry without wrapping. */
+export function formatNumericDate(
+  iso?: string | null,
+  timezone: string = DEFAULT_TIMEZONE,
+): string {
+  if (!iso) return ''
+  const parsed = parseEventDate(iso)
+  if (!parsed) return ''
+  const zone = isDateOnly(iso) ? 'UTC' : timezone
+  // pt-BR pads with a no-break space in some ICU builds; a normal space keeps
+  // the string comparable and lets the badge wrap normally.
+  return numericFormatterFor(zone).format(parsed).replace(/\u00a0/g, ' ')
+}
+
 function dayMonthYearParts(value: string, timezone: string) {
   const parsed = parseEventDate(value)
   if (!parsed) return undefined

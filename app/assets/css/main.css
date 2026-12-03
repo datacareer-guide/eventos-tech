@@ -31,16 +31,41 @@
 /* ---------------------------------------------------------------------------
    Semantic tokens (DESIGN.md §1). Light-first, one paired dark value each.
    Values live on :root/.dark so a token change never leaks into call sites.
+
+   Palette Farol. The Farol names map onto the token names components already
+   consume, so a palette change is this block and nothing else:
+     ground -> --surface        surface -> --surface-raised
+     surfaceDeep -> --surface-deep (new)
+     ink / inkMuted / accent / accentStrong -> same names
+     onAccent -> --on-accent (new)
+   --border is surfaceDeep (the hairline step); --border-strong is the neutral
+   that still clears the 3:1 non-text minimum on every surface of its polarity
+   (#767680: 4.31 on ground, 3.91 on surface, 3.48 on surfaceDeep;
+   #7d7d88 dark: 4.64 / 4.22 / 3.70).
 --------------------------------------------------------------------------- */
 :root {
-  --accent: #0369a1;
-  --accent-strong: #1d4ed8;
-  --surface: #ffffff;
-  --surface-raised: #f8fafc;
-  --ink: #111827;
-  --ink-muted: #4b5563;
-  --border: #e5e7eb;
-  --border-strong: #64748b;
+  --surface: #fafafa;
+  --surface-raised: #efeff1;
+  --surface-deep: #e2e2e6;
+  --ink: #111113;
+  --ink-muted: #46464f;
+  --accent: #b81d38;
+  --accent-strong: #8f142a;
+  --on-accent: #fafafa;
+  --border: #e2e2e6;
+  --border-strong: #767680;
+
+  /* Closed eight-step type scale (brand guide). No size outside this list is
+     allowed: 13 metadata, 16 body, 20 lead / header wordmark, 24 subhead,
+     32 heading, 46 display-small, 52 display, 112 hero. */
+  --text-13: 13px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-32: 32px;
+  --text-46: 46px;
+  --text-52: 52px;
+  --text-112: 112px;
 
   --status-info: #1d4ed8;
   --status-info-surface: #dbeafe;
@@ -53,14 +78,16 @@
 }
 
 .dark {
-  --accent: #38bdf8;
-  --accent-strong: #60a5fa;
-  --surface: #111827;
-  --surface-raised: #1f2937;
+  --surface: #111113;
+  --surface-raised: #1b1b1f;
+  --surface-deep: #26262c;
   --ink: #f9fafb;
-  --ink-muted: #9ca3af;
-  --border: #374151;
-  --border-strong: #6b7280;
+  --ink-muted: #a6a6b2;
+  --accent: #ff6b81;
+  --accent-strong: #ff4764;
+  --on-accent: #111113;
+  --border: #26262c;
+  --border-strong: #7d7d88;
 
   --status-info: #93c5fd;
   --status-info-surface: #1e3a8a;
@@ -77,8 +104,10 @@
 @theme inline {
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
+  --color-surface-deep: var(--surface-deep);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-border: var(--border);
@@ -97,9 +126,10 @@
      still loading. Only ever used at >= 16px (see .font-pixel). */
   --font-pixel: "PixelOperator", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   /* Body copy, CFP details, forms and metadata below 16px are monospaced
-     (DESIGN.md §1). JetBrains Mono is self-hosted by @nuxt/fonts as woff2; the
-     system stack behind it keeps the measure identical before it loads. */
-  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+     (DESIGN.md §1). IBM Plex Mono is self-hosted by @nuxt/fonts as woff2 (it is
+     declared in nuxt.config.ts with `global: true`); the system stack behind
+     it keeps the measure identical before it loads. */
+  --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --font-body: var(--font-sans);
 
   --spacing: 4px;
@@ -118,13 +148,19 @@
     background-color: var(--surface);
     color: var(--ink);
     font-family: var(--font-sans);
+    /* Body step of the closed scale. */
+    font-size: var(--text-16);
   }
 
   /* Headings are the pixel identity (DESIGN.md §1). They are always rendered
-     large enough for the face, so no call site needs to remember it. */
+     large enough for the face, so no call site needs to remember it. Every
+     PixelOperator run is unsmoothed and ligature-free — see .font-pixel. */
   :is(h1, h2, h3, h4, h5, h6) {
     font-family: var(--font-pixel);
     text-wrap: balance;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    font-variant-ligatures: none;
   }
 
   time,
@@ -154,9 +190,12 @@
    Utilities that are not worth a Tailwind variant.
 --------------------------------------------------------------------------- */
 
-/* Pixel type: native scale, no synthetic bold, never below 16px.
-   Lives in the components layer so an explicit `text-*` utility still wins;
-   the max() is the floor for call sites that forget a size. */
+/* Pixel type: native scale, no synthetic bold, never below 16px, and always
+   rendered with greyscale smoothing and ligatures off — the TTF's own pixels
+   are the shape, so AA would smear them and a ligature would join letters the
+   face drew apart. Lives in the components layer so an explicit text-* utility
+   still wins; the max() is the floor for call sites that forget a size.
+   The brand wordmark has its own, higher floor (20px) in BrandWordmark.vue. */
 @layer components {
   .font-pixel {
     font-family: var(--font-pixel);

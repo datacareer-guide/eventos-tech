@@ -5,7 +5,8 @@
         to="/"
         class="flex min-h-11 items-center gap-2 rounded-sm text-ink transition-colors duration-150 hover:text-accent"
       >
-        <span class="font-pixel text-xl font-bold leading-none">Eventos Tech</span>
+        <BrandSeal :size="24" decorative />
+        <BrandWordmark :size="20" />
       </NuxtLink>
 
       <nav aria-label="Navegação principal" class="ml-auto hidden items-center md:flex">
@@ -98,8 +99,8 @@ const navItems: NavItem[] = [
   { label: 'Eventos', to: '/', exact: true },
   { label: '2027', to: '/events/2027', exact: false },
   { label: 'Calendário', to: '/calendario', exact: false },
-  { label: 'Passados', to: '/arquivo', exact: false },
-  { label: 'Anunciados', to: '/anunciados', exact: false },
+  { label: 'Por ano', to: '/arquivo', exact: false },
+  { label: 'Sem data', to: '/anunciados', exact: false },
   { label: 'Submeter', to: 'https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml', exact: false, external: true },
   { label: 'Sobre', to: '/sobre', exact: false },
 ]

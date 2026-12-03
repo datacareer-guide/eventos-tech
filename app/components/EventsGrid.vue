@@ -123,7 +123,7 @@
 <script setup lang="ts">
 /**
  * Collection surface for events: filters, month breaks, grid/list views,
- * pagination, the "Anunciados" bucket, and the past-events archive.
+ * pagination, the undated bucket, and the past-events archive.
  *
  * Legacy callers only pass `events`; every filter is a v-model with a local
  * default, so binding it (Phase 2C) is an upgrade, not a requirement.
@@ -153,7 +153,7 @@ interface CollectionSection {
   groups: MonthGroup[]
 }
 
-const TBD_GROUP_LABEL = 'Anunciados / Data a definir'
+const TBD_GROUP_LABEL = 'Data a definir'
 
 const props = withDefaults(
   defineProps<{
@@ -272,7 +272,7 @@ const sections = computed<CollectionSection[]>(() => {
   if (archiveGroups.value.length && props.showArchive) {
     list.push({
       key: 'archive',
-      heading: 'Eventos passados',
+      heading: 'Eventos por ano',
       count: archiveEvents.value.length,
       groups: archiveGroups.value,
     })

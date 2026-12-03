@@ -16,8 +16,13 @@
       </span>
     </span>
 
-    <span class="flex flex-wrap gap-1.5 sm:justify-end">
-      <EventBadge v-for="badge in badges" :key="badge" :kind="badge" />
+    <span class="flex flex-wrap items-center gap-1.5 sm:justify-end">
+      <EventTag v-if="cfpTag" :label="cfpTag" tone="accent" />
+      <EventBadge
+        v-for="badge in badges"
+        :key="badge"
+        :kind="badge"
+      />
     </span>
   </NuxtLink>
 </template>
@@ -26,6 +31,9 @@
 /**
  * Dense list row (DESIGN.md §2): date block, title, city plus venue, status
  * badge. The row itself is the link target and keeps a 44 px minimum height.
+ *
+ * The CFP is the same accent tag the card carries, not a badge: it is the one
+ * fact a reader can act on, and it keeps its wording and its deadline here too.
  */
 import type { EventFormat, TechEvent } from '~/types/event'
 import {
@@ -33,9 +41,10 @@ import {
   getTicketStatus,
   isC4pActive,
   isEventPast,
+  formatNumericDate,
 } from '~/utils/event-time'
 
-type RowBadge = 'free' | 'cfp' | 'tickets' | 'announced' | 'postponed' | 'cancelled' | 'past' | EventFormat
+type RowBadge = 'free' | 'tickets' | 'postponed' | 'cancelled' | 'past' | EventFormat
 
 const props = defineProps<{
   event: TechEvent
@@ -57,18 +66,27 @@ const metaLabel = computed(() => {
   return event.format === 'online' ? 'Online' : 'Local a definir'
 })
 
+/** The tag says what the reader can do and until when; an open call without a
+ * closing date still names the action. */
+const cfpTag = computed(() => {
+  const c4p = props.event.c4p
+  if (!c4p || !isC4pActive(c4p)) return null
+  const deadline = c4p.endDate
+    ? formatNumericDate(c4p.endDate, props.event.timezone ?? undefined)
+    : ''
+  return deadline ? `CFP aberto até ${deadline}` : 'CFP aberto'
+})
+
 const badges = computed<RowBadge[]>(() => {
   const event = props.event
   const kinds: RowBadge[] = []
 
   if (event.status === 'cancelled') kinds.push('cancelled')
   else if (event.status === 'postponed') kinds.push('postponed')
-  else if (!event.startDate) kinds.push('announced')
 
   if (event.format) kinds.push(event.format)
   if (isEventPast(event)) kinds.push('past')
   if (event.isFree === true || event.price?.from === 0) kinds.push('free')
-  if (isC4pActive(event.c4p)) kinds.push('cfp')
   if (getTicketStatus(event) === 'available') kinds.push('tickets')
 
   return kinds.slice(0, 4)

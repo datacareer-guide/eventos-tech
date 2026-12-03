@@ -52,7 +52,7 @@
           to="/arquivo"
           class="inline-flex min-h-11 items-center rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
         >
-          Eventos passados
+          Eventos por ano
         </NuxtLink>
         <NuxtLink
           v-if="stats.announced"

@@ -22,7 +22,7 @@
 
           <ul v-if="badges.length" class="flex list-none flex-wrap gap-1.5">
             <li v-for="kind in badges" :key="kind">
-              <EventBadge :kind="kind" />
+              <EventBadge :kind="kind" :detail="kind === 'cfp' ? cfpDeadline : null" />
             </li>
           </ul>
 
@@ -175,7 +175,10 @@
             <h2 id="event-cfp-heading" class="font-pixel text-xl font-bold text-ink">
               Chamada de trabalhos (CFP)
             </h2>
-            <EventBadge :kind="hasActiveC4P ? 'cfp' : 'cfp-closed'" />
+            <EventBadge
+              :kind="hasActiveC4P ? 'cfp' : 'cfp-closed'"
+              :detail="hasActiveC4P ? cfpDeadline : null"
+            />
           </div>
 
           <p v-if="page.c4p.description" class="max-w-prose whitespace-pre-line font-body text-base text-ink-muted">
@@ -329,6 +332,7 @@ import {
   parseEventDate,
   sanitizeExternalUrl,
   type TicketStatus,
+  formatNumericDate,
 } from '~/utils/event-time'
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
@@ -412,7 +416,7 @@ const relativeLabel = computed(() => {
 })
 
 const dateLabel = computed(() => {
-  if (datePending.value) return 'Anunciado, com datas a confirmar'
+  if (datePending.value) return 'Com datas a confirmar'
   const event = page.value
   if (!event) return 'Data a definir'
   return formatDateRange(event.startDate, event.endDate, event.timezone ?? undefined)
@@ -511,7 +515,14 @@ const showTickets = computed(() =>
   Boolean(page.value && !datePending.value && (page.value.tickets || page.value.price)),
 )
 
-type DetailBadge = 'announced' | 'postponed' | 'cancelled' | 'past' | 'free' | 'cfp' | 'tickets' | EventFormat
+type DetailBadge = 'postponed' | 'cancelled' | 'past' | 'free' | 'cfp' | 'tickets' | EventFormat
+
+/** The CFP deadline, short enough that the badge stays on one line. */
+const cfpDeadline = computed(() => {
+  const c4p = page.value?.c4p
+  if (!c4p || !hasActiveC4P.value || !c4p.endDate) return null
+  return formatNumericDate(c4p.endDate, page.value?.timezone ?? undefined) || null
+})
 
 const badges = computed<DetailBadge[]>(() => {
   const event = page.value
@@ -522,7 +533,6 @@ const badges = computed<DetailBadge[]>(() => {
   if (event.status === 'cancelled') kinds.push('cancelled')
   else if (event.status === 'postponed') kinds.push('postponed')
   else if (isEventPast(event, now.value)) kinds.push('past')
-  else if (datePending.value) kinds.push('announced')
 
   // "Presencial" is the default; only an online or hybrid format tells a
   // reader something they cannot infer, and the location block states it too.
