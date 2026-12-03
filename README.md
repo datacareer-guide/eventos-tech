@@ -1,102 +1,99 @@
-# palco.dev 🎯
+# palco.dev
 
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+Agenda de eventos de tecnologia no Brasil: meetups, conferências e workshops com data verificada, local, preço e prazo de chamada de trabalhos. O site é estático e o acervo mora no próprio repositório, um arquivo Markdown por evento, revisado em pull request.
 
-Portal para listagem e descoberta de eventos de tecnologia no Brasil.
+São 1.223 eventos de 2022 a 2027, 3.699 páginas geradas e 575 testes.
 
-## 💻 Sobre
+## O que o site tem
 
-Uma plataforma web para facilitar a descoberta de eventos de tecnologia no Brasil: meetups, conferências, workshops e outros encontros da área tech.
+- Lista de eventos com busca, filtro por categoria e formato, CFP aberto e gratuito. O filtro fica na URL, então o link compartilhado abre o mesmo recorte.
+- Página do evento com data, local, ingressos, chamada de trabalhos, mapa do tempo até o evento e dados estruturados para busca.
+- Calendário em mês, semana e dia, com o dia atual destacado e os dias passados esmaecidos.
+- Arquivo por ano, com gráfico de eventos por ano.
+- Página dos eventos que ainda não têm data confirmada.
+- RSS, calendário assinável em `.ics` e um `.ics` por evento.
+- Cartões de Open Graph em duas polaridades, gerados no build.
+- Tema claro e escuro.
 
-Os eventos ficam versionados como arquivos Markdown no próprio repositório, o que deixa a curadoria revisável em Pull Request e mantém o conteúdo independente de qualquer banco de dados.
+## Stack
 
-## 🛠️ Tecnologias
+- Nuxt 4 com Nuxt Content 3, Tailwind 4 e Vue 3.
+- Geração estática completa, sem servidor em produção.
+- Markdown com frontmatter validado por schema Zod.
+- Treze adaptadores de importação em `scripts/ingest/adapters/`: DevOpsDays, Luma, CNCF, Sessionize, agenda-tech, Sympla, divulga, Meetup, Codecon, Campus Party, Front in Floripa, guild.host e GDG.
 
-- [Nuxt 3](https://nuxt.com/) (Vue 3 + TypeScript)
-- [Nuxt Content](https://content.nuxt.com/) para os eventos em Markdown
-- [Tailwind CSS](https://tailwindcss.com/) para o estilo
-- Geração estática (`nuxt generate`)
-
-## 🚀 Funcionalidades
-
-- Listagem de eventos tech com busca por nome e cidade
-- Filtro por categoria, ordenação e paginação
-- Página de detalhe do evento com:
-  - Data e local
-  - Informações sobre Call for Papers (CFP)
-  - Informações sobre ingressos e cupons
-  - Descrição e links úteis
-- Página "Sobre" e compartilhamento social dos eventos
-- Tema claro/escuro
-
-## 📦 Requisitos
+## Requisitos
 
 - Node.js 22
 - npm
 
-## 🧑‍💻 Instalação e desenvolvimento
+## Desenvolvimento
 
 ```bash
-# Clone o repositório
-git clone https://github.com/datacareer-guide/eventos-tech.git
-
-# Entre no diretório
-cd eventos-tech
-
-# Instale as dependências (o script postinstall roda `nuxt prepare`)
+git clone https://github.com/linhagem-tech/palco.git
+cd palco
 npm ci
-
-# Inicie o servidor de desenvolvimento em http://localhost:3000
 npm run dev
 ```
 
-## 🔧 Scripts
+O `postinstall` roda `nuxt prepare`, e o `predev` gera os cartões de Open Graph antes de subir o servidor.
 
-| Comando             | Descrição                                              |
-| ------------------- | ------------------------------------------------------ |
-| `npm run dev`       | Servidor de desenvolvimento com hot reload             |
-| `npm run generate`  | Gera o site estático em `.output/public`                |
-| `npm run build`     | Build de produção                                       |
-| `npm run preview`   | Pré-visualiza o build de produção                       |
+## Scripts
 
-Os comandos `npm run lint`, `npm run test` e `npm run validate:events` ainda não existem no `package.json`. A esteira de checagem (`.github/workflows/checks.yml`) já os invoca com `--if-present`, de modo que passam a valer automaticamente quando forem adicionados.
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento em `http://localhost:3000` |
+| `npm run generate` | Gera o site estático em `dist/` |
+| `npm run preview` | Serve o build de produção |
+| `npm run lint` | ESLint em todo o repositório |
+| `npm run typecheck` | `nuxt typecheck` |
+| `npm test` | Vitest |
+| `npm run validate:events` | Valida schema, slugs, duplicatas e campos obrigatórios dos 1.223 eventos |
+| `npm run og` | Gera os cartões de Open Graph |
+| `npm run meta` | Atualiza `app/data/meta.json` com datas de git e estrelas do repositório |
+| `npm run verify:content` | Abre a página do organizador de cada evento futuro e compara com o arquivo |
+| `npm run review` | Escreve `docs/review/` com o estado do acervo |
 
-## ✅ Verificação antes de abrir um Pull Request
+## Antes de abrir um pull request
 
 ```bash
-npm run generate
+npm run validate:events
+npm test
 ```
 
-O workflow `Checks` roda em todo Pull Request e em pushes para `main` e `feat/**`: instala dependências, executa o typecheck (informativo por enquanto), lint, testes, validação de eventos e a geração estática. Para rodar o typecheck localmente use `npx nuxi typecheck` — hoje ele depende de `typescript` e `vue-tsc` no `devDependencies`.
+O workflow `Checks` roda typecheck, lint, testes, validação dos eventos, `actionlint` nos workflows e a geração estática.
 
-## 📝 Como Adicionar um Evento
+## Como entra um evento
 
-Hoje o fluxo é manual, por issue + Pull Request:
+O formulário abre uma issue, e o workflow `apply-new-event.yml` transforma a issue em pull request com o arquivo gerado pelo mesmo pipeline da importação. A issue precisa vir de alguém com permissão de escrita no repositório.
 
-1. Abra uma issue usando o template "New Event".
-2. Preencha os dados do evento (nome, datas, cidade, local, categorias, links, ingressos e CFP).
-3. Adicione um arquivo em `content/events/<ano>/<slug>.md`, usando [`content/template.md`](./content/template.md) como base.
-4. Abra um Pull Request e aguarde a revisão.
+Para corrigir um evento que já existe, o formulário de edição pede o slug, o campo, o valor novo e a URL que prova a mudança. O workflow `apply-issue-edit.yml` altera só aquele campo, roda `validate:events` e abre o pull request. O merge continua sendo a decisão de curadoria.
 
-Um fluxo de submissão pelo próprio site (rota `/submeter`) está em desenvolvimento e ainda não está disponível — enquanto isso, use o fluxo acima.
+Evento importado de agregador passa por verificação: o pipeline abre a página do organizador e compara data e local antes de gravar. O que não confirma entra como `tbd` com o motivo no relatório.
 
-## 🗂️ Estrutura
+## Estrutura
 
 ```
+app/
+  components/        cards, calendário, filtros, marca
+  pages/             index, calendário, arquivo, sem-data, sobre, eventos
+  utils/             datas, links de calendário, grade do calendário
 content/
-  events/<ano>/*.md   # eventos (frontmatter + descrição)
-  sobre.md            # página "Sobre"
-  template.md         # modelo para novos eventos
-components/           # cards, grid, timeline, navegação
-pages/                # index, /events/<ano>, /events/<slug>, /sobre
-types/                # tipos TypeScript (Event)
-.github/workflows/    # CI de checagem
+  events/<ano>/      1.223 eventos em Markdown
+  sobre.md
+scripts/
+  ingest/            adapters, verificação, normalização, espelhamento de imagem
+  og/                cartões de Open Graph
+docs/
+  adr/               decisões de arquitetura
+  brand/             handoff de identidade
+  dividas.md         o que sabemos estar errado e não vamos corrigir agora
 ```
 
-## 🚀 Deploy
+## Deploy
 
-O site é estático: `npm run generate` produz `.output/public`. A configuração atual do Nuxt usa o preset `github-pages`; a publicação está em migração para o **Cloudflare Pages**, ainda não ativa. O deploy não é feito pelo workflow de checagem — `checks.yml` apenas valida o código.
+O build é estático e o destino é o Cloudflare Pages, conforme o ADR 001. O GitHub Pages ainda serve o build antigo em `eventos.cadumagalhaes.dev` e será desligado quando o DNS de `palco.dev.br` apontar para o Cloudflare.
 
-## 📄 Licença
+## Licença
 
-Este projeto está sob a licença MIT. Veja [LICENSE](./LICENSE).
+MIT. Veja [LICENSE](./LICENSE).
