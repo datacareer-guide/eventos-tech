@@ -82,6 +82,22 @@ local.
 
 ## Operação
 
+### 8. Os dois workflows de issue falham em todo push, sem job nenhum
+
+`.github/workflows/apply-issue-edit.yml` e `apply-new-event.yml` só escutam `issues: opened`,
+mas o GitHub cria uma execução **falha com zero jobs** a cada push na branch. O `Checks` passa;
+essas duas aparecem vermelhas e nunca rodaram de verdade, porque nenhuma issue real as disparou.
+
+**Evidência:** `gh run list --workflow apply-issue-edit.yml` mostra `push failure` desde o commit
+que as introduziu, inclusive em pushes que não tocaram no arquivo. Um workflow mínimo de teste,
+também só de `issues`, não gerou execução nenhuma — o que sugere validação recusando estes dois
+arquivos, não o gatilho.
+
+**O que fecharia:** validar os dois com `actionlint` (não instalado) e reconstruí-los a partir do
+esqueleto do `checks.yml`, que é aceito, até a execução fantasma desaparecer. Antes de confiar
+neles, abrir uma issue de teste com a label `event` e ver o PR nascer.
+
+
 ### 7. A passada semanal de verificação não tem histórico
 
 `verify.yml` roda toda semana e falha quando a página do organizador discorda do arquivo, mas o
