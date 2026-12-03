@@ -18,6 +18,12 @@
       </p>
     </header>
 
+    <EventBarChart
+      :rows="bars"
+      caption="Eventos por ano, do mais antigo ao mais recente."
+      class="max-w-2xl"
+    />
+
     <ul class="flex list-none flex-col border-t border-border">
       <li v-for="group in groups" :key="group.year" class="border-b border-border">
         <NuxtLink
@@ -78,6 +84,14 @@ const groups = computed(() => {
     .sort((a, b) => b[0].localeCompare(a[0]))
     .map(([year, list]) => ({ year, events: list }))
 })
+
+/** Oldest first: a series reads left to right in time. */
+const bars = computed(() =>
+  [...groups.value]
+    .filter(group => /^\d{4}$/.test(group.year))
+    .sort((a, b) => a.year.localeCompare(b.year))
+    .map(group => ({ label: group.year, count: group.events.length })),
+)
 
 useSeoMeta({
   title: `${TITLE} · palco.dev`,
