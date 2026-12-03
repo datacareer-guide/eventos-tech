@@ -138,16 +138,21 @@ const MONTH = { size: 22, lineHeight: 1.3 } as const
 const CODE = { size: 42, lineHeight: 1 } as const
 const NOTCH = { size: 28, insetX: 16.5, insetY: 4, border: 4 } as const
 
-/** The ET seal on its 16×16 grid, exactly as `app/components/BrandSeal.vue` draws it. */
+/**
+ * The seal — the on-air microphone on its 16×16 grid — exactly as
+ * `app/components/BrandSeal.vue` draws it (and `public/brand/seal-mic.svg`).
+ * Accent is painted last so the signal light sits inside the capsule.
+ */
 const SEAL_PRIMARY = [
-  [1, 1, 2, 12],
-  [3, 1, 5, 2],
-  [3, 6, 3, 2],
-  [3, 11, 5, 2],
+  [6, 1, 4, 7],
+  [4, 6, 1, 4],
+  [11, 6, 1, 4],
+  [5, 10, 6, 1],
+  [7, 11, 2, 2],
+  [5, 13, 6, 2],
 ] as const
 const SEAL_ACCENT = [
-  [7, 4, 8, 2],
-  [10, 6, 2, 9],
+  [7, 3, 2, 2],
 ] as const
 
 /* --------------------------------------------------------------- primitives */
@@ -208,19 +213,20 @@ function seal(x: number, y: number, size: number, palette: CardPalette): string 
 }
 
 /**
- * The wordmark: `Eventos Tech` in PixelOperator Bold plus the square accent
- * block that closes it, 0.5em a side and 0.12em after the last glyph with its
- * bottom on the baseline — `BrandWordmark.vue`, measured on the real advances.
+ * The wordmark: `palco.dev` in PixelOperator Bold plus the square accent block
+ * that closes it, 0.36em a side and 0.08em after the last glyph with its bottom
+ * on the baseline — the numbers `BrandWordmark.vue` sets (the handoff's block
+ * size), measured on the real advances, so card and site print the same mark.
  */
 function wordmark(faces: CardFaces, palette: CardPalette): string {
   const size = FIELD.wordmarkSize
   const top = FIELD.wordmarkTop
   const base = top + baseline(faces.display, size, 1)
-  const width = faces.display.width('Eventos Tech', size)
-  const block = size * 0.5
-  const gap = size * 0.12
+  const width = faces.display.width('palco.dev', size)
+  const block = size * 0.36
+  const gap = size * 0.08
   return (
-    text('Eventos Tech', {
+    text('palco.dev', {
       x: FIELD.marginX,
       y: base,
       size,

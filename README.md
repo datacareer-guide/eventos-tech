@@ -1,4 +1,4 @@
-# Eventos Tech 🎯
+# palco.dev 🎯
 
 ![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
 

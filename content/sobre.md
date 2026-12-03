@@ -1,8 +1,8 @@
 ---
-title: Sobre o Eventos Tech
+title: Sobre o palco.dev
 ---
 
-O Eventos Tech reúne meetups, conferências e workshops de tecnologia no Brasil em uma
+O palco.dev reúne meetups, conferências e workshops de tecnologia no Brasil em uma
 agenda só, sem procurar o mesmo evento em cinco redes sociais diferentes.
 
 ## Curadoria da comunidade

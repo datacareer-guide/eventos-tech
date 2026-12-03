@@ -1,7 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
 import { eventIcs } from '~/utils/calendar-link'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 /**
  * `/events/<year>/<slug>/event.ics`: one event as a calendar file.

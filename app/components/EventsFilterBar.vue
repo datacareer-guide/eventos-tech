@@ -5,15 +5,22 @@
         <label for="events-search" class="font-body text-sm font-semibold text-ink">
           Buscar eventos
         </label>
-        <input
-          id="events-search"
-          v-model="query"
-          type="search"
-          inputmode="search"
-          autocomplete="off"
-          placeholder="Nome, cidade ou venue"
-          class="min-h-10 w-full rounded-[2px] border border-border-strong bg-surface px-3 py-2 font-body text-base text-ink transition-colors duration-150 placeholder:text-ink-muted hover:border-accent"
-        >
+        <div class="relative">
+          <BrandIcon
+            name="search"
+            :size="16"
+            class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted"
+          />
+          <input
+            id="events-search"
+            v-model="query"
+            type="search"
+            inputmode="search"
+            autocomplete="off"
+            placeholder="Nome, cidade ou venue"
+            class="min-h-10 w-full rounded-[2px] border border-border-strong bg-surface py-2 pl-9 pr-3 font-body text-base text-ink transition-colors duration-150 placeholder:text-ink-muted hover:border-accent"
+          >
+        </div>
       </div>
 
       <div class="flex flex-col gap-1">
@@ -62,7 +69,7 @@
           :class="pillClass(onlyCfp, 'info')"
           @click="onlyCfp = !onlyCfp"
         >
-          <MegaphoneIcon class="size-4 shrink-0" aria-hidden="true" />
+          <BrandIcon name="mic" :size="16" />
           CFP aberto
         </button>
 
@@ -129,7 +136,6 @@
 import {
   Bars3Icon,
   CheckCircleIcon,
-  MegaphoneIcon,
   Squares2X2Icon,
 } from '@heroicons/vue/20/solid'
 import { getCategoryLabel } from '#shared/taxonomy'

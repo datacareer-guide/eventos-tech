@@ -58,7 +58,7 @@ import type { TechEvent } from '~/types/event'
 import { sortEventsForListing } from '~/utils/event-time'
 import { useEventFilters } from '~/composables/useEventFilters'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 const route = useRoute()
 const year = computed(() => String(route.params.year))
@@ -90,7 +90,7 @@ const isYearEmpty = computed(
 )
 
 const canonical = computed(() => `${SITE_URL}/events/${year.value}`)
-const pageTitle = computed(() => `Eventos em ${year.value} · Eventos Tech`)
+const pageTitle = computed(() => `Eventos em ${year.value} · palco.dev`)
 const pageDescription = computed(() =>
   `Agenda de eventos de tecnologia no Brasil em ${year.value}: meetups, conferências e workshops, com CFP, ingressos e local.`,
 )
@@ -99,12 +99,12 @@ useSeoMeta({
   title: pageTitle,
   description: pageDescription,
   ogType: 'website',
-  ogSiteName: 'Eventos Tech',
+  ogSiteName: 'palco.dev',
   ogTitle: () => `Eventos em ${year.value}`,
   ogDescription: pageDescription,
   ogUrl: canonical,
   ogImage: `${SITE_URL}/img/og-default.png`,
-  ogImageAlt: () => `Eventos Tech, agenda de ${year.value}`,
+  ogImageAlt: () => `palco.dev, agenda de ${year.value}`,
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
 })

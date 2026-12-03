@@ -33,11 +33,11 @@
           :datetime="startDate"
           class="flex items-center gap-1.5 font-pixel text-base font-bold leading-tight text-ink tabular-nums sm:text-lg"
         >
-          <CalendarDaysIcon class="size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          <BrandIcon name="calendar" :size="16" class="text-ink-muted" />
           {{ dateLabel }}
         </time>
         <p class="flex items-start gap-1.5 font-body text-sm text-ink">
-          <MapPinIcon class="mt-0.5 size-4 shrink-0 text-ink-muted" aria-hidden="true" />
+          <BrandIcon name="pin" :size="16" class="mt-0.5 text-ink-muted" />
           <span>{{ placeLabel }}</span>
         </p>
       </div>
@@ -86,7 +86,7 @@
  * with the date, then the city and state, so a reader scanning a column
  * compares the same two facts every time.
  */
-import { ArrowRightIcon, CalendarDaysIcon, MapPinIcon } from '@heroicons/vue/16/solid'
+import { ArrowRightIcon } from '@heroicons/vue/16/solid'
 import type { TechEvent } from '~/types/event'
 import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
 import {

@@ -36,7 +36,7 @@ function isDated(file: string): boolean {
   return /^startDate:[ \t]*["']?\d{4}-\d{2}-\d{2}/m.test(frontmatter)
 }
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -80,12 +80,12 @@ export default defineNuxtConfig({
         {
           rel: 'alternate',
           type: 'application/rss+xml',
-          title: 'Eventos Tech',
+          title: 'palco.dev',
           href: '/rss.xml',
         },
       ],
       meta: [
-        { property: 'og:site_name', content: 'Eventos Tech' },
+        { property: 'og:site_name', content: 'palco.dev' },
         { property: 'og:image', content: `${SITE_URL}/img/og-default.png` },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },

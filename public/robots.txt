@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eventos.cadumagalhaes.dev/sitemap.xml
+Sitemap: https://palco.dev.br/sitemap.xml

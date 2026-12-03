@@ -3,7 +3,8 @@
     class="inline-flex items-center gap-1 rounded-[2px] border px-1.5 py-0.5 font-body text-xs font-semibold leading-4"
     :class="tone.classes"
   >
-    <component :is="tone.icon" class="size-4 shrink-0" aria-hidden="true" />
+    <BrandIcon v-if="tone.brandIcon" :name="tone.brandIcon" :size="16" />
+    <component :is="tone.icon" v-else class="size-4 shrink-0" aria-hidden="true" />
     <span>{{ tone.label }}<template v-if="detail"> até {{ detail }}</template></span>
   </span>
 </template>
@@ -19,12 +20,8 @@ import {
   ArchiveBoxIcon,
   ArrowsRightLeftIcon,
   CheckCircleIcon,
-  ClockIcon,
   ExclamationTriangleIcon,
   GlobeAltIcon,
-  MapPinIcon,
-  MegaphoneIcon,
-  TicketIcon,
   XCircleIcon,
 } from '@heroicons/vue/16/solid'
 
@@ -42,7 +39,10 @@ type BadgeKind =
 
 interface BadgeTone {
   label: string
-  icon: Component
+  /** A heroicon, for the kinds the brand kit does not draw. */
+  icon?: Component
+  /** A brand icon, for the kinds it does: one shape, drawn twice instead of scaled. */
+  brandIcon?: 'mic' | 'clock' | 'ticket' | 'pin'
   classes: string
 }
 
@@ -54,17 +54,17 @@ const TONES: Record<BadgeKind, BadgeTone> = {
   },
   cfp: {
     label: 'CFP aberto',
-    icon: MegaphoneIcon,
+    brandIcon: 'mic',
     classes: 'border-status-info bg-status-info-surface text-status-info',
   },
   'cfp-closed': {
     label: 'CFP encerrado',
-    icon: ClockIcon,
+    brandIcon: 'clock',
     classes: 'border-border bg-surface-raised text-ink-muted',
   },
   tickets: {
     label: 'Ingressos à venda',
-    icon: TicketIcon,
+    brandIcon: 'ticket',
     classes: 'border-accent bg-surface text-accent',
   },
   postponed: {
@@ -84,7 +84,7 @@ const TONES: Record<BadgeKind, BadgeTone> = {
   },
   'in-person': {
     label: 'Presencial',
-    icon: MapPinIcon,
+    brandIcon: 'pin',
     classes: 'border-border-strong bg-surface text-ink-muted',
   },
   online: {

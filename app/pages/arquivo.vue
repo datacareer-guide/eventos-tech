@@ -45,7 +45,7 @@
 import type { TechEvent } from '~/types/event'
 import { isEventPast } from '~/utils/event-time'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 const TITLE = 'Eventos por ano'
 const DESCRIPTION
   = 'Agenda de eventos de tecnologia no Brasil, ano a ano, com local, programação e links oficiais de cada edição.'
@@ -80,11 +80,11 @@ const groups = computed(() => {
 })
 
 useSeoMeta({
-  title: `${TITLE} · Eventos Tech`,
+  title: `${TITLE} · palco.dev`,
   description: DESCRIPTION,
   ogType: 'website',
-  ogSiteName: 'Eventos Tech',
-  ogTitle: `${TITLE} · Eventos Tech`,
+  ogSiteName: 'palco.dev',
+  ogTitle: `${TITLE} · palco.dev`,
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/arquivo`,
   ogImage: `${SITE_URL}/img/og-default.png`,

@@ -1,6 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 /** Pages that exist without a content row behind them. */
 const STATIC_PATHS = ['/', '/sobre', '/events/2025', '/events/2026'] as const

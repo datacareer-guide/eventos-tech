@@ -44,12 +44,12 @@ const props = withDefaults(
     url?: string
   }>(),
   {
-    title: 'Eventos Tech',
+    title: 'palco.dev',
     url: '',
   },
 )
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 const route = useRoute()
 const statusMessage = ref('')

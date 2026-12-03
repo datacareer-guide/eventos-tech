@@ -169,7 +169,7 @@ const DEFAULT_CACHE_TTL_MS = 24 * 60 * 60 * 1000
 const REQUEST_TIMEOUT_MS = 15_000
 
 /** Names the project and where to complain, as every polite scraper should. */
-export const USER_AGENT = 'EventosTechBot/1.0 (+https://eventos.cadumagalhaes.dev/sobre)'
+export const USER_AGENT = 'PalcoDevBot/1.0 (+https://palco.dev.br/sobre)'
 
 interface CacheEntry {
   at: number

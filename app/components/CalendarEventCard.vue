@@ -23,7 +23,9 @@
       :class="compact ? 'size-5 bg-transparent' : 'size-8 border border-border-strong bg-surface-raised'"
       aria-hidden="true"
     >
-      <component :is="formatIcon" :class="compact ? 'size-3.5' : 'size-4'" />
+      <BrandIcon v-if="formatGlyph === 'pin'" name="pin" :size="16" />
+      <GlobeAltIcon v-else-if="formatGlyph === 'online'" :class="glyphClass" aria-hidden="true" />
+      <ArrowsRightLeftIcon v-else :class="glyphClass" aria-hidden="true" />
     </span>
 
     <span class="flex min-w-0 flex-col">
@@ -39,7 +41,7 @@
           <CheckCircleIcon class="size-3.5" aria-hidden="true" /><span class="sr-only">Gratuito</span>
         </span>
         <span v-if="cfpOpen" class="text-status-info" :title="'CFP aberto'">
-          <MegaphoneIcon class="size-3.5" aria-hidden="true" /><span class="sr-only">CFP aberto</span>
+          <BrandIcon name="mic" :size="16" /><span class="sr-only">CFP aberto</span>
         </span>
         <span v-if="event.format === 'online'" class="text-ink-muted" :title="'Online'">
           <GlobeAltIcon class="size-3.5" aria-hidden="true" /><span class="sr-only">Online</span>
@@ -63,11 +65,8 @@ import {
   ArrowsRightLeftIcon,
   CheckCircleIcon,
   GlobeAltIcon,
-  MapPinIcon,
-  MegaphoneIcon,
 } from '@heroicons/vue/16/solid'
-import type { Component } from 'vue'
-import type { EventFormat, TechEvent } from '~/types/event'
+import type { TechEvent } from '~/types/event'
 import { isC4pActive } from '~/utils/event-time'
 
 const props = withDefaults(defineProps<{
@@ -89,15 +88,15 @@ const thumb = computed(() => {
   return props.event.image?.src ?? null
 })
 
-const FORMAT_ICONS: Record<EventFormat, Component> = {
-  'in-person': MapPinIcon,
-  online: GlobeAltIcon,
-  hybrid: ArrowsRightLeftIcon,
-}
+/** The format reads as one glyph: the kit's pin, or a heroicon for the two
+ * formats the kit does not draw. */
+const formatGlyph = computed<'pin' | 'online' | 'hybrid'>(() => {
+  if (props.event.format === 'online') return 'online'
+  if (props.event.format === 'hybrid') return 'hybrid'
+  return 'pin'
+})
 
-const formatIcon = computed<Component>(() =>
-  props.event.format ? FORMAT_ICONS[props.event.format] : MapPinIcon,
-)
+const glyphClass = computed(() => (props.compact ? 'size-3.5' : 'size-4'))
 
 const cfpOpen = computed(() => isC4pActive(props.event.c4p))
 

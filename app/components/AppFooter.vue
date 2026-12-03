@@ -4,7 +4,7 @@
       class="mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6"
     >
       <p class="text-sm text-ink-muted">
-        © 2026 Eventos Tech
+        © 2026 palco.dev
         <span class="text-ink-muted/80"> · atualizado em {{ formattedDate(site.generatedAt) }}</span>
       </p>
 

@@ -15,7 +15,7 @@
 import { renderCalendar } from '../../server/utils/calendar'
 import { DEFAULT_TIMEZONE, parseEventDate } from './event-time'
 
-export const DEFAULT_SITE_URL = 'https://eventos.cadumagalhaes.dev'
+export const DEFAULT_SITE_URL = 'https://palco.dev.br'
 
 /** The subset of an event these helpers need; any content row satisfies it. */
 export interface CalendarLinkEvent {
@@ -95,7 +95,7 @@ function locationOf(event: CalendarLinkEvent): string {
 }
 
 function detailsOf(event: CalendarLinkEvent, siteUrl: string): string {
-  return `${siteUrl}${event.path}\n\nAgenda curada pelo Eventos Tech.`
+  return `${siteUrl}${event.path}\n\nAgenda curada pelo palco.dev.`
 }
 
 /**

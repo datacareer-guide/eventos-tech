@@ -11,27 +11,30 @@
     :aria-hidden="decorative ? 'true' : undefined"
     :focusable="decorative ? 'false' : undefined"
   >
-    <!-- Pixel E, x=1..7, y=1..12. -->
+    <!-- Capsule of the microphone, x=6..10, y=1..8. -->
     <g class="brand-seal__primary">
-      <rect x="1" y="1" width="2" height="12" />
-      <rect x="3" y="1" width="5" height="2" />
-      <rect x="3" y="6" width="3" height="2" />
-      <rect x="3" y="11" width="5" height="2" />
+      <rect x="6" y="1" width="4" height="7" />
+      <!-- U-shaped cradle, then the stem and the T base. -->
+      <rect x="4" y="6" width="1" height="4" />
+      <rect x="11" y="6" width="1" height="4" />
+      <rect x="5" y="10" width="6" height="1" />
+      <rect x="7" y="11" width="2" height="2" />
+      <rect x="5" y="13" width="6" height="2" />
     </g>
-    <!-- Interlocking pixel T, x=7..14, y=4..14. -->
+    <!-- The on-air signal: two pixels of accent inside the capsule. -->
     <g class="brand-seal__accent">
-      <rect x="7" y="4" width="8" height="2" />
-      <rect x="10" y="6" width="2" height="9" />
+      <rect x="7" y="3" width="2" height="2" />
     </g>
   </svg>
 </template>
 
 <script setup lang="ts">
 /**
- * The ET seal: a 16×16 pixel grid, primary = ink, accent = accent, no outline
- * and no monochrome variant. Approved sizes are 16 (favicon), 24 (header, next
- * to the wordmark), 32 (card), 64 (avatar) and 256 (badge); anything else
- * enlarges cells that were not drawn for it.
+ * The seal: the on-air microphone on a 16×16 pixel grid, primary = ink,
+ * accent = the signal light, no outline and no monochrome variant. Approved
+ * sizes are 16 (favicon), 24 (header, next to the wordmark), 32 (card), 64
+ * (avatar) and 256 (stage badge); anything else enlarges cells that were not
+ * drawn for it.
  *
  * Colours come from tokens, so the seal never needs a polarity prop: inside a
  * `.dark` subtree it takes the dark ink and the dark accent.
@@ -47,7 +50,7 @@ withDefaults(
   {
     size: 32,
     decorative: false,
-    label: 'Selo ET do Eventos Tech',
+    label: 'Selo do palco.dev',
   },
 )
 </script>

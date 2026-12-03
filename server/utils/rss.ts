@@ -37,7 +37,7 @@ export function rfc822(value: string): string {
 
 export function renderRss(events: FeedEvent[], options: FeedOptions): string {
   const siteUrl = options.siteUrl
-  const title = options.title ?? 'Eventos Tech'
+  const title = options.title ?? 'palco.dev'
   const description = options.description ?? 'Eventos de tecnologia no Brasil.'
   const now = options.now ?? new Date()
   const limit = options.limit ?? 100

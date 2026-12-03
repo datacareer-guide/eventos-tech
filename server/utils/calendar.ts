@@ -125,17 +125,17 @@ function renderEvent(event: CalendarEvent, siteUrl: string): string[] {
 
 export function renderCalendar(events: CalendarEvent[], options: CalendarOptions): string {
   const { siteUrl } = options
-  const name = options.calendarName ?? 'Eventos Tech'
+  const name = options.calendarName ?? 'palco.dev'
   const now = options.now ?? new Date()
 
   const head = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Eventos Tech//Agenda de eventos de tecnologia//PT-BR',
+    'PRODID:-//palco.dev//Agenda de eventos de tecnologia//PT-BR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     `X-WR-CALNAME:${escapeIcsText(name)}`,
-    `X-WR-CALDESC:${escapeIcsText('Eventos de tecnologia no Brasil, pela curadoria do Eventos Tech')}`,
+    `X-WR-CALDESC:${escapeIcsText('Eventos de tecnologia no Brasil, pela curadoria do palco.dev')}`,
     'REFRESH-INTERVAL;VALUE=DURATION:P1D',
     'X-PUBLISHED-TTL:P1D',
     `DTSTAMP:${utcStamp(now.toISOString())}`,

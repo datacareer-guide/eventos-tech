@@ -73,7 +73,7 @@ describe('googleCalendarUrl', () => {
     expect(url.searchParams.get('location')).toBe('UNINASSAU Graças, Recife - PE')
     expect(url.searchParams.get('ctz')).toBe('America/Sao_Paulo')
     expect(url.searchParams.get('details')).toContain(`${SITE}/events/2026/devopsdays-recife-2026`)
-    expect(url.searchParams.get('details')).toContain('Eventos Tech')
+    expect(url.searchParams.get('details')).toContain('palco.dev')
   })
 
   it('writes a multi-day all-day event with the end day exclusive', () => {

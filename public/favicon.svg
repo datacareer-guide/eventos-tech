@@ -1,23 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges">
-  <title>Eventos Tech</title>
-  <!-- Selo ET drawn on the 16×16 grid: the same geometry BrandSeal.vue renders
-       at 16px, where one cell is one pixel. Farol palette, both polarities. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" role="img" aria-label="palco.dev">
+  <rect x="6" y="1" width="4" height="7" fill="#111113"/>
+  <rect x="7" y="3" width="2" height="2" fill="#b81d38"/>
+  <rect x="4" y="6" width="1" height="4" fill="#111113"/>
+  <rect x="11" y="6" width="1" height="4" fill="#111113"/>
+  <rect x="5" y="10" width="6" height="1" fill="#111113"/>
+  <rect x="7" y="11" width="2" height="2" fill="#111113"/>
+  <rect x="5" y="13" width="6" height="2" fill="#111113"/>
   <style>
-    .seal-e { fill: #111113; }
-    .seal-t { fill: #b81d38; }
     @media (prefers-color-scheme: dark) {
-      .seal-e { fill: #f9fafb; }
-      .seal-t { fill: #ff6b81; }
+      rect[fill="#111113"] { fill: #f9fafb; }
+      rect[fill="#b81d38"] { fill: #ff6b81; }
     }
   </style>
-  <g class="seal-e">
-    <rect x="1" y="1" width="2" height="12" />
-    <rect x="3" y="1" width="5" height="2" />
-    <rect x="3" y="6" width="3" height="2" />
-    <rect x="3" y="11" width="5" height="2" />
-  </g>
-  <g class="seal-t">
-    <rect x="7" y="4" width="8" height="2" />
-    <rect x="10" y="6" width="2" height="9" />
-  </g>
 </svg>

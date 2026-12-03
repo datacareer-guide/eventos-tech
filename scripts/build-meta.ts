@@ -84,7 +84,7 @@ async function repoStats(): Promise<Meta['repo']> {
     const response = await fetch(`https://api.github.com/repos/${REPO}`, {
       headers: {
         accept: 'application/vnd.github+json',
-        'user-agent': 'EventosTechBot/1.0 (+https://eventos.cadumagalhaes.dev/sobre)',
+        'user-agent': 'PalcoDevBot/1.0 (+https://palco.dev.br/sobre)',
         ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}),
       },
     })

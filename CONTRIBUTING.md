@@ -1,6 +1,6 @@
 # Guia de Contribuição
 
-Obrigado por considerar contribuir para o **Eventos Tech**! Aqui estão as diretrizes para ajudar você a começar.
+Obrigado por considerar contribuir para o **palco.dev**! Aqui estão as diretrizes para ajudar você a começar.
 
 ## Como Contribuir
 

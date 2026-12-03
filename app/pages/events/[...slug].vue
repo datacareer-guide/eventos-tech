@@ -28,7 +28,7 @@
 
           <div class="flex flex-col gap-1.5 border-y border-border py-4">
             <p class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <CalendarDaysIcon class="size-5 shrink-0 self-center text-ink-muted" aria-hidden="true" />
+              <BrandIcon name="calendar" :size="20" class="self-center text-ink-muted" />
               <span class="sr-only">Data:</span>
               <time
                 :datetime="page.startDate ?? undefined"
@@ -48,10 +48,11 @@
               :href="official.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-11 items-center rounded-[2px] border border-accent bg-accent px-4 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
+              class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-accent bg-accent px-4 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
             >
               {{ official.label }}
               <span class="sr-only"> (abre em nova aba)</span>
+              <BrandIcon name="external" :size="16" />
             </a>
             <a
               v-if="ticketsHref"
@@ -71,7 +72,7 @@
                 aria-label="Adicionar este evento ao Google Calendar (abre em nova aba)"
                 class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
               >
-                <CalendarDaysIcon class="size-4 shrink-0" aria-hidden="true" />
+                <BrandIcon name="calendar" :size="16" />
                 Google Calendar
               </a>
               <a
@@ -312,7 +313,6 @@
 <script setup lang="ts">
 import {
   ArrowDownTrayIcon,
-  CalendarDaysIcon,
   ChatBubbleLeftIcon,
   CodeBracketIcon,
   GlobeAltIcon,
@@ -336,7 +336,7 @@ import {
   formatNumericDate,
 } from '~/utils/event-time'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 const route = useRoute()
 // Static directory hosts may redirect to a trailing slash; Content paths and
@@ -547,7 +547,7 @@ const badges = computed<DetailBadge[]>(() => {
 })
 
 const canonical = computed(() => `${SITE_URL}${page.value?.path ?? eventPath.value}`)
-const pageTitle = computed(() => `${page.value?.name ?? 'Evento'} · Eventos Tech`)
+const pageTitle = computed(() => `${page.value?.name ?? 'Evento'} · palco.dev`)
 const pageDescription = computed(() => seoDescription())
 
 /**
@@ -572,8 +572,8 @@ useSeoMeta({
   title: pageTitle,
   description: pageDescription,
   ogType: 'article',
-  ogSiteName: 'Eventos Tech',
-  ogTitle: () => page.value?.name ?? 'Eventos Tech',
+  ogSiteName: 'palco.dev',
+  ogTitle: () => page.value?.name ?? 'palco.dev',
   ogDescription: pageDescription,
   ogUrl: canonical,
   ogImage: socialImage,

@@ -1,16 +1,15 @@
 <template>
   <span class="brand-wordmark" :style="sizeStyle">
-    Eventos Tech<span class="brand-wordmark__block" aria-hidden="true" />
+    palco.dev<span class="brand-wordmark__block" aria-hidden="true" />
   </span>
 </template>
 
 <script setup lang="ts">
 /**
  * The wordmark: the words in PixelOperator 700 plus a square accent block at
- * the end, baseline-aligned and one letter wide. PixelOperator is not uniformly
- * 0.5em per glyph (`t` is 0.438em, `space` 0.25em, `W` 0.563em, measured on the
- * shipped woff2), so the block is sized to the widest common glyph, 0.5em, and
- * may sit a couple of pixels narrower or wider than the last letter.
+ * the end, baseline-aligned. The block is 0.36em, the size the handoff
+ * (`kits.html`) specifies for the wordmark, with an eighth of an em of gap. The
+ * words are "palco.dev" with the dot: the dot is part of the name, not styling.
  *
  * Colour is inherited (ink) and the block takes --accent, so one component
  * serves both polarities: it flips with `.dark` like every other token.
@@ -49,9 +48,9 @@ const sizeStyle = computed(() => {
 
 .brand-wordmark__block {
   display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-inline-start: 0.12em;
+  width: 0.36em;
+  height: 0.36em;
+  margin-inline-start: 0.08em;
   background-color: var(--accent);
   vertical-align: baseline;
 }

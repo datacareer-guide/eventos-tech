@@ -89,7 +89,7 @@ import { HOME_LIGHT_URL } from '~~/scripts/og/card'
 import { isC4pActive, isEventPast, isEventTbd, sortEventsForListing } from '~/utils/event-time'
 import { useEventFilters } from '~/composables/useEventFilters'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 const TITLE = 'Eventos de tecnologia no Brasil'
 const DESCRIPTION
   = 'Agenda colaborativa de meetups, conferências e workshops de tecnologia no Brasil. Datas, locais, ingressos e prazos de submissão.'
@@ -134,17 +134,17 @@ const stats = computed(() => {
 })
 
 useSeoMeta({
-  title: `${TITLE} · Eventos Tech`,
+  title: `${TITLE} · palco.dev`,
   description: DESCRIPTION,
   ogType: 'website',
-  ogSiteName: 'Eventos Tech',
+  ogSiteName: 'palco.dev',
   ogTitle: TITLE,
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/`,
   // The card build writes both polarities (scripts/og-image.ts). A crawler has no
   // colour-scheme preference to ask, so the light card is the one referenced.
   ogImage: `${SITE_URL}${HOME_LIGHT_URL}`,
-  ogImageAlt: 'Eventos Tech, agenda de eventos de tecnologia no Brasil',
+  ogImageAlt: 'palco.dev, agenda de eventos de tecnologia no Brasil',
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
   twitterTitle: TITLE,
@@ -160,7 +160,7 @@ useHead({
       textContent: {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Eventos Tech',
+        name: 'palco.dev',
         alternateName: 'Eventos de tecnologia no Brasil',
         url: `${SITE_URL}/`,
         inLanguage: 'pt-BR',

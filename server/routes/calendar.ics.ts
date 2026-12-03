@@ -1,7 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
 import { renderCalendar } from '../utils/calendar'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 
 /**
  * `calendar.ics`: one VEVENT per upcoming event. A static site can still hand

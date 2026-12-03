@@ -21,7 +21,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EVENTS_DIR = join(ROOT, 'content', 'events')
 const OUT = join(ROOT, 'docs', 'review', `links-${new Date().toISOString().slice(0, 10)}.md`)
 
-const UA = 'EventosTechBot/1.0 (+https://eventos.cadumagalhaes.dev/sobre)'
+const UA = 'PalcoDevBot/1.0 (+https://palco.dev.br/sobre)'
 
 interface Row {
   path: string

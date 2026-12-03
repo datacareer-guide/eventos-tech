@@ -78,7 +78,7 @@ export interface HomeCard {
 export const HOME_CLAIM: readonly [string, string] = ['Eventos de tecnologia', 'no Brasil.']
 
 /** The domain printed in the card's bottom-left corner. */
-export const SITE_DOMAIN = 'eventos.cadumagalhaes.dev'
+export const SITE_DOMAIN = 'palco.dev.br'
 
 /** Where the cards live, repo-relative. `public/` reaches `dist/` untouched. */
 export const CARD_DIR = 'public/og'

@@ -1,7 +1,7 @@
 import { queryCollection } from '@nuxt/content/server'
 import { renderRss } from '../utils/rss'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 const DESCRIPTION = 'Eventos de tecnologia no Brasil, com data, local, ingressos e prazos de submissão.'
 
 /** `rss.xml`: the agenda as a feed. Rendering lives in `server/utils/rss.ts`. */

@@ -55,12 +55,19 @@
       <div class="flex flex-wrap items-end gap-3">
         <label class="flex min-w-48 flex-1 flex-col gap-1">
           <span class="font-body text-sm font-semibold text-ink">Buscar</span>
-          <input
-            v-model="query"
-            type="search"
-            placeholder="Nome, cidade ou venue"
-            class="min-h-10 w-full rounded-[2px] border border-border-strong bg-surface px-3 py-2 font-body text-base text-ink placeholder:text-ink-muted"
-          >
+          <span class="relative flex">
+            <BrandIcon
+              name="search"
+              :size="16"
+              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted"
+            />
+            <input
+              v-model="query"
+              type="search"
+              placeholder="Nome, cidade ou venue"
+              class="min-h-10 w-full rounded-[2px] border border-border-strong bg-surface py-2 pl-9 pr-3 font-body text-base text-ink placeholder:text-ink-muted"
+            >
+          </span>
         </label>
 
         <label class="flex flex-col gap-1">
@@ -91,7 +98,7 @@
           :aria-pressed="onlyCfp"
           @click="onlyCfp = !onlyCfp"
         >
-          <MegaphoneIcon class="size-4" aria-hidden="true" />
+          <BrandIcon name="mic" :size="16" />
           CFP aberto
         </button>
 
@@ -152,7 +159,6 @@ import {
   CheckCircleIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  MegaphoneIcon,
 } from '@heroicons/vue/16/solid'
 import type { TechEvent } from '~/types/event'
 import { useEventFilters } from '~/composables/useEventFilters'
@@ -160,7 +166,7 @@ import { weekDays, weekStart } from '~/utils/calendar-grid'
 import { normalizeCategoryKey } from '#shared/taxonomy'
 import { isC4pActive } from '~/utils/event-time'
 
-const SITE_URL = 'https://eventos.cadumagalhaes.dev'
+const SITE_URL = 'https://palco.dev.br'
 const TITLE = 'Calendário'
 const DESCRIPTION = 'A agenda de eventos de tecnologia no Brasil em mês, semana ou dia.'
 
@@ -323,11 +329,11 @@ function goToday(): void {
 }
 
 useSeoMeta({
-  title: `${TITLE} · Eventos Tech`,
+  title: `${TITLE} · palco.dev`,
   description: DESCRIPTION,
   ogType: 'website',
-  ogSiteName: 'Eventos Tech',
-  ogTitle: `${TITLE} · Eventos Tech`,
+  ogSiteName: 'palco.dev',
+  ogTitle: `${TITLE} · palco.dev`,
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/calendario`,
   ogImage: `${SITE_URL}/img/og-default.png`,
