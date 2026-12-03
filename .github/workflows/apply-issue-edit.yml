@@ -37,7 +37,7 @@ jobs:
     name: Edit the event file and open a pull request
     if: |
       contains(github.event.issue.labels.*.name, 'event-edit') &&
-      github.repository == 'datacareer-guide/eventos-tech'
+      github.repository == 'linhagem-tech/eventos-tech'
     runs-on: ubuntu-latest
     permissions:
       contents: write

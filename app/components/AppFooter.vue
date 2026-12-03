@@ -47,7 +47,7 @@
           </li>
           <li>
             <a
-              href="https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml"
+              href="https://github.com/linhagem-tech/eventos-tech/issues/new?template=new_event.yml"
               class="inline-flex min-h-6 items-center rounded-sm text-ink-muted transition-colors duration-150 hover:text-accent"
             >
               Submeter evento

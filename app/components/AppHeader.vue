@@ -101,7 +101,7 @@ const navItems: NavItem[] = [
   { label: 'Calendário', to: '/calendario', exact: false },
   { label: 'Por ano', to: '/arquivo', exact: false },
   { label: 'Sem data', to: '/sem-data', exact: false },
-  { label: 'Submeter', to: 'https://github.com/datacareer-guide/eventos-tech/issues/new?template=new_event.yml', exact: false, external: true },
+  { label: 'Submeter', to: 'https://github.com/linhagem-tech/eventos-tech/issues/new?template=new_event.yml', exact: false, external: true },
   { label: 'Sobre', to: '/sobre', exact: false },
 ]
 
