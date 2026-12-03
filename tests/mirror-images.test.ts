@@ -182,7 +182,9 @@ describe('mirrorImages', () => {
     const root = makeRoot()
     const path = writeRecord(root, 'evento-grande', 'https://images.sympla.com.br/banner.jpg')
     const before = readFileSync(path, 'utf8')
-    const huge = new Uint8Array(1_600_000)
+    // Above the 2 MB ceiling, which exists because a legitimate 1080x1350
+    // portrait card weighs 1.7 MB.
+    const huge = new Uint8Array(2_200_000)
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(imageResponse(huge, 'image/png'))
 
     const { report, lines } = await mirror(root, fetchImpl, { write: true })

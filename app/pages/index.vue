@@ -85,6 +85,7 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
+import { HOME_LIGHT_URL } from '~~/scripts/og/card'
 import { isC4pActive, isEventPast, isEventTbd, sortEventsForListing } from '~/utils/event-time'
 import { useEventFilters } from '~/composables/useEventFilters'
 
@@ -140,13 +141,15 @@ useSeoMeta({
   ogTitle: TITLE,
   ogDescription: DESCRIPTION,
   ogUrl: `${SITE_URL}/`,
-  ogImage: `${SITE_URL}/img/og-default.png`,
+  // The card build writes both polarities (scripts/og-image.ts). A crawler has no
+  // colour-scheme preference to ask, so the light card is the one referenced.
+  ogImage: `${SITE_URL}${HOME_LIGHT_URL}`,
   ogImageAlt: 'Eventos Tech, agenda de eventos de tecnologia no Brasil',
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
   twitterTitle: TITLE,
   twitterDescription: DESCRIPTION,
-  twitterImage: `${SITE_URL}/img/og-default.png`,
+  twitterImage: `${SITE_URL}${HOME_LIGHT_URL}`,
 })
 
 useHead({

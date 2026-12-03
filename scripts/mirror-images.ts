@@ -51,7 +51,9 @@ export const IMAGE_DIR = 'public/img/events'
 /** The `image.src` prefix that marks a record as already mirrored. */
 export const LOCAL_IMAGE_PREFIX = '/img/events/'
 /** A banner above this size is refused instead of shipped: 1.5 MB. */
-export const MAX_IMAGE_BYTES = 1_572_864
+// 2 MB: the largest legitimate banner in the corpus is a 1080x1350 portrait
+// card at 1.7 MB, and refusing it left one record hotlinking.
+export const MAX_IMAGE_BYTES = 2_097_152
 /** Cloudinary's `c_fill` at 16:9, in the size the card actually renders. */
 export const CLOUDINARY_TRANSFORM = 'c_fill,w_800,h_450,f_auto,q_auto'
 

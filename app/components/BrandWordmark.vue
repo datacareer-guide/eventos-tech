@@ -7,8 +7,10 @@
 <script setup lang="ts">
 /**
  * The wordmark: the words in PixelOperator 700 plus a square accent block at
- * the end, baseline-aligned and one letter wide (PixelOperator advances 0.5em
- * per glyph, measured on the shipped woff2, so the block is 0.5em square).
+ * the end, baseline-aligned and one letter wide. PixelOperator is not uniformly
+ * 0.5em per glyph (`t` is 0.438em, `space` 0.25em, `W` 0.563em, measured on the
+ * shipped woff2), so the block is sized to the widest common glyph, 0.5em, and
+ * may sit a couple of pixels narrower or wider than the last letter.
  *
  * Colour is inherited (ink) and the block takes --accent, so one component
  * serves both polarities: it flips with `.dark` like every other token.

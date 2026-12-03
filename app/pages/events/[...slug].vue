@@ -321,6 +321,7 @@ import {
 import type { Component } from 'vue'
 import type { EventFormat, EventStatus, TechEvent } from '~/types/event'
 import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
+import { LEGACY_DEFAULT_URL, cardSegment, eventCardUrl } from '~~/scripts/og/card'
 import { eventIcsFilename, eventIcsPath, googleCalendarUrl } from '~/utils/calendar-link'
 import {
   formatDateRange,
@@ -384,7 +385,7 @@ const imageAlt = computed(() => page.value?.image?.alt ?? page.value?.name ?? ''
  * the exact file on GitHub, which forks for anyone without write access. */
 const editHref = computed(() => {
   const path = page.value?.path ?? eventPath.value
-  return `https://github.com/datacareer-guide/eventos-tech/edit/main/content${path}.md`
+  return `https://github.com/linhagem-tech/eventos-tech/edit/main/content${path}.md`
 })
 
 /** `status: tbd` means the organiser page did not confirm the date, not that
@@ -548,7 +549,24 @@ const badges = computed<DetailBadge[]>(() => {
 const canonical = computed(() => `${SITE_URL}${page.value?.path ?? eventPath.value}`)
 const pageTitle = computed(() => `${page.value?.name ?? 'Evento'} · Eventos Tech`)
 const pageDescription = computed(() => seoDescription())
-const socialImage = computed(() => imageSrc.value ?? `${SITE_URL}/img/og-default.png`)
+
+/**
+ * A share card is generated at build for every event that is still ahead
+ * (`scripts/og-image.ts`), and past events get none: a card depicting a date
+ * that has already passed ages badly in a preview. A past event keeps its own
+ * banner, and the site card when it has none.
+ */
+const hasGeneratedCard = computed(() => Boolean(page.value && !isEventPast(page.value, now.value)))
+const socialImage = computed(() => {
+  if (hasGeneratedCard.value) return `${SITE_URL}${eventCardUrl(cardSegment(eventPath.value))}`
+  const local = imageSrc.value
+  if (!local) return `${SITE_URL}${LEGACY_DEFAULT_URL}`
+  // og:image must be absolute; a `/img/...` value is not a valid one.
+  return local.startsWith('/') ? `${SITE_URL}${local}` : local
+})
+const socialImageAlt = computed(() =>
+  hasGeneratedCard.value ? (page.value?.name ?? 'Evento') : imageAlt.value,
+)
 
 useSeoMeta({
   title: pageTitle,
@@ -559,7 +577,7 @@ useSeoMeta({
   ogDescription: pageDescription,
   ogUrl: canonical,
   ogImage: socialImage,
-  ogImageAlt: imageAlt,
+  ogImageAlt: socialImageAlt,
   ogLocale: 'pt_BR',
   twitterCard: 'summary_large_image',
 })

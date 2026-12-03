@@ -21,9 +21,10 @@ c4p: null
 categories:
   - community
 image:
-  src: https://guild.host/i/f2de2f3b-b6fc-4639-b08a-4485327820d9/png
+  src: /img/events/0fcf7c64014e.png
   alt: "Card de Elixir Carajás Meetup #006"
   credit: https://guild.host/events/elixir-carajs-meetup-4chgpm
+  origin: https://guild.host/i/f2de2f3b-b6fc-4639-b08a-4485327820d9/png
 sources:
   - provider: Elixir Carajás Meetup
     url: https://guild.host/events/elixir-carajs-meetup-4chgpm
