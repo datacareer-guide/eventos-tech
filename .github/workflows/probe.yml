@@ -1,9 +1,0 @@
-name: Probe
-on:
-  issues:
-    types: [opened]
-jobs:
-  noop:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo ok
