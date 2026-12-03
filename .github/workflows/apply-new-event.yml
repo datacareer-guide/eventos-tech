@@ -43,7 +43,7 @@ jobs:
     name: Validate the submission and open a pull request
     if: |
       contains(github.event.issue.labels.*.name, 'event') &&
-      github.repository == 'linhagem-tech/eventos-tech'
+      github.repository == 'linhagem-tech/palco'
     runs-on: ubuntu-latest
     permissions:
       contents: write

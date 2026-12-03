@@ -23,7 +23,7 @@
       </p>
       <div class="flex flex-wrap items-center gap-2">
         <a
-          href="https://github.com/linhagem-tech/eventos-tech/issues/new?template=new_event.yml"
+          href="https://github.com/linhagem-tech/palco/issues/new?template=new_event.yml"
           class="inline-flex min-h-11 items-center rounded-[2px] border border-accent bg-accent px-3 font-body text-sm font-semibold text-surface transition-colors duration-150 hover:border-accent-strong hover:bg-accent-strong sm:min-h-10"
         >
           Submeter evento

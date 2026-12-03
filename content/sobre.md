@@ -32,6 +32,6 @@ correto basta, e a validação automática avisa se algum campo obrigatório fic
 ## Código aberto
 
 O site e o conteúdo estão em
-[github.com/linhagem-tech/eventos-tech](https://github.com/linhagem-tech/eventos-tech).
+[github.com/linhagem-tech/palco](https://github.com/linhagem-tech/palco).
 Sugestões de fontes de eventos, correções de dados e melhorias de acessibilidade podem ser
 enviadas como pull request.

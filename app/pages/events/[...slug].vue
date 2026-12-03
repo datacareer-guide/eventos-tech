@@ -385,7 +385,7 @@ const imageAlt = computed(() => page.value?.image?.alt ?? page.value?.name ?? ''
  * the exact file on GitHub, which forks for anyone without write access. */
 const editHref = computed(() => {
   const path = page.value?.path ?? eventPath.value
-  return `https://github.com/linhagem-tech/eventos-tech/edit/main/content${path}.md`
+  return `https://github.com/linhagem-tech/palco/edit/main/content${path}.md`
 })
 
 /** `status: tbd` means the organiser page did not confirm the date, not that

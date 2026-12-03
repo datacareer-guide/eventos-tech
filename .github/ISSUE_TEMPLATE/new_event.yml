@@ -2,7 +2,7 @@ name: New Event
 description: Submit a new tech event
 title: "[Event]: "
 labels: ["event"]
-projects: ["linhagem-tech/eventos-tech"]
+projects: ["linhagem-tech/palco"]
 assignees:
   - 1cadumagalhaes
 body:

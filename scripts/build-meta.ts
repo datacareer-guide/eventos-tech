@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const EVENTS_DIR = join(ROOT, 'content', 'events')
 const OUT_FILE = join(ROOT, 'app', 'data', 'meta.json')
-const REPO = 'linhagem-tech/eventos-tech'
+const REPO = 'linhagem-tech/palco'
 
 interface EventDates {
   /** ISO date of the commit that created the file. */
