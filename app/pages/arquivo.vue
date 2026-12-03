@@ -2,11 +2,11 @@
   <div class="flex flex-col gap-8">
     <header class="flex max-w-prose flex-col gap-2">
       <h1 class="font-pixel text-3xl font-bold leading-tight text-ink sm:text-4xl">
-        Eventos por ano
+        Arquivo
       </h1>
       <p class="font-body text-base text-ink-muted">
-        A agenda, ano por ano. Cada ano abre a lista completa, do mais recente ao
-        mais antigo.
+        A coleção inteira, ano por ano. Cada ano abre a lista completa, do mais
+        recente ao mais antigo.
       </p>
       <p>
         <NuxtLink
@@ -20,7 +20,7 @@
 
     <EventBarChart
       :rows="bars"
-      caption="Eventos por ano, do mais antigo ao mais recente."
+      caption="Eventos por ano na coleção, do mais antigo ao mais recente."
       class="max-w-2xl"
     />
 
@@ -49,20 +49,18 @@
 
 <script setup lang="ts">
 import type { TechEvent } from '~/types/event'
-import { isEventPast } from '~/utils/event-time'
 
 const SITE_URL = 'https://palco.dev.br'
-const TITLE = 'Eventos por ano'
+const TITLE = 'Arquivo'
 const DESCRIPTION
   = 'Agenda de eventos de tecnologia no Brasil, ano a ano, com local, programação e links oficiais de cada edição.'
 
-const now = useState<Date>('events:listing-now', () => new Date())
-
 const { data: events } = await useAsyncData<TechEvent[]>('events:archive', async () => {
   const rows = await queryCollection('events').all()
+  // Every year, including the one that has not happened yet: the index and the
+  // chart describe the collection, and 2027 already has twelve events.
   return rows
     .filter(row => /^\/events\/\d{4}\//.test(row.path))
-    .filter(event => isEventPast(event, now.value))
     .sort((a, b) => (b.endDate ?? b.startDate ?? '').localeCompare(a.endDate ?? a.startDate ?? ''))
 })
 
@@ -74,7 +72,9 @@ const groups = computed(() => {
   const byYear = new Map<string, TechEvent[]>()
 
   for (const event of events.value ?? []) {
-    const year = (event.startDate ?? event.endDate ?? '').slice(0, 4) || 'Sem data'
+    const year = (event.startDate ?? event.endDate ?? '').slice(0, 4)
+    // An undated event has no year to index, and it already has its own page.
+    if (!/^\d{4}$/.test(year)) continue
     const bucket = byYear.get(year)
     if (bucket) bucket.push(event)
     else byYear.set(year, [event])
