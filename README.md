@@ -92,7 +92,7 @@ docs/
 
 ## Deploy
 
-O build é estático e o destino é o Cloudflare Pages, conforme o ADR 001. O GitHub Pages ainda serve o build antigo em `eventos.cadumagalhaes.dev` e será desligado quando o DNS de `palco.dev.br` apontar para o Cloudflare.
+O build é estático e o GitHub Pages publica `dist` a cada push em `main`, servido em `palco.dev.br`. O ADR 001 previa Cloudflare Pages por causa de preview por pull request e de uma Function para submissões; nenhum dos dois entrou, e o Pages cobre o que existe hoje. Migrar depois é trocar o destino do artefato, sem mexer no build.
 
 ## Licença
 
