@@ -37,7 +37,8 @@ describe('calendar.ics', () => {
   it('writes an all-day event with an exclusive DTEND', () => {
     const ics = renderCalendar([allDay], { siteUrl: SITE, now: NOW })
     expect(ics).toContain('DTSTART;VALUE=DATE:20261212')
-    expect(ics).toContain('DTEND;VALUE=DATE:20261212')
+    // The event happens on the 12th, so DTEND, being exclusive, is the 13th.
+    expect(ics).toContain('DTEND;VALUE=DATE:20261213')
     expect(ics).toContain('LOCATION:UNINASSAU Graças\\, Recife - PE')
   })
 
@@ -92,5 +93,26 @@ describe('rss.xml', () => {
   it('respects the item limit', () => {
     const xml = renderRss([allDay, timed], { siteUrl: SITE, now: NOW, limit: 1 })
     expect(xml.match(/<item>/g)).toHaveLength(1)
+  })
+})
+
+describe('calendar.ics: a multi-day event keeps its last day', () => {
+  it('ends the day after the last day the event happens', () => {
+    const threeDays = {
+      ...allDay,
+      startDate: '2026-11-11',
+      endDate: '2026-11-14',
+    }
+    const ics = renderCalendar([threeDays], { siteUrl: SITE, now: NOW })
+    expect(ics).toContain('DTSTART;VALUE=DATE:20261111')
+    // 11 to 14 inclusive; DTEND exclusive means the 15th. Writing 20261114 made
+    // subscribers lose a day, and 20261113 made them lose two.
+    expect(ics).toContain('DTEND;VALUE=DATE:20261115')
+  })
+
+  it('rolls over a month boundary', () => {
+    const newYear = { ...allDay, startDate: '2026-12-31', endDate: '2026-12-31' }
+    const ics = renderCalendar([newYear], { siteUrl: SITE, now: NOW })
+    expect(ics).toContain('DTEND;VALUE=DATE:20270101')
   })
 })

@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 
@@ -18,10 +18,22 @@ function readContentRoutes(): string[] {
   for (const year of readdirSync(root).filter(entry => /^\d{4}$/.test(entry)).sort()) {
     routes.push(`/events/${year}`)
     for (const file of readdirSync(resolve(root, year))) {
-      if (file.endsWith('.md')) routes.push(`/events/${year}/${file.slice(0, -3)}`)
+      if (!file.endsWith('.md')) continue
+      const path = `/events/${year}/${file.slice(0, -3)}`
+      routes.push(path)
+      // ADR 003 §4: a per-event .ics, generated at build. `crawlLinks` cannot
+      // find it — nitropack only follows extensionless links and .json — and an
+      // announced event (`startDate: null`) has no page action behind the file.
+      if (isDated(resolve(root, year, file))) routes.push(`${path}/event.ics`)
     }
   }
   return routes
+}
+
+/** Frontmatter only: an event without a start date has no calendar file. */
+function isDated(file: string): boolean {
+  const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(readFileSync(file, 'utf8'))?.[1] ?? ''
+  return /^startDate:[ \t]*["']?\d{4}-\d{2}-\d{2}/m.test(frontmatter)
 }
 
 const SITE_URL = 'https://eventos.cadumagalhaes.dev'
@@ -35,6 +47,13 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
   ],
   css: ['~/assets/css/main.css'],
+  fonts: {
+    families: [
+      { name: 'IBM Plex Mono', weights: [400, 500, 600, 700], styles: ['normal'], global: true },
+      { name: 'JetBrains Mono', weights: [400, 500, 600, 700], styles: ['normal'], global: true },
+      { name: 'Space Mono', weights: [400, 700], styles: ['normal'], global: true },
+    ],
+  },
   vite: {
     plugins: [tailwindcss()],
   },
@@ -101,6 +120,8 @@ export default defineNuxtConfig({
         '/arquivo',
         '/calendario',
         '/anunciados',
+        // PROTOTYPE (throwaway): remove before merge to main
+        '/prototype/brand',
         ...readContentRoutes(),
         '/sitemap.xml',
         '/calendar.ics',

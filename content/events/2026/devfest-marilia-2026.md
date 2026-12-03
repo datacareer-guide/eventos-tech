@@ -3,7 +3,7 @@ name: DevFest Marília 2026
 slug: devfest-marilia-2026
 status: confirmed
 startDate: "2026-12-09T09:00:00-03:00"
-endDate: "2027-12-09T17:00:00-03:00"
+endDate: "2026-12-09T17:00:00-03:00"
 timezone: America/Sao_Paulo
 allDay: false
 format: in-person

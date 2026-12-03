@@ -42,7 +42,7 @@
             </p>
           </div>
 
-          <div v-if="official || ticketsHref" class="flex flex-wrap items-center gap-2">
+          <div v-if="official || ticketsHref || calendar" class="flex flex-wrap items-center gap-2">
             <a
               v-if="official"
               :href="official.href"
@@ -63,6 +63,27 @@
               {{ ticketsLabel }}
               <span class="sr-only"> (abre em nova aba)</span>
             </a>
+            <template v-if="calendar">
+              <a
+                :href="calendar.google"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Adicionar este evento ao Google Calendar (abre em nova aba)"
+                class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+              >
+                <CalendarDaysIcon class="size-4 shrink-0" aria-hidden="true" />
+                Google Calendar
+              </a>
+              <a
+                :href="calendar.ics"
+                :download="calendar.filename"
+                aria-label="Baixar o arquivo .ics deste evento"
+                class="inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border border-border-strong bg-surface px-4 font-body text-sm font-semibold text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:min-h-10"
+              >
+                <ArrowDownTrayIcon class="size-4 shrink-0" aria-hidden="true" />
+                Baixar .ics
+              </a>
+            </template>
           </div>
         </header>
 
@@ -287,6 +308,7 @@
 
 <script setup lang="ts">
 import {
+  ArrowDownTrayIcon,
   CalendarDaysIcon,
   ChatBubbleLeftIcon,
   CodeBracketIcon,
@@ -296,6 +318,7 @@ import {
 import type { Component } from 'vue'
 import type { EventFormat, EventStatus, TechEvent } from '~/types/event'
 import { getCategoryLabel, normalizeCategory } from '#shared/taxonomy'
+import { eventIcsFilename, eventIcsPath, googleCalendarUrl } from '~/utils/calendar-link'
 import {
   formatDateRange,
   formatPrice,
@@ -435,6 +458,21 @@ const eventLinks = computed(() =>
     }))
     .filter((link): link is { title: string, icon: Component, href: string } => Boolean(link.href)),
 )
+
+/** Both calendar actions, or nothing: an announced event with no date has no
+slot to add, so the buttons must not appear next to a "a confirmar" date. */
+const calendar = computed(() => {
+  const event = page.value
+  if (!event) return null
+  const google = googleCalendarUrl(event)
+  if (!google) return null
+  const path = event.path ?? eventPath.value
+  return {
+    google,
+    ics: eventIcsPath(path),
+    filename: eventIcsFilename(path),
+  }
+})
 
 const ticketsHref = computed(() => sanitizeExternalUrl(page.value?.tickets?.url))
 const c4pHref = computed(() => sanitizeExternalUrl(page.value?.c4p?.url))

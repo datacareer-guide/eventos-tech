@@ -80,6 +80,15 @@ export function foldLine(line: string, limit = 75): string[] {
   return parts
 }
 
+/** `20261114` becomes `20261115`. */
+export function nextDay(compact: string): string {
+  const year = Number(compact.slice(0, 4))
+  const month = Number(compact.slice(4, 6))
+  const day = Number(compact.slice(6, 8))
+  const date = new Date(Date.UTC(year, month - 1, day + 1))
+  return `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}`
+}
+
 function renderEvent(event: CalendarEvent, siteUrl: string): string[] {
   const lines = [
     'BEGIN:VEVENT',
@@ -92,9 +101,11 @@ function renderEvent(event: CalendarEvent, siteUrl: string): string[] {
 
   if (dateOnly) {
     lines.push(`DTSTART;VALUE=DATE:${compactDate(start)}`)
-    // DTEND is exclusive in iCalendar, so a single-day event ends the next day.
-    const end = event.endDate ? compactDate(event.endDate) : compactDate(start)
-    lines.push(`DTEND;VALUE=DATE:${end}`)
+    // `endDate` in the archive is the last day the event happens, and DTEND is
+    // exclusive in iCalendar: a 11-14 event must end on the 15th, or a subscriber
+    // loses the last day.
+    const lastDay = event.endDate ? compactDate(event.endDate) : compactDate(start)
+    lines.push(`DTEND;VALUE=DATE:${nextDay(lastDay)}`)
   }
   else {
     lines.push(`DTSTART:${utcStamp(start)}`)
