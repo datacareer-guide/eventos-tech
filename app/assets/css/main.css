@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind source detection: everything that renders markup. */
+@source "../../";
+@source "../../../content";
+
+/* ---------------------------------------------------------------------------
+   Fonts
+   PixelOperator is self-hosted from public/ as woff2 (see DESIGN.md §1). Both
+   weights are real faces, never synthetic bold. 17 KB TTF becomes 4.5 KB woff2.
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PixelOperator";
+  src: url("/PixelOperator-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+   Semantic tokens (DESIGN.md §1). Light-first, one paired dark value each.
+   Values live on :root/.dark so a token change never leaks into call sites.
+
+   Palette Farol. The Farol names map onto the token names components already
+   consume, so a palette change is this block and nothing else:
+     ground -> --surface        surface -> --surface-raised
+     surfaceDeep -> --surface-deep (new)
+     ink / inkMuted / accent / accentStrong -> same names
+     onAccent -> --on-accent (new)
+   --border is surfaceDeep (the hairline step); --border-strong is the neutral
+   that still clears the 3:1 non-text minimum on every surface of its polarity
+   (#767680: 4.31 on ground, 3.91 on surface, 3.48 on surfaceDeep;
+   #7d7d88 dark: 4.64 / 4.22 / 3.70).
+--------------------------------------------------------------------------- */
+:root {
+  --surface: #fafafa;
+  --surface-raised: #efeff1;
+  --surface-deep: #e2e2e6;
+  --ink: #111113;
+  --ink-muted: #46464f;
+  --accent: #b81d38;
+  --accent-strong: #8f142a;
+  --on-accent: #fafafa;
+  --border: #e2e2e6;
+  --border-strong: #767680;
+
+  /* Closed eight-step type scale (brand guide). No size outside this list is
+     allowed: 13 metadata, 16 body, 20 lead / header wordmark, 24 subhead,
+     32 heading, 46 display-small, 52 display, 112 hero. */
+  --text-13: 13px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-32: 32px;
+  --text-46: 46px;
+  --text-52: 52px;
+  --text-112: 112px;
+
+  --status-info: #1d4ed8;
+  --status-info-surface: #dbeafe;
+  --status-success: #15803d;
+  --status-success-surface: #dcfce7;
+  --status-warning: #b45309;
+  --status-warning-surface: #fef3c7;
+  --status-error: #b91c1c;
+  --status-error-surface: #fee2e2;
+}
+
+.dark {
+  --surface: #111113;
+  --surface-raised: #1b1b1f;
+  --surface-deep: #26262c;
+  --ink: #f9fafb;
+  --ink-muted: #a6a6b2;
+  --accent: #ff6b81;
+  --accent-strong: #ff4764;
+  --on-accent: #111113;
+  --border: #26262c;
+  --border-strong: #7d7d88;
+
+  --status-info: #93c5fd;
+  --status-info-surface: #1e3a8a;
+  --status-success: #86efac;
+  --status-success-surface: #14532d;
+  --status-warning: #fcd34d;
+  --status-warning-surface: #78350f;
+  --status-error: #fca5a5;
+  --status-error-surface: #7f1d1d;
+}
+
+/* `inline` keeps utilities pointing at the live custom properties, so the
+   .dark block above flips every consumer without a `dark:` at the call site. */
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-deep: var(--surface-deep);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-status-info: var(--status-info);
+  --color-status-info-surface: var(--status-info-surface);
+  --color-status-success: var(--status-success);
+  --color-status-success-surface: var(--status-success-surface);
+  --color-status-warning: var(--status-warning);
+  --color-status-warning-surface: var(--status-warning-surface);
+  --color-status-error: var(--status-error);
+  --color-status-error-surface: var(--status-error-surface);
+
+  /* Pixel face: monospaced fallbacks keep the measure stable if the TTF is
+     still loading. Only ever used at >= 16px (see .font-pixel). */
+  --font-pixel: "PixelOperator", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* Body copy, CFP details, forms and metadata below 16px are monospaced
+     (DESIGN.md §1). IBM Plex Mono is self-hosted by @nuxt/fonts as woff2 (it is
+     declared in nuxt.config.ts with `global: true`); the system stack behind
+     it keeps the measure identical before it loads. */
+  --font-sans: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-body: var(--font-sans);
+
+  --spacing: 4px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    /* Body step of the closed scale. */
+    font-size: var(--text-16);
+  }
+
+  /* Headings are the pixel identity (DESIGN.md §1). They are always rendered
+     large enough for the face, so no call site needs to remember it. Every
+     PixelOperator run is unsmoothed and ligature-free — see .font-pixel. */
+  :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-pixel);
+    text-wrap: balance;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    font-variant-ligatures: none;
+  }
+
+  time,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Motion is opt-out: named transitions everywhere, keyframes never required. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities that are not worth a Tailwind variant.
+--------------------------------------------------------------------------- */
+
+/* Pixel type: native scale, no synthetic bold, never below 16px, and always
+   rendered with greyscale smoothing and ligatures off — the TTF's own pixels
+   are the shape, so AA would smear them and a ligature would join letters the
+   face drew apart. Lives in the components layer so an explicit text-* utility
+   still wins; the max() is the floor for call sites that forget a size.
+   The brand wordmark has its own, higher floor (20px) in BrandWordmark.vue. */
+@layer components {
+  .font-pixel {
+    font-family: var(--font-pixel);
+    font-size: max(1em, 16px);
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: unset;
+    font-variant-ligatures: none;
+  }
+}
+
+/* Skip link: out of the flow until it takes focus (DESIGN.md §3 shells). */
+.skip-link {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 100;
+  transform: translateY(-200%);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background-color: var(--surface);
+  color: var(--ink);
+  padding: 8px 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 150ms ease-out;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------------------
+   Prose
+   Event bodies and /sobre render through <ContentRenderer>. Body copy is the
+   humanist sans below 16 px-comfortable sizes; headings stay pixel.
+--------------------------------------------------------------------------- */
+.prose {
+  --tw-prose-body: var(--ink-muted);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-bullets: var(--border-strong);
+  --tw-prose-counters: var(--ink-muted);
+  --tw-prose-quotes: var(--ink-muted);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-hr: var(--border);
+  --tw-prose-code: var(--ink);
+  --tw-prose-th-borders: var(--border-strong);
+  --tw-prose-td-borders: var(--border);
+
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+}
+
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ink);
+  font-family: var(--font-pixel);
+}
+
+.prose :is(p, li, dd, figcaption) {
+  color: var(--ink-muted);
+}
+
+.prose a:not(.inline-flex) {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 200ms;
+}
+
+@media (hover: hover) {
+  .prose a:not(.inline-flex):hover {
+    color: var(--accent-strong);
+  }
+}
+
+.prose img {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}

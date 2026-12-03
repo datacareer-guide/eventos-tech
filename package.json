@@ -7,24 +7,44 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "validate:events": "jiti scripts/events-validate.ts",
+    "og": "jiti scripts/og-image.ts",
+    "prebuild": "jiti scripts/build-meta.ts && jiti scripts/og-image.ts",
+    "pregenerate": "jiti scripts/build-meta.ts && jiti scripts/og-image.ts",
+    "meta": "jiti scripts/build-meta.ts",
+    "verify:content": "jiti scripts/verify-content.ts",
+    "review": "jiti scripts/review-report.ts",
+    "predev": "jiti scripts/og-image.ts"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
-    "@nuxt/content": "^2.13.4",
-    "@nuxt/fonts": "^0.10.3",
-    "@nuxtjs/color-mode": "^3.5.2",
-    "@nuxtjs/tailwindcss": "^6.12.2",
-    "@stefanobartoletti/nuxt-social-share": "^1.2.1",
-    "autoprefixer": "^10.4.20",
-    "nuxt": "^3.15.0",
-    "nuxt-og-image": "^4.0.2",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "vue": "latest",
-    "vue-router": "latest"
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxtjs/color-mode": "^4.1.0",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46",
+    "vue-router": "^5.6.0",
+    "zod": "^3.25.76"
   },
   "devDependencies": {
-    "@tailwindcss/typography": "^0.5.15"
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@nuxt/eslint": "^1.17.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.11",
+    "better-sqlite3": "^13.2.0",
+    "eslint": "^9.39.0",
+    "fontkitten": "^1.0.3",
+    "typescript": "^5.8.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14",
+    "wawoff2": "^2.0.1",
+    "yaml": "^2.9.1"
   }
 }

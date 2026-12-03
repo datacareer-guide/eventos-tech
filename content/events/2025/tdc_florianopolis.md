@@ -1,35 +1,40 @@
 ---
 name: TDC Florianópolis 2025
-startDate: "2025-06-11T09:00:00"
-endDate: "2025-06-13T19:00:00"
+slug: tdc-floripa-2025
+status: confirmed
+startDate: "2025-06-11T09:00:00-03:00"
+endDate: "2025-06-13T19:00:00-03:00"
+timezone: America/Sao_Paulo
+allDay: true
+format: in-person
 city: Florianópolis
-location: CentroSul
+state: SC
+country: BR
+venue: CentroSul
 isFree: false
-submitter: 1cadumagalhaes
-image: https://wptavern.com/wp-content/uploads/2020/09/github-logo-black-on-white.png
-category:
-  - IA
-  - Dados
+price: null
 links:
-  - title: "Website"
-    url: "https://thedevconf.com/tdc/2025/florianopolis/"
-    icon: "GlobeAltIcon"
-  - title: "Instagram"
-    url: "https://www.instagram.com/thedevconf/"
-    icon: "ChatBubbleLeftIcon"
-  - title: "Twitter"
-    url: "https://twitter.com/thedevconf"
-    icon: "ChatBubbleLeftIcon"
-  - title: "LinkedIn"
-    url: "https://www.linkedin.com/company/the-developer's-conference"
-    icon: "GlobeAltIcon"
+  - title: Website
+    url: https://thedevconf.com/tdc/2025/florianopolis/
+    icon: GlobeAltIcon
+  - title: Instagram
+    url: https://www.instagram.com/thedevconf/
+    icon: ChatBubbleLeftIcon
+  - title: Twitter
+    url: https://twitter.com/thedevconf
+    icon: ChatBubbleLeftIcon
+  - title: LinkedIn
+    url: https://www.linkedin.com/company/the-developer's-conference
+    icon: GlobeAltIcon
 tickets:
-  link: https://inscricoes.thedevconf.com/congressista/modalidadesTDCFlorianopolis.gc?insc=550669
-  price: A partir de R$445,00
+  url: https://inscricoes.thedevconf.com/congressista/modalidadesTDCFlorianopolis.gc?insc=550669
+  price:
+    from: 445
+    currency: BRL
   available: false
 c4p:
-  link: https://cfp-florianopolis.thedevconf.com.br
-  description: "Para estas trilhas do evento, estamos aceitando submissões de palestras, em português ou em inglês, visto que são direcionadas ao público brasileiro."
+  url: https://cfp-florianopolis.thedevconf.com.br
+  description: Para estas trilhas do evento, estamos aceitando submissões de palestras, em português ou em inglês, visto que são direcionadas ao público brasileiro.
   suggestions:
     - DataScience, BigData, NoSQL e Dados
     - I.A. aplicado a Agile, Pessoas, Produtos, Experiência, Ética e Acessibilidade
@@ -37,9 +42,21 @@ c4p:
     - I.A., Gen AI, Visão Computacional e Machine Learning
     - I.A., Gen AI, Visão Computacional e Machine Learning (Avançada)
     - Negócios e Cases com I.A.
-    - Tecnologias emergentes: Blockchain, Quântica e outras
-  startDate: "2025-01-12T00:00:00"
-  endDate: "2025-02-28T23:59:00"
+    - "Tecnologias emergentes: Blockchain, Quântica e outras"
+  startDate: "2025-01-12T00:00:00-03:00"
+  endDate: "2025-02-28T23:59:00-03:00"
+categories:
+  - ai
+  - data
+image:
+  src: /img/events/209f6ed09aff.jpg
+  alt: Card do TDC Floripa 2025
+  origin: https://cdn.thedevconf.com.br/2025/img/banners/Card-TDCFloripa.jpg
+sources:
+  - provider: agenda-tech-brasil
+    url: https://raw.githubusercontent.com/agenda-tech-brasil/agenda-tech-brasil/main/src/db/database.json
+    fetchedAt: "2026-12-02T06:00:32.324Z"
+verifiedAt: "2026-12-02"
 ---
 
 ## O que é The Developer’s Conference?

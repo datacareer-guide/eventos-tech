@@ -1,0 +1,37 @@
+---
+name: BSides Brasília 2026
+slug: bsides-brasilia-2026
+status: confirmed
+startDate: "2026-11-14"
+endDate: "2026-11-14"
+timezone: America/Sao_Paulo
+allDay: true
+format: in-person
+city: Brasília
+state: DF
+country: BR
+venue: null
+isFree: true
+price: null
+links:
+  - title: Site oficial
+    url: https://bsidesbsb.com/
+  - title: Página no divulga.dev
+    url: https://www.divulga.dev/eventos/bsides-brasilia-2026
+tickets: null
+c4p: null
+categories:
+  - security
+image: null
+sources:
+  - provider: divulga.dev
+    url: https://www.divulga.dev/?quando=passados
+    fetchedAt: "2026-12-02T06:00:32.324Z"
+verifiedAt: "2026-12-02"
+---
+
+BSides Brasília 2026 acontece em 14 de novembro de 2026, em Brasília, DF. O formato é presencial.
+
+Datas, local e inscrições são confirmados apenas na página oficial do evento.
+
+Texto escrito pela curadoria a partir de divulga.dev, conferido em 2 de dezembro de 2026.

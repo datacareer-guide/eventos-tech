@@ -1,0 +1,63 @@
+name: Edit Event
+description: Correct a field of an event that is already published
+title: "[Edit]: "
+labels: ["event-edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este formulário pede **uma** correção em **um** campo de um evento que já está no site.
+        Uma pessoa da curadoria revisa o pull request que ele gera; nada é publicado direto.
+
+        Só entram pedidos de quem tem permissão de escrita no repositório. Sem uma fonte que
+        comprove o valor novo, a edição é recusada.
+
+  - type: input
+    id: slug
+    attributes:
+      label: Slug do evento
+      description: "O slug é o nome do arquivo sem o .md, em content/events/<ano>/. Ex: devopsdays-recife-2026"
+      placeholder: devopsdays-recife-2026
+    validations:
+      required: true
+
+  - type: dropdown
+    id: field
+    attributes:
+      label: Campo a corrigir
+      description: "Um campo por issue. Os demais campos do arquivo não são tocados."
+      options:
+        - startDate
+        - endDate
+        - status
+        - city
+        - state
+        - venue
+        - links
+        - tickets
+        - c4p
+        - isFree
+        - price
+    validations:
+      required: true
+
+  - type: textarea
+    id: value
+    attributes:
+      label: Valor novo
+      description: |
+        Datas: YYYY-MM-DD ou YYYY-MM-DDTHH:mm:ss-03:00. status: announced | confirmed | tbd | postponed | cancelled.
+        isFree: sim | não. links, tickets, c4p e price: YAML, exatamente como aparece no frontmatter
+        (ex. links: `- title: Site` / `  url: https://...`). Use null para limpar tickets, c4p ou price.
+      placeholder: "2026-12-13T08:00:00-03:00"
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Fonte
+      description: "URL da página oficial que comprova o valor novo. Sem fonte não há edição."
+      placeholder: "https://devopsdays.org/events/2026-recife/"
+    validations:
+      required: true

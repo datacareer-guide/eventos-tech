@@ -1,0 +1,42 @@
+---
+name: CI/CD na prática com Mobile
+slug: ci-cd-na-pratica-com-mobile-2026
+status: confirmed
+startDate: "2026-09-30T19:00:00-03:00"
+endDate: "2026-09-30T20:00:00-03:00"
+timezone: America/Sao_Paulo
+allDay: false
+format: online
+city: Caxias do Sul
+state: RS
+country: BR
+venue: null
+isFree: true
+price: null
+links:
+  - title: Evento no GDG Caxias do Sul
+    url: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-cicd-na-pratica-com-mobile/
+tickets:
+  url: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-cicd-na-pratica-com-mobile/
+  startDate: "2026-09-20T20:26:10-03:00"
+  endDate: "2026-09-30T20:00:00-03:00"
+  available: true
+  price: null
+c4p: null
+categories:
+  - ai
+  - devops
+  - mobile
+image: null
+sources:
+  - provider: gdg.community.dev
+    url: https://gdg.community.dev/events/details/google-gdg-caxias-do-sul-presents-cicd-na-pratica-com-mobile/
+    fetchedAt: "2026-12-02T22:24:08.056Z"
+verifiedAt: "2026-12-02"
+---
+
+CI/CD na prática com Mobile acontece em 30 de setembro de 2026, em Caxias do Sul, RS. O formato é online.
+
+Inscrições, valores e política de ingressos estão na página oficial de ingressos.
+
+Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

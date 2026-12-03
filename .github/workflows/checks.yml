@@ -1,0 +1,60 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - 'feat/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, lint, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # build-meta reads `git log` for the added/updated dates of each event.
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `nuxt prepare` is executed automatically by the postinstall script.
+      - name: Install dependencies
+        run: npm ci
+
+      # Static analysis of the workflow files themselves. actionlint is the only
+      # tool that catches a context GitHub refuses at validation time, like
+      # `runner` inside a job-level `env` - which fails the whole workflow with
+      # zero jobs and no message you can read anywhere.
+      - name: Lint the workflows
+        uses: raven-actions/actionlint@v2
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm run test
+
+      # The content gate: fails closed on schema, taxonomy, year-folder or
+      # duplicate problems, so bad frontmatter never reaches the build.
+      - name: Validate events
+        run: npm run validate:events
+
+      - name: Generate static site
+        run: npm run generate
