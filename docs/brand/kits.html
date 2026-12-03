@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>palco.dev · Handoff de Identidade Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (DESIGN.md — Farol Carmim)
+       ========================================================================== */
+    :root {
+      --accent: #B81D38;
+      --accent-strong: #8F142A;
+      --surface: #FAFAFA;
+      --surface-raised: #EFEFF1;
+      --surface-deep: #E2E2E6;
+      --ink: #111113;
+      --ink-muted: #46464F;
+      --on-accent: #FAFAFA;
+      --border: #E2E2E6;
+      --border-strong: #767680;
+
+      --font-pixel: 'VT323', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      --text-13: 13px;
+      --text-16: 16px;
+      --text-20: 20px;
+      --text-24: 24px;
+      --text-32: 32px;
+      --text-46: 46px;
+
+      --sp-4: 4px;
+      --sp-8: 8px;
+      --sp-12: 12px;
+      --sp-16: 16px;
+      --sp-24: 24px;
+      --sp-32: 32px;
+      --sp-48: 48px;
+      --sp-64: 64px;
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+    }
+
+    [data-theme="dark"] {
+      --accent: #FF6B81;
+      --accent-strong: #FF4764;
+      --surface: #111113;
+      --surface-raised: #1B1B1F;
+      --surface-deep: #26262C;
+      --ink: #F9FAFB;
+      --ink-muted: #A6A6B2;
+      --on-accent: #111113;
+      --border: #26262C;
+      --border-strong: #7D7D88;
+    }
+
+    /* ==========================================================================
+       2. BASE & RESET
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-16);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .pixel {
+      font-family: var(--font-pixel);
+      -webkit-font-smoothing: none;
+      font-variant-ligatures: none;
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    svg.pixel-svg {
+      display: block;
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      color: inherit;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. TOPBAR & CONTROLES
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--sp-12) var(--sp-16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-12);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-8);
+      font-size: var(--text-24);
+    }
+
+    .topbar-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-8);
+    }
+
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: 1px solid transparent;
+      padding: 6px 10px;
+      min-height: 36px;
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (hover: hover) {
+      .seg-btn:hover {
+        color: var(--ink);
+        background-color: var(--surface-deep);
+      }
+    }
+
+    .seg-btn[aria-pressed="true"],
+    .seg-btn[aria-selected="true"] {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      min-height: 40px;
+      padding: 0 var(--sp-16);
+      font-size: var(--text-13);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-8);
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: var(--on-accent);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (hover: hover) {
+      .btn-primary:hover {
+        background-color: var(--accent-strong);
+        border-color: var(--accent-strong);
+      }
+    }
+
+    .btn-secondary {
+      min-height: 40px;
+      padding: 0 var(--sp-12);
+      font-size: var(--text-13);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-8);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (hover: hover) {
+      .btn-secondary:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+    }
+
+    /* ==========================================================================
+       4. LAYOUT & NAVEGAÇÃO DE CONCEITOS
+       ========================================================================== */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--sp-24) var(--sp-16) var(--sp-64);
+    }
+
+    .page-header {
+      padding-bottom: var(--sp-24);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: var(--sp-24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--sp-16);
+    }
+
+    .page-header h1 {
+      margin: 0 0 var(--sp-4);
+      font-size: clamp(32px, 5vw, 46px);
+    }
+
+    .page-header p {
+      margin: 0;
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-8);
+      margin-bottom: var(--sp-24);
+    }
+
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--sp-8) var(--sp-16);
+      border: 1px solid var(--border);
+      background-color: var(--surface-raised);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+    }
+
+    @media (hover: hover) {
+      .nav-tab:hover {
+        border-color: var(--border-strong);
+        color: var(--ink);
+      }
+    }
+
+    .nav-tab[aria-selected="true"] {
+      background-color: var(--surface);
+      border-color: var(--accent);
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .badge-priority {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--on-accent);
+      font-weight: 500;
+    }
+
+    .section-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      padding: var(--sp-24);
+      margin-bottom: var(--sp-24);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--sp-16);
+      padding-bottom: var(--sp-16);
+      margin-bottom: var(--sp-24);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-size: var(--text-13);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: var(--sp-4);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: var(--text-32);
+    }
+
+    .section-sub {
+      margin: var(--sp-4) 0 0;
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       5. SELO, GRID 16x16 & MATRIZ DE ESCALAS
+       ========================================================================== */
+    .seal-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: var(--sp-24);
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .seal-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .grid-stage {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .grid-overlay-1px {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(118, 118, 128, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(118, 118, 128, 0.22) 1px, transparent 1px);
+      background-size: 14px 14px;
+      display: none;
+    }
+
+    .grid-overlay-4px {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(184, 29, 56, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 29, 56, 0.35) 1px, transparent 1px);
+      background-size: 56px 56px;
+      display: none;
+    }
+
+    [data-theme="dark"] .grid-overlay-4px {
+      background-image:
+        linear-gradient(to right, rgba(255, 107, 129, 0.38) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 107, 129, 0.38) 1px, transparent 1px);
+    }
+
+    .grid-stage.show-grid .grid-overlay-1px,
+    .grid-stage.show-grid .grid-overlay-4px {
+      display: block;
+    }
+
+    .scale-matrix {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--sp-24);
+      padding: var(--sp-16);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      margin-bottom: var(--sp-16);
+    }
+
+    .scale-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-8);
+    }
+
+    .scale-label {
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+    }
+
+    .scale-256-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      padding: var(--sp-16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-24);
+      margin-bottom: var(--sp-16);
+    }
+
+    .mono-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-12);
+    }
+
+    @media (max-width: 600px) {
+      .mono-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swatch-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--sp-16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-12);
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+    }
+
+    .swatch-box.on-surface { background-color: var(--surface); }
+    .swatch-box.on-raised { background-color: var(--surface-raised); }
+    .swatch-box.on-accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+    }
+
+    /* ==========================================================================
+       6. WORDMARKS, LOCKUPS & CLEAR SPACE
+       ========================================================================== */
+    .wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      font-family: var(--font-pixel);
+      -webkit-font-smoothing: none;
+      font-variant-ligatures: none;
+      line-height: 1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .wm-block {
+      display: inline-block;
+      background-color: var(--accent);
+      width: 0.36em;
+      height: 0.36em;
+      margin-left: 0.08em;
+    }
+
+    .wm-block-mid {
+      display: inline-block;
+      background-color: var(--accent);
+      width: 0.32em;
+      height: 0.32em;
+      margin: 0 0.1em;
+    }
+
+    .wordmark.inverted {
+      color: var(--on-accent);
+    }
+
+    .wordmark.inverted .wm-block,
+    .wordmark.inverted .wm-block-mid {
+      background-color: var(--on-accent);
+    }
+
+    .lockup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--sp-16);
+      margin-bottom: var(--sp-24);
+    }
+
+    .lockup-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--sp-16);
+    }
+
+    .lockup-stage {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-12);
+      min-height: 64px;
+    }
+
+    /* Clear space diagram */
+    .clearspace-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-12);
+      padding: var(--sp-16);
+      border: 1px dashed var(--accent);
+      background-color: var(--surface);
+    }
+
+    .clearspace-tag {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 10px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .lockup-meta {
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: var(--sp-8);
+    }
+
+    /* Identity previews: Favicon + Social Avatars */
+    .identity-previews {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+    }
+
+    @media (max-width: 720px) {
+      .identity-previews {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      padding: var(--sp-16);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-16);
+    }
+
+    .preview-label {
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .browser-bar {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-deep);
+      padding: var(--sp-8) var(--sp-8) 0;
+    }
+
+    .browser-tab {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--sp-8);
+      font-size: var(--text-13);
+      max-width: 100%;
+    }
+
+    .browser-tab span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .avatars-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-24);
+    }
+
+    .avatar-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-12);
+      font-size: var(--text-13);
+      color: var(--ink-muted);
+    }
+
+    .avatar-sq {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-circle {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       7. COMPARAÇÃO LADO A LADO
+       ========================================================================== */
+    .side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--sp-24);
+      margin-bottom: var(--sp-24);
+    }
+
+    @media (max-width: 760px) {
+      .side-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .side-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-16);
+    }
+
+    .side-stage {
+      background-color: var(--surface-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--sp-24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-16);
+    }
+
+    /* ==========================================================================
+       8. KIT DE ÍCONES BASE (16x16 e 20x20)
+       ========================================================================== */
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--sp-12);
+    }
+
+    .icon-tile {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-raised);
+      padding: var(--sp-16);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-12);
+      transition: border-color 120ms ease;
+    }
+
+    @media (hover: hover) {
+      .icon-tile:hover {
+        border-color: var(--border-strong);
+      }
+    }
+
+    .icon-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: var(--text-13);
+      font-weight: 500;
+    }
+
+    .icon-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--sp-16);
+      padding: var(--sp-12);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .icon-sample {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-4);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .icon-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-8);
+    }
+
+    .btn-mini {
+      min-height: 36px;
+      padding: 4px 8px;
+      font-size: 12px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-sm);
+    }
+
+    @media (hover: hover) {
+      .btn-mini:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: var(--sp-16);
+      right: var(--sp-16);
+      background-color: var(--ink);
+      color: var(--surface);
+      padding: var(--sp-12) var(--sp-16);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-13);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-brand pixel">
+        <span class="topbar-dot" aria-hidden="true"></span>
+        <span>palco.dev · Brand Handoff</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="seg-group" role="group" aria-label="Formato do wordmark">
+          <button type="button" class="seg-btn" data-wordmark="dot" aria-pressed="true">palco.dev■</button>
+          <button type="button" class="seg-btn" data-wordmark="mid" aria-pressed="false">palco■dev</button>
+          <button type="button" class="seg-btn" data-wordmark="caps" aria-pressed="false">PALCO DEV■</button>
+        </div>
+
+        <button type="button" id="themeToggle" class="btn-secondary" aria-label="Alternar tema">
+          <span id="themeLabel">Farol Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="pixel">Handoff de Identidade · Palco Dev</h1>
+        <p>Especificação de selos 16×16, wordmarks, área de respiro e ícones utilitários (16×16 e 20×20) seguindo a paleta Farol Carmim e o grid de 4px.</p>
+      </div>
+    </div>
+
+    <!-- NAVEGAÇÃO ENTRE CONCEITOS -->
+    <div class="nav-tabs" role="tablist" aria-label="Selecionar conceito" id="navTabs"></div>
+
+    <!-- CONTEÚDO DO CONCEITO OU LADO A LADO -->
+    <div id="conceptMount"></div>
+
+    <!-- SEÇÃO 3: KIT DE ÍCONES BASE (16x16 e 20x20) -->
+    <section class="section-card" aria-labelledby="iconsHeading">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 · SISTEMA DE ÍCONES</div>
+          <h2 id="iconsHeading" class="pixel">Kit de Ícones Base (16×16 e 20×20)</h2>
+          <p class="section-sub">Desenhados nativamente nos dois tamanhos em grid de 4px, traço 1–2px, currentColor. Clique para copiar o SVG pronto.</p>
+        </div>
+      </div>
+
+      <div class="icons-grid" id="iconsGrid"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. CONCEITOS DE SELO (16x16 PURO)
+         ======================================================================== */
+      const SEALS = {
+        cracha: {
+          id: 'cracha',
+          num: '01',
+          priority: 'Principal',
+          name: 'O Crachá',
+          desc: 'Silhueta de crachá de conferência em --ink, corte do cordão no topo, selo Speaker em --accent e duas barrinhas horizontais de nome.',
+          svgInner: function (mode) {
+            // mode: 'color' | 'inverted' | 'mono'
+            const ink = mode === 'inverted' ? 'var(--on-accent)' : (mode === 'mono' ? 'currentColor' : 'var(--ink)');
+            const accent = mode === 'inverted' ? 'var(--on-accent)' : (mode === 'mono' ? 'currentColor' : 'var(--accent)');
+            const mutedOp = mode === 'mono' ? '0.65' : '0.7';
+            return `
+              <rect x="3" y="1" width="10" height="1" fill="${ink}"/>
+              <rect x="3" y="14" width="10" height="1" fill="${ink}"/>
+              <rect x="2" y="2" width="1" height="12" fill="${ink}"/>
+              <rect x="13" y="2" width="1" height="12" fill="${ink}"/>
+              <rect x="6" y="3" width="4" height="1" fill="${ink}"/>
+              <rect x="5" y="5" width="4" height="4" fill="${accent}"/>
+              <rect x="10" y="6" width="2" height="1" fill="${ink}" opacity="${mutedOp}"/>
+              <rect x="10" y="8" width="2" height="1" fill="${ink}" opacity="${mutedOp}"/>
+              <rect x="5" y="11" width="6" height="1" fill="${ink}"/>
+              <rect x="5" y="12" width="4" height="1" fill="${ink}" opacity="${mutedOp}"/>
+            `;
+          }
+        },
+        microfone: {
+          id: 'microfone',
+          num: '02',
+          priority: 'Segunda opção',
+          name: 'O Microfone Pixel',
+          desc: 'Microfone de palco geométrico em --ink, cápsula retangular com sinal "no ar" em --accent, suporte em U e base em T seca.',
+          svgInner: function (mode) {
+            const ink = mode === 'inverted' ? 'var(--on-accent)' : (mode === 'mono' ? 'currentColor' : 'var(--ink)');
+            const accent = mode === 'inverted' ? 'var(--on-accent)' : (mode === 'mono' ? 'currentColor' : 'var(--accent)');
+            return `
+              <rect x="6" y="1" width="4" height="7" fill="${ink}"/>
+              <rect x="7" y="3" width="2" height="2" fill="${accent}"/>
+              <rect x="4" y="6" width="1" height="4" fill="${ink}"/>
+              <rect x="11" y="6" width="1" height="4" fill="${ink}"/>
+              <rect x="5" y="10" width="6" height="1" fill="${ink}"/>
+              <rect x="7" y="11" width="2" height="2" fill="${ink}"/>
+              <rect x="5" y="13" width="6" height="2" fill="${ink}"/>
+            `;
+          }
+        }
+      };
+
+      /* ========================================================================
+         2. KIT DE 8 ÍCONES BASE (NATIVOS 16x16 E 20x20)
+         ======================================================================== */
+      const ICONS = [
+        {
+          id: 'calendar',
+          name: 'Calendário',
+          s16: `
+            <rect x="4" y="1" width="2" height="2"/>
+            <rect x="10" y="1" width="2" height="2"/>
+            <rect x="2" y="3" width="12" height="2"/>
+            <rect x="2" y="5" width="1" height="9"/>
+            <rect x="13" y="5" width="1" height="9"/>
+            <rect x="2" y="13" width="12" height="1"/>
+            <rect x="5" y="7" width="2" height="2"/>
+            <rect x="9" y="7" width="2" height="2"/>
+            <rect x="5" y="10" width="2" height="2"/>
+          `,
+          s20: `
+            <rect x="5" y="2" width="2" height="2"/>
+            <rect x="13" y="2" width="2" height="2"/>
+            <rect x="2" y="4" width="16" height="3"/>
+            <rect x="2" y="7" width="2" height="11"/>
+            <rect x="16" y="7" width="2" height="11"/>
+            <rect x="2" y="16" width="16" height="2"/>
+            <rect x="6" y="9" width="2" height="2"/>
+            <rect x="10" y="9" width="2" height="2"/>
+            <rect x="14" y="9" width="0" height="0"/>
+            <rect x="6" y="13" width="2" height="2"/>
+            <rect x="10" y="13" width="2" height="2"/>
+          `
+        },
+        {
+          id: 'pin',
+          name: 'Local / Pin',
+          s16: `
+            <rect x="5" y="1" width="6" height="1"/>
+            <rect x="4" y="2" width="1" height="5"/>
+            <rect x="11" y="2" width="1" height="5"/>
+            <rect x="7" y="4" width="2" height="2"/>
+            <rect x="5" y="7" width="1" height="3"/>
+            <rect x="10" y="7" width="1" height="3"/>
+            <rect x="6" y="10" width="1" height="3"/>
+            <rect x="9" y="10" width="1" height="3"/>
+            <rect x="7" y="13" width="2" height="2"/>
+          `,
+          s20: `
+            <rect x="6" y="2" width="8" height="2"/>
+            <rect x="4" y="4" width="2" height="5"/>
+            <rect x="14" y="4" width="2" height="5"/>
+            <rect x="8" y="6" width="4" height="3"/>
+            <rect x="6" y="9" width="2" height="3"/>
+            <rect x="12" y="9" width="2" height="3"/>
+            <rect x="8" y="12" width="2" height="4"/>
+            <rect x="10" y="12" width="2" height="4"/>
+            <rect x="9" y="16" width="2" height="2"/>
+          `
+        },
+        {
+          id: 'mic',
+          name: 'Microfone / CFP',
+          s16: `
+            <rect x="6" y="2" width="4" height="6"/>
+            <rect x="4" y="6" width="1" height="3"/>
+            <rect x="11" y="6" width="1" height="3"/>
+            <rect x="5" y="9" width="6" height="1"/>
+            <rect x="7" y="10" width="2" height="3"/>
+            <rect x="5" y="13" width="6" height="1"/>
+          `,
+          s20: `
+            <rect x="7" y="2" width="6" height="8"/>
+            <rect x="4" y="7" width="2" height="4"/>
+            <rect x="14" y="7" width="2" height="4"/>
+            <rect x="6" y="11" width="8" height="2"/>
+            <rect x="9" y="13" width="2" height="3"/>
+            <rect x="6" y="16" width="8" height="2"/>
+          `
+        },
+        {
+          id: 'ticket',
+          name: 'Ingresso',
+          s16: `
+            <rect x="2" y="4" width="12" height="1"/>
+            <rect x="2" y="11" width="12" height="1"/>
+            <rect x="2" y="5" width="1" height="2"/>
+            <rect x="2" y="9" width="1" height="2"/>
+            <rect x="13" y="5" width="1" height="2"/>
+            <rect x="13" y="9" width="1" height="2"/>
+            <rect x="6" y="6" width="1" height="1"/>
+            <rect x="6" y="9" width="1" height="1"/>
+            <rect x="9" y="7" width="3" height="2"/>
+          `,
+          s20: `
+            <rect x="2" y="5" width="16" height="2"/>
+            <rect x="2" y="13" width="16" height="2"/>
+            <rect x="2" y="7" width="2" height="2"/>
+            <rect x="2" y="11" width="2" height="2"/>
+            <rect x="16" y="7" width="2" height="2"/>
+            <rect x="16" y="11" width="2" height="2"/>
+            <rect x="7" y="8" width="2" height="1"/>
+            <rect x="7" y="11" width="2" height="1"/>
+            <rect x="11" y="9" width="3" height="2"/>
+          `
+        },
+        {
+          id: 'external',
+          name: 'Link Externo',
+          s16: `
+            <rect x="9" y="2" width="5" height="2"/>
+            <rect x="12" y="4" width="2" height="3"/>
+            <rect x="10" y="4" width="2" height="2"/>
+            <rect x="8" y="6" width="2" height="2"/>
+            <rect x="6" y="8" width="2" height="2"/>
+            <rect x="2" y="4" width="5" height="1"/>
+            <rect x="2" y="5" width="1" height="9"/>
+            <rect x="2" y="13" width="10" height="1"/>
+            <rect x="11" y="9" width="1" height="4"/>
+          `,
+          s20: `
+            <rect x="11" y="2" width="7" height="2"/>
+            <rect x="16" y="4" width="2" height="5"/>
+            <rect x="13" y="5" width="2" height="2"/>
+            <rect x="11" y="7" width="2" height="2"/>
+            <rect x="9" y="9" width="2" height="2"/>
+            <rect x="2" y="5" width="7" height="2"/>
+            <rect x="2" y="7" width="2" height="11"/>
+            <rect x="2" y="16" width="13" height="2"/>
+            <rect x="13" y="11" width="2" height="5"/>
+          `
+        },
+        {
+          id: 'search',
+          name: 'Busca',
+          s16: `
+            <rect x="4" y="2" width="6" height="1"/>
+            <rect x="4" y="10" width="6" height="1"/>
+            <rect x="3" y="3" width="1" height="7"/>
+            <rect x="10" y="3" width="1" height="7"/>
+            <rect x="10" y="10" width="2" height="2"/>
+            <rect x="12" y="12" width="2" height="2"/>
+          `,
+          s20: `
+            <rect x="5" y="2" width="7" height="2"/>
+            <rect x="5" y="12" width="7" height="2"/>
+            <rect x="3" y="4" width="2" height="8"/>
+            <rect x="12" y="4" width="2" height="8"/>
+            <rect x="12" y="12" width="2" height="2"/>
+            <rect x="14" y="14" width="2" height="2"/>
+            <rect x="16" y="16" width="2" height="2"/>
+          `
+        },
+        {
+          id: 'filter',
+          name: 'Filtro',
+          s16: `
+            <rect x="2" y="3" width="12" height="2"/>
+            <rect x="4" y="7" width="8" height="2"/>
+            <rect x="6" y="11" width="4" height="2"/>
+          `,
+          s20: `
+            <rect x="2" y="4" width="16" height="2"/>
+            <rect x="5" y="9" width="10" height="2"/>
+            <rect x="8" y="14" width="4" height="2"/>
+          `
+        },
+        {
+          id: 'clock',
+          name: 'Relógio',
+          s16: `
+            <rect x="5" y="2" width="6" height="1"/>
+            <rect x="5" y="13" width="6" height="1"/>
+            <rect x="2" y="5" width="1" height="6"/>
+            <rect x="13" y="5" width="1" height="6"/>
+            <rect x="3" y="3" width="2" height="2"/>
+            <rect x="11" y="3" width="2" height="2"/>
+            <rect x="3" y="11" width="2" height="2"/>
+            <rect x="11" y="11" width="2" height="2"/>
+            <rect x="7" y="5" width="2" height="4"/>
+            <rect x="9" y="8" width="2" height="2"/>
+          `,
+          s20: `
+            <rect x="6" y="2" width="8" height="2"/>
+            <rect x="6" y="16" width="8" height="2"/>
+            <rect x="2" y="6" width="2" height="8"/>
+            <rect x="16" y="6" width="2" height="8"/>
+            <rect x="4" y="4" width="2" height="2"/>
+            <rect x="14" y="4" width="2" height="2"/>
+            <rect x="4" y="14" width="2" height="2"/>
+            <rect x="14" y="14" width="2" height="2"/>
+            <rect x="9" y="6" width="2" height="5"/>
+            <rect x="11" y="9" width="3" height="2"/>
+          `
+        }
+      ];
+
+      /* ========================================================================
+         3. ESTADO GLOBAL
+         ======================================================================== */
+      const state = {
+        theme: 'light',
+        wordmark: 'dot', // 'dot' | 'mid' | 'caps'
+        tab: 'cracha',   // 'cracha' | 'microfone' | 'compare'
+        showGrid: true
+      };
+
+      /* ========================================================================
+         4. HELPERS DE RENDER E EXPORTAÇÃO
+         ======================================================================== */
+      function renderSealSVG(seal, size, mode) {
+        return `<svg class="pixel-svg" width="${size}" height="${size}" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${seal.svgInner(mode || 'color')}</svg>`;
+      }
+
+      function renderIconSVG(icon, size) {
+        const inner = size === 16 ? icon.s16 : icon.s20;
+        return `<svg class="pixel-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="currentColor" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+      }
+
+      function renderWordmarkHTML(fontSizePx, inverted) {
+        const inv = inverted ? ' inverted' : '';
+        if (state.wordmark === 'mid') {
+          return `<span class="wordmark${inv}" style="font-size:${fontSizePx}px">palco<span class="wm-block-mid"></span>dev</span>`;
+        }
+        if (state.wordmark === 'caps') {
+          return `<span class="wordmark${inv}" style="font-size:${fontSizePx}px">PALCO DEV<span class="wm-block"></span></span>`;
+        }
+        return `<span class="wordmark${inv}" style="font-size:${fontSizePx}px">palco.dev<span class="wm-block"></span></span>`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('visible'), 2200);
+      }
+
+      function copyText(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function buildExportSealSVG(seal, mode) {
+        const styles = getComputedStyle(document.documentElement);
+        const resolve = (t) => styles.getPropertyValue(t).trim();
+        const raw = seal.svgInner(mode || 'color')
+          .replaceAll('var(--ink)', resolve('--ink'))
+          .replaceAll('var(--accent)', resolve('--accent'))
+          .replaceAll('var(--on-accent)', resolve('--on-accent'))
+          .trim()
+          .replace(/\s+/g, ' ');
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 16 16" shape-rendering="crispEdges">${raw}</svg>`;
+      }
+
+      function downloadSealSVG(seal) {
+        const svg = `<?xml version="1.0" encoding="UTF-8"?>\n${buildExportSealSVG(seal, 'color')}`;
+        const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `palco-dev-${seal.id}-${state.theme}.svg`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Baixado: palco-dev-${seal.id}-${state.theme}.svg`);
+      }
+
+      /* ========================================================================
+         5. RENDERIZAÇÃO DAS SEÇÕES
+         ======================================================================== */
+      function renderNavTabs() {
+        const nav = document.getElementById('navTabs');
+        nav.innerHTML = `
+          <button type="button" role="tab" class="nav-tab" data-tab="cracha" aria-selected="${state.tab === 'cracha'}">
+            ${renderSealSVG(SEALS.cracha, 20, 'color')}
+            <span class="tabular">01. O Crachá</span>
+            <span class="badge-priority">Principal</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" data-tab="microfone" aria-selected="${state.tab === 'microfone'}">
+            ${renderSealSVG(SEALS.microfone, 20, 'color')}
+            <span class="tabular">02. O Microfone Pixel</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" data-tab="compare" aria-selected="${state.tab === 'compare'}">
+            <span>Lado a Lado</span>
+          </button>
+        `;
+      }
+
+      function renderSingleConcept(seal) {
+        return `
+          <!-- SEÇÃO 1: SELO & GRID 16x16 -->
+          <section class="section-card">
+            <div class="section-head">
+              <div>
+                <div class="section-kicker tabular">01 · SELO & GRID 16×16 · ${seal.priority.toUpperCase()}</div>
+                <h2 class="pixel">${seal.num}. ${seal.name}</h2>
+                <p class="section-sub">${seal.desc}</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button type="button" class="btn-secondary" id="toggleGridBtn">
+                  ${state.showGrid ? 'Ocultar grid 16×16' : 'Exibir grid 16×16'}
+                </button>
+                <button type="button" class="btn-secondary" data-copy-seal="${seal.id}">
+                  Copiar código SVG
+                </button>
+                <button type="button" class="btn-primary" data-download-seal="${seal.id}">
+                  Baixar SVG
+                </button>
+              </div>
+            </div>
+
+            <div class="seal-layout">
+              <div>
+                <div class="grid-stage ${state.showGrid ? 'show-grid' : ''}">
+                  ${renderSealSVG(seal, 224, 'color')}
+                  <div class="grid-overlay-1px" aria-hidden="true"></div>
+                  <div class="grid-overlay-4px" aria-hidden="true"></div>
+                </div>
+                <div style="font-size:12px;color:var(--ink-muted);margin-top:8px;" class="tabular">
+                  Grid 16×16 (1px cinza · 4px carmim)
+                </div>
+              </div>
+
+              <div>
+                <div class="scale-matrix">
+                  <div class="scale-cell">${renderSealSVG(seal, 16, 'color')}<span class="scale-label tabular">16px</span></div>
+                  <div class="scale-cell">${renderSealSVG(seal, 24, 'color')}<span class="scale-label tabular">24px</span></div>
+                  <div class="scale-cell">${renderSealSVG(seal, 32, 'color')}<span class="scale-label tabular">32px</span></div>
+                  <div class="scale-cell">${renderSealSVG(seal, 64, 'color')}<span class="scale-label tabular">64px</span></div>
+                </div>
+
+                <div class="scale-256-box">
+                  <div style="display:flex;flex-direction:column;gap:8px;max-width:260px;">
+                    <strong style="font-size:13px;" class="tabular">Escala máxima · 256×256 px</strong>
+                    <span style="font-size:13px;color:var(--ink-muted);">Renderização nítida (crispEdges) para assets de redes sociais, README e apresentações.</span>
+                  </div>
+                  ${renderSealSVG(seal, 128, 'color')}
+                </div>
+
+                <div class="mono-row">
+                  <div class="swatch-box on-surface">
+                    ${renderSealSVG(seal, 32, 'mono')}
+                    <span>Mono (currentColor)</span>
+                  </div>
+                  <div class="swatch-box on-raised">
+                    ${renderSealSVG(seal, 32, 'color')}
+                    <span>Sobre --surface-raised</span>
+                  </div>
+                  <div class="swatch-box on-accent">
+                    ${renderSealSVG(seal, 32, 'inverted')}
+                    <span>Sobre --accent</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SEÇÃO 2: WORDMARKS & LOCKUPS -->
+          <section class="section-card">
+            <div class="section-head">
+              <div>
+                <div class="section-kicker">02 · WORDMARKS & LOCKUPS</div>
+                <h2 class="pixel">Assinaturas e Área de Respiro</h2>
+                <p class="section-sub">Use o seletor no topo para alternar entre palco.dev■, palco■dev e PALCO DEV■.</p>
+              </div>
+            </div>
+
+            <div class="lockup-grid">
+              <div class="lockup-card">
+                <div class="lockup-stage">
+                  ${renderSealSVG(seal, 32, 'color')}
+                  ${renderWordmarkHTML(36, false)}
+                </div>
+                <div class="lockup-meta">Lockup horizontal · Gap de 12px (3× grid 4px)</div>
+              </div>
+
+              <div class="lockup-card">
+                <div class="lockup-stage">
+                  ${renderWordmarkHTML(36, false)}
+                </div>
+                <div class="lockup-meta">Versão compacta · Apenas wordmark</div>
+              </div>
+
+              <div class="lockup-card">
+                <div class="lockup-stage">
+                  <div class="clearspace-box">
+                    <span class="clearspace-tag tabular">16px (4× grid)</span>
+                    ${renderSealSVG(seal, 24, 'color')}
+                    ${renderWordmarkHTML(28, false)}
+                  </div>
+                </div>
+                <div class="lockup-meta">Área de respiro mínima · 16px em todos os lados</div>
+              </div>
+            </div>
+
+            <div class="identity-previews">
+              <div class="preview-panel">
+                <div class="preview-label">Favicon (16×16 px na aba do navegador)</div>
+                <div class="browser-bar">
+                  <div class="browser-tab">
+                    ${renderSealSVG(seal, 16, 'color')}
+                    <span>palco.dev — Eventos de tecnologia no Brasil</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-panel">
+                <div class="preview-label">Avatares Sociais (Quadrado e Circular)</div>
+                <div class="avatars-row">
+                  <div class="avatar-item">
+                    <div class="avatar-sq">${renderSealSVG(seal, 32, 'color')}</div>
+                    <span>LinkedIn / GitHub</span>
+                  </div>
+                  <div class="avatar-item">
+                    <div class="avatar-circle">${renderSealSVG(seal, 32, 'inverted')}</div>
+                    <span>Instagram / X</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderCompareView() {
+        return `
+          <div class="side-grid">
+            ${[SEALS.cracha, SEALS.microfone].map((seal) => `
+              <article class="side-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <span class="section-kicker tabular" style="margin:0;">${seal.num} · ${seal.priority.toUpperCase()}</span>
+                  <button type="button" class="btn-secondary" style="min-height:34px;padding:0 10px;" data-tab="${seal.id}">
+                    Abrir handoff
+                  </button>
+                </div>
+                <h2 class="pixel" style="margin:0;font-size:32px;">${seal.name}</h2>
+                <p style="margin:0;font-size:13px;color:var(--ink-muted);">${seal.desc}</p>
+
+                <div class="side-stage">
+                  ${renderSealSVG(seal, 64, 'color')}
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    ${renderSealSVG(seal, 24, 'color')}
+                    ${renderWordmarkHTML(32, false)}
+                  </div>
+                </div>
+
+                <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:12px;border:1px solid var(--border);border-radius:2px;background:var(--surface-raised);">
+                  <div class="scale-cell">${renderSealSVG(seal, 16, 'color')}<span class="scale-label tabular">16px</span></div>
+                  <div class="scale-cell">${renderSealSVG(seal, 24, 'color')}<span class="scale-label tabular">24px</span></div>
+                  <div class="scale-cell">${renderSealSVG(seal, 32, 'color')}<span class="scale-label tabular">32px</span></div>
+                  <div class="scale-cell">${renderSealSVG(seal, 32, 'mono')}<span class="scale-label">Mono</span></div>
+                </div>
+
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn-secondary" style="flex:1;" data-copy-seal="${seal.id}">Copiar SVG</button>
+                  <button type="button" class="btn-primary" style="flex:1;" data-download-seal="${seal.id}">Baixar SVG</button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderIconsSection() {
+        const grid = document.getElementById('iconsGrid');
+        grid.innerHTML = ICONS.map((icon) => `
+          <div class="icon-tile">
+            <div class="icon-tile-head">
+              <span>${icon.name}</span>
+              <span style="color:var(--ink-muted);font-weight:400;">currentColor</span>
+            </div>
+            <div class="icon-pair">
+              <div class="icon-sample">
+                ${renderIconSVG(icon, 16)}
+                <span class="tabular">16×16</span>
+              </div>
+              <div class="icon-sample">
+                ${renderIconSVG(icon, 20)}
+                <span class="tabular">20×20</span>
+              </div>
+            </div>
+            <div class="icon-actions">
+              <button type="button" class="btn-mini tabular" data-copy-icon="${icon.id}" data-size="16">Copiar 16px</button>
+              <button type="button" class="btn-mini tabular" data-copy-icon="${icon.id}" data-size="20">Copiar 20px</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderAll() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeLabel').textContent = state.theme === 'light' ? 'Farol Dark' : 'Farol Light';
+
+        renderNavTabs();
+
+        const mount = document.getElementById('conceptMount');
+        if (state.tab === 'compare') {
+          mount.innerHTML = renderCompareView();
+        } else {
+          mount.innerHTML = renderSingleConcept(SEALS[state.tab] || SEALS.cracha);
+        }
+      }
+
+      /* ========================================================================
+         6. EVENTOS
+         ======================================================================== */
+      document.addEventListener('click', (e) => {
+        const wmBtn = e.target.closest('[data-wordmark]');
+        if (wmBtn) {
+          state.wordmark = wmBtn.dataset.wordmark;
+          document.querySelectorAll('[data-wordmark]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === wmBtn ? 'true' : 'false');
+          });
+          renderAll();
+          return;
+        }
+
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          state.tab = tabBtn.dataset.tab;
+          renderAll();
+          return;
+        }
+
+        const copySealBtn = e.target.closest('[data-copy-seal]');
+        if (copySealBtn) {
+          const seal = SEALS[copySealBtn.dataset.copySeal];
+          if (seal) copyText(buildExportSealSVG(seal, 'color'), `SVG copiado: ${seal.name}`);
+          return;
+        }
+
+        const dlSealBtn = e.target.closest('[data-download-seal]');
+        if (dlSealBtn) {
+          const seal = SEALS[dlSealBtn.dataset.downloadSeal];
+          if (seal) downloadSealSVG(seal);
+          return;
+        }
+
+        const copyIconBtn = e.target.closest('[data-copy-icon]');
+        if (copyIconBtn) {
+          const icon = ICONS.find((i) => i.id === copyIconBtn.dataset.copyIcon);
+          const size = Number(copyIconBtn.dataset.size);
+          if (icon) {
+            const inner = (size === 16 ? icon.s16 : icon.s20).trim().replace(/\s+/g, ' ');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="currentColor" shape-rendering="crispEdges">${inner}</svg>`;
+            copyText(svg, `Ícone copiado: ${icon.name} (${size}×${size})`);
+          }
+          return;
+        }
+
+        if (e.target.closest('#toggleGridBtn')) {
+          state.showGrid = !state.showGrid;
+          renderAll();
+          return;
+        }
+
+        if (e.target.closest('#themeToggle')) {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          renderAll();
+        }
+      });
+
+      renderIconsSection();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
