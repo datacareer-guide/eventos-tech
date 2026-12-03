@@ -129,19 +129,26 @@
         </button>
       </div>
 
-      <!-- One static feed per city and per category: offered only when the
-           current filter is exactly one of them, so the link always matches a
-           file that exists. -->
-      <p v-if="subscribeFeed" class="font-body text-sm text-ink-muted">
-        <a
-          :href="subscribeFeed.href"
-          class="inline-flex min-h-6 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline"
-        >
-          <BrandIcon name="calendar" :size="16" />
-          Assinar no calendário
-        </a>
-        <span> — {{ subscribeFeed.label }}</span>
-      </p>
+      <!-- The feed follows the filter: the whole agenda with no filter, one
+           city or one category when exactly one is selected. The URL is shown
+           as text because clicking a .ics downloads a file, and a reader who
+           wants it inside Google Agenda needs to paste the address instead. -->
+      <div v-if="subscribeFeed" class="flex flex-col gap-1 border-t border-border pt-3">
+        <p class="font-body text-sm text-ink">
+          <a
+            :href="subscribeFeed.href"
+            class="inline-flex min-h-6 items-center gap-1.5 font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            <BrandIcon name="calendar" :size="16" />
+            Assinar {{ subscribeFeed.label }} no seu calendário
+          </a>
+        </p>
+        <p class="font-body text-xs text-ink-muted">
+          Baixa um arquivo .ics para Apple Calendário e Outlook. No Google Agenda, use
+          <span class="text-ink">Outros calendários</span> e cole o endereço
+          <code class="break-all rounded-[2px] bg-surface-raised px-1 py-0.5">{{ feedAddress }}</code>
+        </p>
+      </div>
 
     </div>
 
@@ -281,6 +288,8 @@ const cityOptions = computed(() => {
  */
 const subscribeFeed = computed(() => {
   const selected = [city.value, category.value].filter(Boolean)
+  // No filter is the whole agenda, which is the feed most people want first.
+  if (selected.length === 0) return { href: '/calendar.ics', label: 'a agenda inteira' }
   if (selected.length !== 1) return null
 
   if (city.value) {
@@ -293,6 +302,11 @@ const subscribeFeed = computed(() => {
   if (!canonical) return null
   return { href: `/ics/tema/${canonical}.ics`, label: getCategoryLabel(canonical) }
 })
+
+/** The absolute address to paste into Google Agenda's "add by URL". */
+const feedAddress = computed(() =>
+  subscribeFeed.value ? `${SITE_URL}${subscribeFeed.value.href}` : '',
+)
 
 /** Every day an event occupies, so a multi-day event shows on each of them. */
 const eventsByDay = computed(() => {
