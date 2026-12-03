@@ -32,8 +32,6 @@ verifiedAt: "2026-12-02"
 
 Café Quântico: Introdução às Tecnologias Quânticas - O Futuro está chegando - Quantum Brasil acontece em 19 de março de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

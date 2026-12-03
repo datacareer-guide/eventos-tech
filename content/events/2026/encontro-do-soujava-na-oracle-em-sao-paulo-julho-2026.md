@@ -36,8 +36,6 @@ verifiedAt: "2026-12-02"
 
 Encontro do SouJava na Oracle em São Paulo - Julho/2026 acontece em 15 a 16 de julho de 2026. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Segurança, Arquitetura.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de SouJava, conferido em 2 de dezembro de 2026.

@@ -39,8 +39,6 @@ verifiedAt: "2026-12-02"
 
 Eagle Eye - Detectando Violações de Arquitetura em Dart acontece em 21 de janeiro de 2026, em Caxias do Sul, RS. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Mobile, Arquitetura.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

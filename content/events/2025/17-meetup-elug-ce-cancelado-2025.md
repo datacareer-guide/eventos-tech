@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 17º Meetup Elug CE (Cancelado) acontece em 11 de fevereiro de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Elug CE, conferido em 2 de dezembro de 2026.

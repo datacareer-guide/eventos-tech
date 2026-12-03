@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Build with AI: Construindo seu Agente de IA acontece em 9 de abril de 2026, em Lauro de Freitas, BA. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

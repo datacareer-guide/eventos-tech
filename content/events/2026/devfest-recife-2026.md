@@ -33,8 +33,6 @@ verifiedAt: "2026-12-02"
 
 DevFest Recife 2026 acontece em 5 de dezembro de 2026, em Recife, PE. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Mobile, Web.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de divulga.dev, conferido em 2 de dezembro de 2026.

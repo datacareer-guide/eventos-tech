@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Bate-Papo Tech com Laila: Soberania de Dados e as Big Techs acontece em 8 a 9 de novembro de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Dados.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Sociedade Pinguim, conferido em 2 de dezembro de 2026.

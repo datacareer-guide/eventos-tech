@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 A sair com Devs | Conexões reais fora do código #0001 acontece em 17 de abril de 2026, em Vitória da Conquista, BA, no Avenida Frei Benjamim. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Tropical on Rails 2027 acontece em 18 a 19 de março de 2027, em São Paulo, SP, no Auditório Hotel Pullman - Vila Olímpia. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

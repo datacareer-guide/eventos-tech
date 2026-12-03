@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 AI Executive Summit 2027 acontece em 13 de abril de 2027, em São Paulo, SP, no WTC Events Center. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

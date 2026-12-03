@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Meetup Presencial - 15/05 acontece em 15 a 16 de maio de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Hack In Rio, conferido em 2 de dezembro de 2026.

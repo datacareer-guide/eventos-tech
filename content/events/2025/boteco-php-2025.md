@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Boteco PHP acontece em 15 a 16 de março de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Segurança.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de PHPRio, conferido em 2 de dezembro de 2026.

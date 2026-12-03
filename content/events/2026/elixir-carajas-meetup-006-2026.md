@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Elixir Carajás Meetup #006 acontece em 22 a 23 de janeiro de 2026. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Elixir Carajás Meetup, conferido em 2 de dezembro de 2026.

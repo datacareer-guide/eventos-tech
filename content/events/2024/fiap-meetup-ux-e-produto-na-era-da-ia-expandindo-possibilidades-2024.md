@@ -31,8 +31,6 @@ verifiedAt: "2026-12-02"
 
 FIAP Meetup - UX e produto na era da IA: expandindo possibilidades acontece em 9 de dezembro de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, UX.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

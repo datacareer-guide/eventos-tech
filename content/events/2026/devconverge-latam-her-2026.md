@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 DevConverge LATAM - HER (2026) acontece em 12 de dezembro de 2026, em São Paulo, SP, no Universidade Anhembi Morumbi — Unidade Mooca. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de luma.com, comunidade.codersclub.dev, conferido em 2 de dezembro de 2026.

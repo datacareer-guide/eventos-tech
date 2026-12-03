@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Pint of Science + GDG Campo Mourão: Tecnologia de Alto Nível acontece em 19 de maio de 2026, em Campo Mourão, PR, no Família Shopping Campo Mourão. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

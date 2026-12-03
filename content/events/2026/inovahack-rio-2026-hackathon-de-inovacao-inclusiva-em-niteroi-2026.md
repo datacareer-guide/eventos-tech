@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 InovaHack Rio 2026 · Hackathon de Inovação Inclusiva em Niterói acontece em 11 a 13 de dezembro de 2026, em Niterói, RJ, no Instituto JCA. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

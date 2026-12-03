@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 SBBD 2026 — Simpósio Brasileiro de Banco de Dados acontece em 8 a 11 de setembro de 2026, em São Carlos, SP. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados, Arquitetura.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de divulga.dev, conferido em 2 de dezembro de 2026.

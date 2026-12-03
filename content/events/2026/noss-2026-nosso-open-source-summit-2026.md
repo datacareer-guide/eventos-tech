@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 NOSS 2026 - Nosso Open Source Summit acontece em 30 de maio de 2026. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Open Source.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

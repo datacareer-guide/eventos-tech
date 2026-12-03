@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Introdução ao Design Thinking no contexto do IFRO Launchpad – Build With AI acontece em 5 de março de 2026, em Porto Velho, RO, no IFRO Campus Porto Velho - Calama. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

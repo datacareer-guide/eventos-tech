@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Aplicação de Técnicas de IA para Testes Unitários em Clojure - Raíssa Barreira acontece em 26 a 27 de junho de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Clojure BR, conferido em 2 de dezembro de 2026.

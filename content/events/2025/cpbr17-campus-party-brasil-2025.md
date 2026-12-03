@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 CPBR17 | Campus Party Brasil 2025 acontece em 18 a 22 de junho de 2025, em Brasília, DF, no Arena BRB Mané Garrincha. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de brasil.campus-party.org, conferido em 2 de dezembro de 2026.

@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Campus Party Brasília 2022 – CPBSB4 acontece em 23 a 27 de março de 2022, em Brasília. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de brasil.campus-party.org, conferido em 2 de dezembro de 2026.

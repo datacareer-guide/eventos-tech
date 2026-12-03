@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 O Lado da IA que Ninguém Fala! acontece em 12 de março de 2026, em Brasília, DF, no IESB - ASA SUL. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

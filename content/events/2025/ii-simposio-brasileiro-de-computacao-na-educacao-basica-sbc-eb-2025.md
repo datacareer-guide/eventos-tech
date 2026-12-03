@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 II Simpósio Brasileiro de Computação na Educação Básica (SBC-EB 2025) acontece em 9 a 11 de abril de 2025, em Juiz De Fora, MG. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

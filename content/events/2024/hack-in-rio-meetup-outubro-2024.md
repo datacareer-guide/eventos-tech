@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Hack In Rio: Meetup Outubro acontece em 23 a 24 de outubro de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Hack In Rio, conferido em 2 de dezembro de 2026.

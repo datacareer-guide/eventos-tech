@@ -41,8 +41,6 @@ verifiedAt: "2026-12-02"
 
 Build With AI: Desenvolvendo Interfaces Modernas e Integração de APIs acontece em 23 de maio de 2026, em Río Verde, GO, no Universidade de Rio Verde. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Frontend, UX, Web.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

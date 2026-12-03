@@ -40,8 +40,6 @@ verifiedAt: "2026-12-02"
 
 Product Camp - PCamp (2026) acontece em 8 a 9 de dezembro de 2026, em São Paulo, SP, no Centro de Convenções Frei Caneca. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de UX, Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de productcamp.com.br, sympla.com.br, comunidade.codersclub.dev, conferido em 2 de dezembro de 2026.

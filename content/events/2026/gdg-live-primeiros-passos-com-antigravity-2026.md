@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 GDG Live - Primeiros Passos com Antigravity acontece em 26 de março de 2026, em Americana, SP. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Web.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

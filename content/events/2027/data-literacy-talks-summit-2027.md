@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Data Literacy Talks Summit 2027 acontece em 22 de setembro de 2027, em São Paulo, SP, no Local a definir. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

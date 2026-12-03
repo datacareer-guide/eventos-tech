@@ -32,8 +32,6 @@ verifiedAt: "2026-12-02"
 
 Day of Data Vitória 2026 acontece em 19 de setembro de 2026, em Vitória, ES. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Dados.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de divulga.dev, conferido em 2 de dezembro de 2026.

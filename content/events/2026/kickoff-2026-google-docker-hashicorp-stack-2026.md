@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Kickoff 2026 – Google, Docker & HashiCorp Stack acontece em 24 de fevereiro de 2026, em Rio de Janeiro, RJ, no R. Aníbal Falcão, 3. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Cloud Native.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

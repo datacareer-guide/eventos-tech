@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Python Brasil 2023 acontece em 1 a 5 de novembro de 2023, em Caxias do Sul, RS. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Python.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Conferência CSS Brasil 2023 + Code In The Dark acontece em 21 de janeiro de 2023, em São Paulo, SP. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Frontend.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

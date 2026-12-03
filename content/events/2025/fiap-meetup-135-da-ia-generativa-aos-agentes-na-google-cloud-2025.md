@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 FIAP Meetup #135 - Da IA generativa aos agentes na Google Cloud acontece em 5 de fevereiro de 2025, em São Paulo, SP. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

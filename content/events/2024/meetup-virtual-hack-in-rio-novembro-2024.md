@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Meetup Virtual - Hack In Rio - Novembro acontece em 27 a 28 de novembro de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Segurança.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Hack In Rio, conferido em 2 de dezembro de 2026.

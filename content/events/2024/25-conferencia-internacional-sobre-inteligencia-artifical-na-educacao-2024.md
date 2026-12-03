@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 25° Conferência Internacional sobre Inteligência Artifical na Educação (AIED 2024 | July 8-12) acontece em 8 a 12 de julho de 2024, em Recife, PE. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

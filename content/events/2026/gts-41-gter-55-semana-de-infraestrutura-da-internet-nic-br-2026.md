@@ -32,8 +32,6 @@ verifiedAt: "2026-12-02"
 
 GTS 41 / GTER 55 — Semana de Infraestrutura da Internet (NIC.br) acontece em 7 a 8 de dezembro de 2026, em São Paulo, SP. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de DevOps.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de divulga.dev, conferido em 2 de dezembro de 2026.

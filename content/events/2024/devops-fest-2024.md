@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 DevOps Fest 2024 acontece em 11 a 14 de março de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de DevOps.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Passaporte Carimbado: Da UTFPR ao Vale do Silício acontece em 8 de julho de 2026, em Passo Fundo, RS. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

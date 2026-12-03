@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 GDG Talks 2 - Build with AI edition: IA na construção de software e melhores práticas de Cibersegurança. acontece em 1 de abril de 2026, em Belém, PA. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

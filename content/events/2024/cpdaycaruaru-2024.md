@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 CPDayCaruaru 2024 acontece em 16 a 17 de agosto de 2024, em Caruaru, PE, no Armazém da Criatividade. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de brasil.campus-party.org, conferido em 2 de dezembro de 2026.

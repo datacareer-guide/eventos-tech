@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 PHPeste - Fortaleza 2023 acontece em 6 a 7 de outubro de 2023, em Fortaleza, CE. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

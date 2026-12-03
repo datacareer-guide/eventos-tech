@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 One day GDG CM - Ideas Hub acontece em 27 de fevereiro de 2026, em Campo Mourão, PR, no Ideas Hub. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

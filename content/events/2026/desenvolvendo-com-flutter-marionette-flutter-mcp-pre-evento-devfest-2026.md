@@ -40,8 +40,6 @@ verifiedAt: "2026-12-02"
 
 Desenvolvendo com Flutter + marionette_flutter MCP  [ Pré-evento DevFest Pelotas 2026 ] acontece em 6 de outubro de 2026, em Pelotas, RS. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Mobile, Web.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

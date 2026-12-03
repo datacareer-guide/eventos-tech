@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Estratégia de proteção de Inovações na Era Digital: Direitos Autorais e Patentes acontece em 10 de junho de 2026, em Pato Branco, PR. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

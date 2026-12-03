@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Além do Código: Criatividade, Games e o Futuro das Carreiras acontece em 1 de outubro de 2026, em Brasília, DF, no SENAC DF - Sede | Sala de Teatro, SEPN 912/712, ASA NORTE. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

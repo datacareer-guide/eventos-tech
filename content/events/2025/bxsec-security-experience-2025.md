@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Bxsec Security Experience acontece em 23 de agosto de 2025, em Santos, SP. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Segurança.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

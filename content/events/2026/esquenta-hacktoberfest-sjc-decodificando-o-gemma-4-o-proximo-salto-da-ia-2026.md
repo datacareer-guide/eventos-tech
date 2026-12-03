@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 ESQUENTA HACKTOBERFEST SJC: Decodificando o Gemma 4: O próximo salto da IA acontece em 24 de outubro de 2026, em São José dos Campos, SP. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Open Source.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

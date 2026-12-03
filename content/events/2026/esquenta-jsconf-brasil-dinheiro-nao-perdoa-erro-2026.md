@@ -32,8 +32,6 @@ verifiedAt: "2026-12-02"
 
 [Esquenta JSConf Brasil] Dinheiro Não Perdoa Erro acontece em 2 de setembro de 2026. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Backend, Frontend, Arquitetura.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de NodeBR, conferido em 2 de dezembro de 2026.

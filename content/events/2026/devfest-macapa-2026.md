@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 DevFest Macapá acontece em 28 de novembro de 2026, em Macapá, AP, no A definir. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

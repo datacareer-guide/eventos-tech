@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 JS Builders meetup #01 with Lucia Cerchie acontece em 5 de junho de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Frontend, Web.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de JS Builders by Webcrumbs, conferido em 2 de dezembro de 2026.

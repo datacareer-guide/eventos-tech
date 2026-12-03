@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Conecta PTHI 2026 acontece em 3 a 4 de dezembro de 2026, em João Pessoa, PB, no Parque Tecnológico Horizontes de Inovação. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de horizontesdeinovacao.pb.gov.br, beevent.com.br, comunidade.codersclub.dev, conferido em 2 de dezembro de 2026.

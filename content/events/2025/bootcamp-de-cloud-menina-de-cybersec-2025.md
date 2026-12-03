@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Bootcamp de Cloud - Menina de Cybersec acontece em 23 a 24 de junho de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Segurança.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de Menina de Cybersec, conferido em 2 de dezembro de 2026.

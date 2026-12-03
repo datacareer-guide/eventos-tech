@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 SSI 2026 - Semana de Sistemas de Informação acontece em 24 a 28 de agosto de 2026, em São Paulo, SP. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Unimar Tech Summit 2026 acontece em 14 a 18 de setembro de 2026, em Marília, SP, no Bloco 4 - Unimar. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Segurança.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

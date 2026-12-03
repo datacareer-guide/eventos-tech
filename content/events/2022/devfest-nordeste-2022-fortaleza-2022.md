@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 DevFest Nordeste 2022 - Fortaleza acontece em 13 de dezembro de 2022, em Fortaleza, CE. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

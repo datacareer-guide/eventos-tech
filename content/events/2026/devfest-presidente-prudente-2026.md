@@ -41,8 +41,6 @@ verifiedAt: "2026-12-02"
 
 DevFest Presidente Prudente 2026 acontece em 27 a 29 de outubro de 2026, em Presidente Prudente, SP, no Unoeste Campus I. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Mobile, UX, Web.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

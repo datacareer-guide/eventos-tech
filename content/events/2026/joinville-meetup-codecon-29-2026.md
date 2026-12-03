@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Joinville - Meetup Codecon - #29 acontece em 10 a 11 de dezembro de 2026, em Joinville, SC, no XYZ Coworking. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de eventos.codecon.dev, conferido em 2 de dezembro de 2026.

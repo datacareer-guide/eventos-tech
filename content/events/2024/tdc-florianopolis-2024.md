@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 TDC Florianópolis acontece em 12 a 14 de junho de 2024, em Florianópolis, SC. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

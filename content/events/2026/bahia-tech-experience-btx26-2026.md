@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 Bahia Tech Experience - BTX26 (2026) acontece em 5 a 7 de dezembro de 2026, em Salvador, BA, no Centro de Convenções Salvador. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de bahiatechexperience.com.br, agenciasebrae.com.br, comunidade.codersclub.dev, conferido em 2 de dezembro de 2026.

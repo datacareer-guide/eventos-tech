@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 Front in Floripa 2025 acontece em 15 de novembro de 2025, em Florianópolis, no ACM. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Frontend.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de frontin.floripa.br, conferido em 2 de dezembro de 2026.

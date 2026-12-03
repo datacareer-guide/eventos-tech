@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 DevFest São José dos Campos 2026 acontece em 5 de dezembro de 2026, em São José dos Campos, SP, no PIT - Parque de Inovação Tecnológica São José dos Campos. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

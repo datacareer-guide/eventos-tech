@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 DevPR: Meetup Ruby on Rails acontece em 10 de setembro de 2024, em Francisco Beltrão, PR. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

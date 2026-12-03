@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 Talk@School'25 acontece em 14 de junho a 14 de março de 2026, em Arapiraca, AL, no E.E Manoel André. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Frontend, Mobile, UX, Web.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

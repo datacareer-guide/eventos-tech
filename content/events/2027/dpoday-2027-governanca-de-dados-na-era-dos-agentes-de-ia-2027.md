@@ -39,8 +39,6 @@ verifiedAt: "2026-12-02"
 
 DPOday 2027: Governança de Dados na Era dos Agentes de IA acontece em 28 de janeiro de 2027, em São Paulo, SP, no Cubo Itaú. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

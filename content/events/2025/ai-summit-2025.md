@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 AI Summit 2025 acontece em 18 a 20 de novembro de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

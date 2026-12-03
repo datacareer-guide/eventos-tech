@@ -39,8 +39,6 @@ verifiedAt: "2026-12-02"
 
 DevOpsDays Florianópolis 2027 acontece em data ainda não anunciada, em Florianópolis. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de DevOps.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de devopsdays.org, conferido em 2 de dezembro de 2026.

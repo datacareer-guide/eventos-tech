@@ -33,8 +33,6 @@ verifiedAt: "2026-12-02"
 
 CarnaTech GDG Arapiraca 🎭 acontece em 30 de janeiro de 2026, em Arapiraca, AL, no Lago da Perucaba. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

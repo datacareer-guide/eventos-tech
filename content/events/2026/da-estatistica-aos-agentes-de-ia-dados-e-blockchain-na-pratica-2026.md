@@ -43,8 +43,6 @@ verifiedAt: "2026-12-02"
 
 Da Estatística aos Agentes de IA: Dados e Blockchain na Prática acontece em 4 de novembro de 2026, em Campinas, SP, no Escritório iFood Campinas. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados, Frontend, Mobile, UX, Web.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

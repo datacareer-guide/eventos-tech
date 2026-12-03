@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 XV Escola Regional de Alto Desempenho de São Paulo (ERAD-SP 2024) acontece em 16 a 18 de maio de 2024, em Rio Claro, SP. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

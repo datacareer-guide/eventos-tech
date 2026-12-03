@@ -32,8 +32,6 @@ verifiedAt: "2026-12-02"
 
 [Esquenta JSConf Brasil] Desmistificando Agentes : o que são, para que servem e como entregar mais acontece em 9 de setembro de 2026. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Frontend, Arquitetura.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de NodeBR, conferido em 2 de dezembro de 2026.

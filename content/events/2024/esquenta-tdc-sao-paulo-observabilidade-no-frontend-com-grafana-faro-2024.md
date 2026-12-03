@@ -31,8 +31,6 @@ verifiedAt: "2026-12-02"
 
 Esquenta TDC São Paulo - Observabilidade no frontend com Grafana Faro acontece em 6 de agosto de 2024, em Porto Alegre, RS. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de DevOps, Frontend.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

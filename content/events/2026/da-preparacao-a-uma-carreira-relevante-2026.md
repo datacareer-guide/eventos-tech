@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Da Preparação a uma Carreira Relevante acontece em 12 de agosto de 2026, em Brasília, DF, no Instituto Federal de Brasília - IFB Campus Taguatinga. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

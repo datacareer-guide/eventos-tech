@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 Descomplicando Mensageria com Apache Kafka acontece em 29 de outubro de 2026, em Maringá, PR, no SmartSpace - Unicive - Centro Universitário Cidade Verde. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

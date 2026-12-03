@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 CPWPiauí3 2026 – Campus Weekend Piauí 3 acontece em 21 a 22 de novembro de 2026, em Teresina, PI, no Centro de Convenções de Teresina. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de brasil.campus-party.org, conferido em 2 de dezembro de 2026.

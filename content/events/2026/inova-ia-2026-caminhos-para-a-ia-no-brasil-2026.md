@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 INOVA IA 2026 - Caminhos para a IA no Brasil acontece em 9 a 10 de dezembro de 2026, em Rio de Janeiro, RJ, no ESPM - Glória, Rio de Janeiro-RJ. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

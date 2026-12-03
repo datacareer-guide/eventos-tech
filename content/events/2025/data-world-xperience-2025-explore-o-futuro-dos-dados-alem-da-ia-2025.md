@@ -31,8 +31,6 @@ verifiedAt: "2026-12-02"
 
 Data World Xperience 2025 - Explore o futuro dos dados além da IA acontece em 20 a 21 de março de 2025, em Florianópolis, SC. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Dados.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

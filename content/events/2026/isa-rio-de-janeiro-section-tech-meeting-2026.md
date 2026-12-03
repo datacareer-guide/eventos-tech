@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 ISA Rio de Janeiro Section Tech Meeting 2026 acontece em 3 de dezembro de 2026, em Rio de Janeiro, RJ, no Vibra Energia - Edifício Lubrax. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.

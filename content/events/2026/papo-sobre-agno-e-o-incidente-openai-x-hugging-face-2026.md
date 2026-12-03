@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Papo sobre AGNO e o incidente OpenAI x Hugging Face acontece em 17 de dezembro de 2026, em Foz do Iguaçu, PR. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 Talk@AI: Futuro da Inteligência Artificial na Educação acontece em 17 de abril de 2026, em Arapiraca, AL. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Mobile, UX.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

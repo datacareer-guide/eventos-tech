@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 DevOpsDays Curitiba 2027 acontece em 21 de agosto de 2027, em Curitiba, PR, no Auditório Eny Caldeira - UFPR Rebouças - Curitiba. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de DevOps.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de devopsdays.org, conferido em 2 de dezembro de 2026.

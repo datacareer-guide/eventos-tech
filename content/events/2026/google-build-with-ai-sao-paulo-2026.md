@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Google Build with AI São Paulo acontece em 11 de dezembro de 2026, em São Paulo, SP, no Google São Paulo - Edifício Pátio Victor Malzoni, Av. Brigadeiro Faria Lima, 3477, 18º andar, Itaim Bibi. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 A inscrição é gratuita, mediante RSVP na página oficial do evento.
 
 Texto escrito pela curadoria a partir de rsvp.withgoogle.com, conferido em 2 de dezembro de 2026.

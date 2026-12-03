@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Build With AI Hands on IFCE - Maracanaú acontece em 20 de junho de 2026, em Fortaleza, CE, no Av. Parque Central, 1315. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

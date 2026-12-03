@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 XXIV Simpósio Brasileiro de Segurança da Informação e de Sistemas Computacionais (SBSEG 2024) acontece em 16 a 19 de setembro de 2024, em São José dos Campos, SP. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Segurança.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

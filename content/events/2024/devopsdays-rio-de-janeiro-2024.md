@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 DevOpsDays Rio de Janeiro 2024 acontece em 24 de agosto de 2024, em Rio de Janeiro, RJ. O formato é híbrido.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

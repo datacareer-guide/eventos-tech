@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Workshop Seu primeiro site no ar acontece em 25 de junho de 2026, em Marília, SP. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

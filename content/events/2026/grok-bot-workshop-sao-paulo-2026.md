@@ -39,8 +39,6 @@ verifiedAt: "2026-12-02"
 
 Grok Bot Workshop São Paulo acontece em 4 de dezembro de 2026, em São Paulo, SP, no Zup IT Innovation. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de lu.ma, conferido em 2 de dezembro de 2026.

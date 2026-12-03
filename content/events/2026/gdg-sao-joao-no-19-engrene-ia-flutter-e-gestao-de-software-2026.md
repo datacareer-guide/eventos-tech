@@ -39,8 +39,6 @@ verifiedAt: "2026-12-02"
 
 GDG São João no 19º ENGRENE: IA, Flutter e Gestão de Software acontece em 8 de setembro de 2026, em São João da Boa Vista, SP. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Mobile.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

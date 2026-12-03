@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 CPWeekendAracaju 2025 acontece em 25 a 26 de outubro de 2025, em Aracaju, SE, no Universidade Tiradentes - Unit. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de brasil.campus-party.org, conferido em 2 de dezembro de 2026.

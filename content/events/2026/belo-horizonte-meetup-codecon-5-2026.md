@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Belo Horizonte - Meetup Codecon - #5 acontece em 9 a 10 de dezembro de 2026, em Belo Horizonte, MG, no Impact Hub Belo Horizonte. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de eventos.codecon.dev, conferido em 2 de dezembro de 2026.

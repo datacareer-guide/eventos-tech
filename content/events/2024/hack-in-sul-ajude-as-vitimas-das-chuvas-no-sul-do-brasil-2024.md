@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Hack in Sul: Ajude as Vítimas das Chuvas no Sul do Brasil! acontece em 8 de maio de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

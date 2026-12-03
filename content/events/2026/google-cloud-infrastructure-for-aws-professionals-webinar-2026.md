@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Google Cloud Infrastructure for AWS Professionals - Webinar acontece em 19 a 20 de março de 2026. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

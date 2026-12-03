@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 XII Escola Regional de Computação do Ceará, Maranhão e Piauí (ERCEMAPI 2024) acontece em 11 a 13 de setembro de 2024, em Parnaíba, PI. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

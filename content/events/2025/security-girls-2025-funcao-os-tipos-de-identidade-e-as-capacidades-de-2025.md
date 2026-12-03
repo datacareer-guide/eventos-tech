@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Security Girls 2025: Função, os tipos de identidade e as capacidades de autenticação do Entra acontece em 26 de março de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Segurança.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

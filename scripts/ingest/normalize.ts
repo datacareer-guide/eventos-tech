@@ -23,7 +23,7 @@ import {
   type EventFrontmatter,
   type EventFrontmatterInput,
 } from '../../shared/event-schema'
-import { type CanonicalCategory, getCategoryLabel, normalizeCategory } from '../../shared/taxonomy'
+import { type CanonicalCategory, normalizeCategory } from '../../shared/taxonomy'
 import {
   findDuplicateOf,
   parseMarkdownFrontmatter,
@@ -278,11 +278,9 @@ export function renderBody(frontmatter: EventFrontmatter, now: Date = new Date()
     `${frontmatter.name} acontece em ${when}${where}${venue}. O formato é ${FORMAT_LABEL[frontmatter.format]}.`,
   ]
 
-  const labels = frontmatter.categories.map(category => getCategoryLabel(category)).filter(Boolean)
-  if (labels.length > 0) {
-    paragraphs.push(`A curadoria classifica o evento nas trilhas de ${labels.join(', ')}.`)
-  }
-
+  // The categories are chips on the card and a line in the event header. Repeating
+  // them as prose was a sentence that carried no fact the reader did not already
+  // have two lines above.
   if (frontmatter.c4p?.endDate) {
     const deadline = humanDatePtBr(frontmatter.c4p.endDate)
     const closed = Date.parse(frontmatter.c4p.endDate) < now.getTime()

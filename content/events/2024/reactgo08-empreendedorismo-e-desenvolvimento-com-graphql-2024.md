@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 #ReactGO08​ - Empreendedorismo e Desenvolvimento com GraphQL acontece em 19 a 20 de junho de 2024. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Frontend.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de React Goiânia, conferido em 2 de dezembro de 2026.

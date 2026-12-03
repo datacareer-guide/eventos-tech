@@ -35,8 +35,6 @@ verifiedAt: "2026-12-02"
 
 Despedida BWAI - 29/06 acontece em 29 de junho de 2026, em São Paulo, SP. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

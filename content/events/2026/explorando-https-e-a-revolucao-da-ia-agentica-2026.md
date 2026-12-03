@@ -40,8 +40,6 @@ verifiedAt: "2026-12-02"
 
 Explorando HTTPs e a Revolução da IA Agêntica acontece em 24 de novembro de 2026, em Barueri, SP. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Segurança, Web.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

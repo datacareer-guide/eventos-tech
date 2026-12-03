@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 Codecon Summit 27 acontece em 23 a 24 de julho de 2027, em Pinhais, PR, no Expotrade Convention Center. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de eventos.codecon.dev, conferido em 2 de dezembro de 2026.

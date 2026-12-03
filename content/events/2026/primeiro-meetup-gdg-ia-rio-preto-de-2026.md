@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Primeiro Meetup GDG + IA Rio Preto de 2026 acontece em 31 de janeiro de 2026, em São José do Rio Preto, SP, no UNIRP Unidade Universitária I Sede. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

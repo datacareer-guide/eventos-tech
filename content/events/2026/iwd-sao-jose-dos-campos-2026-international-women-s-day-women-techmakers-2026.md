@@ -37,8 +37,6 @@ verifiedAt: "2026-12-02"
 
 IWD São José dos Campos 2026 – International Women’s Day | Women Techmakers acontece em 28 de março de 2026, em São José dos Campos, SP, no Gilmour Brewpub e Cervejaria Artesanal. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

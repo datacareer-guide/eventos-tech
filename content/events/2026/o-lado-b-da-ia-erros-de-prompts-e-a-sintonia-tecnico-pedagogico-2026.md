@@ -33,8 +33,6 @@ verifiedAt: "2026-12-02"
 
 O Lado B da IA: Erros de Prompts e a Sintonia Técnico-Pedagógico. acontece em 10 de fevereiro de 2026, em Arapiraca, AL. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

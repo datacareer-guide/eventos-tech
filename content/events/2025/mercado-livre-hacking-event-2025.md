@@ -30,8 +30,6 @@ verifiedAt: "2026-12-02"
 
 Mercado Livre Hacking Event 2025 acontece em 25 a 31 de outubro de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Comunidade.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de agenda-tech-brasil, conferido em 2 de dezembro de 2026.

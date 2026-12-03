@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Silicon Drinkabout Belo Horizonte + GDG BH acontece em 22 de outubro de 2026, em Belo Horizonte, MG, no Sympla. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Inteligência Artificial, Segurança.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de gdg.community.dev, conferido em 2 de dezembro de 2026.

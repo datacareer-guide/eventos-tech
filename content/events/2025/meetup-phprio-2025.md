@@ -34,8 +34,6 @@ verifiedAt: "2026-12-02"
 
 Meetup PHPRio acontece em 26 a 27 de junho de 2025. O formato é online.
 
-A curadoria classifica o evento nas trilhas de Web.
-
 Datas, local e inscrições são confirmados apenas na página oficial do evento.
 
 Texto escrito pela curadoria a partir de PHPRio, conferido em 2 de dezembro de 2026.

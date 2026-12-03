@@ -38,8 +38,6 @@ verifiedAt: "2026-12-02"
 
 Analytics Summit Presencial 2026 acontece em 10 de dezembro de 2026, em São Paulo, SP, no Rua Dr. Álvaro Alvim, 123. O formato é presencial.
 
-A curadoria classifica o evento nas trilhas de Dados.
-
 Inscrições, valores e política de ingressos estão na página oficial de ingressos.
 
 Texto escrito pela curadoria a partir de sympla.com.br, conferido em 2 de dezembro de 2026.
