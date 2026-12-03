@@ -62,7 +62,9 @@ export default defineNuxtConfig({
     preference: 'light',
   },
   app: {
-    baseURL: '/',
+    // GitHub Pages serves a project site under /palco/ until the custom domain
+    // is set. The deploy workflow passes the base; production defaults to root.
+    baseURL: process.env.NUXT_APP_BASE_URL ?? '/',
     buildAssetsDir: 'assets',
     head: {
       htmlAttrs: {
@@ -71,6 +73,8 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
+        { rel: 'mask-icon', href: '/favicon.svg', color: '#b81d38' },
         {
           rel: 'alternate',
           type: 'text/calendar',

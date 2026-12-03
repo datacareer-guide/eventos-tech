@@ -1,0 +1,71 @@
+name: Deploy to GitHub Pages
+
+# Static build published straight to Pages, no branch juggling: the workflow
+# uploads `dist` as the Pages artefact and the platform serves it.
+#
+# The build assumes it is served from the root, which is true once the custom
+# domain palco.dev.br points at GitHub. To preview on the project URL instead
+# (https://linhagem-tech.github.io/palco/), set NUXT_APP_BASE_URL to /palco/ and
+# upload dist/palco as the artefact, because Nuxt nests the output under the base.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the static site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # build-meta reads `git log` for each event's added and updated dates.
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build
+        run: npm run generate
+
+      - name: Upload the artefact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
